@@ -1,27 +1,28 @@
-# meta — lido em 2026-11-26T15:07Z
-3ª Meta — Consolidar a base (início 26 de novembro) — 0 / 22 atividades; 22 pendentes | 1 reforço | 1 aprofundamento | 9 disciplinas
-Desempenho atingido 0% | Horas estudadas 0h | Questões resolvidas 0 | Média diária 0h
-4ª Meta: prevista para 03 de dezembro, bloqueada. Sequência de estudos: 3 dias consecutivos.
-Atividades (# | disciplina | tipo | título | código) — todas com tempo 00h 00m e desempenho "-":
-1|Contabilidade Geral e Avançada|Mapeamento|Mapeamento Aula 01|CTBGA.2551.72834
-2|Tecnologia da Informação|Revisão|[TI I] Revisão Aula 03|TINFO.3857.109365
-3|Raciocínio Lógico|Revisão|Revisão Aula 00 (Parte I)|RLOG.3723.106240
-4|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|TINFO.3857.110739
-5|Contabilidade Geral e Avançada|Questões|Patrimônio: componentes patrimoniais|CTBGA.2551.73410
-6|Auditoria Privada|Teoria|Julgamento Profissional. Evidência. Riscos.|AUD.3709.106121
-7|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|TINFO.3857.110741
-8|Raciocínio Lógico|Teoria|Conectivos Lógicos: Bicondicional|RLOG.3723.106243
-9|Contabilidade Geral e Avançada|Teoria|Contas contábeis. Teoria das contas.|CTBGA.2551.72843
-10|Auditoria Privada|Revisão|Revisão Aula 00|AUD.3709.106122
-11|Tecnologia da Informação|Teoria|[TI I] Modelagem Lógica (parte 1)|TINFO.3857.109367
-12|Direito Penal|Questões|Teoria do Crime - Fato típico e Iter Criminis.|DPEN.4327.118300
-13|Contabilidade Geral e Avançada|Mapeamento|Contas contábeis. Teoria das contas.|CTBGA.2551.72844
-14|Matemática Financeira|Questões|Porcentagem|MATFI.4292.118229
-15|Direito Administrativo|Questões|Terceiro Setor e Parcerias.|DADM.4290.118319
-16|Direito Tributário|Questões|Competência Tributária|DTRIB.4306.118440
-17|Contabilidade Geral e Avançada|Questões|Plano de Contas. Teoria das Contas|CTBGA.2551.73428
-18|Português|Questões|Morfologia: Verbos|PORT.4262.118136
-19|Raciocínio Lógico|Teoria|Conversão para a Linguagem Proposicional. Ordem de Precedência dos Conectivos. Tabela-Verdade.|RLOG.3723.106245
-20|Contabilidade Geral e Avançada|Revisão|Revisão Aulas 00, 01 e 02|CTBGA.2551.72845
-21|Auditoria Privada|Mapeamento|Mapeamento Aula 00|AUD.3709.106124
-22|Tecnologia da Informação|Teoria|[TI I] Modelagem Lógica (parte 2)|TINFO.3857.109368
+# meta — lido em 2026-11-28T15:08Z
+3ª Meta — Consolidar a base (início em 26 de novembro) — 6 / 22 atividades; 16 atividades pendentes | 1 reforço | 0 aprofundamentos | 9 disciplinas
+Desempenho atingido 83,3% | Horas estudadas 7h 30m | Questões resolvidas 24 | Média diária hora/estudo 3h 32m
+4ª Meta: prevista para 03 de dezembro, bloqueada. Sequência de estudos: 4 dias consecutivos.
+Abas: Atividades 22 | Reforços 1 | Aprofundamentos 2
+Atividades (#|disciplina|tipo|título|tempo|desempenho|código):
+1|Contabilidade Geral e Avançada|Mapeamento|Mapeamento Aula 01|01h 00m|-|CTBGA.2551.72834
+2|Tecnologia da Informação|Revisão|[TI I] Revisão Aula 03|00h 00m|-|TINFO.3857.109365
+3|Raciocínio Lógico|Revisão|Revisão Aula 00 (Parte I)|00h 00m|-|RLOG.3723.106240
+4|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|00h 00m|-|TINFO.3857.110739
+5|Contabilidade Geral e Avançada|Questões|Patrimônio: componentes patrimoniais|01h 00m|83,3%|CTBGA.2551.73410
+6|Auditoria Privada|Teoria|Julgamento Profissional. Evidência. Riscos.|01h 00m|-|AUD.3709.106121
+7|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|00h 00m|-|TINFO.3857.110741
+8|Raciocínio Lógico|Teoria|Conectivos Lógicos: Bicondicional|00h 00m|-|RLOG.3723.106243
+9|Contabilidade Geral e Avançada|Teoria|Contas contábeis. Teoria das contas.|01h 30m|-|CTBGA.2551.72843
+10|Auditoria Privada|Revisão|Revisão Aula 00|01h 00m|-|AUD.3709.106122
+11|Tecnologia da Informação|Teoria|[TI I] Modelagem Lógica (parte 1)|00h 00m|-|TINFO.3857.109367
+12|Direito Penal|Questões|Teoria do Crime - Fato típico e Iter Criminis.|00h 00m|-|DPEN.4327.118300
+13|Contabilidade Geral e Avançada|Mapeamento|Contas contábeis. Teoria das contas.|00h 00m|-|CTBGA.2551.72844
+14|Matemática Financeira|Questões|Porcentagem|00h 00m|-|MATFI.4292.118229
+15|Direito Administrativo|Questões|Terceiro Setor e Parcerias.|00h 00m|-|DADM.4290.118319
+16|Direito Tributário|Questões|Competência Tributária|00h 00m|-|DTRIB.4306.118440
+17|Contabilidade Geral e Avançada|Questões|Plano de Contas. Teoria das Contas|00h 00m|-|CTBGA.2551.73428
+18|Português|Questões|Morfologia: Verbos|00h 00m|-|PORT.4262.118136
+19|Raciocínio Lógico|Teoria|Conversão para a Linguagem Proposicional. Ordem de Precedência dos Conectivos. Tabela-Verdade.|00h 00m|-|RLOG.3723.106245
+20|Contabilidade Geral e Avançada|Revisão|Revisão Aulas 00, 01 e 02|00h 00m|-|CTBGA.2551.72845
+21|Auditoria Privada|Mapeamento|Mapeamento Aula 00|01h 00m|-|AUD.3709.106124
+22|Tecnologia da Informação|Teoria|[TI I] Modelagem Lógica (parte 2)|00h 00m|-|TINFO.3857.109368

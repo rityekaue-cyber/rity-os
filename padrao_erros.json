@@ -1,12 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-26T15:07:54Z",
+ "gerado_em": "2026-11-28T15:08:34Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 44,
+  "erros": 48,
   "com_motivo": 19,
-  "cobertura_pct": 43.2,
+  "cobertura_pct": 39.6,
   "motivo_predominante": "Desconhecimento",
   "motivo_predominante_pct": 42.1
  },
@@ -180,7 +180,7 @@
   },
   {
    "nome": "Contabilidade Geral e Avançada",
-   "erros": 5,
+   "erros": 9,
    "com_motivo": 0,
    "cobertura_pct": null,
    "motivo_predominante": null,
@@ -193,6 +193,15 @@
      "q": 23,
      "a": 18,
      "erros": 5,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "CTBGA.2551.73410",
+     "meta": 3,
+     "assunto": "Patrimônio: componentes patrimoniais",
+     "q": 24,
+     "a": 20,
+     "erros": 4,
      "motivo_predominante": null
     }
    ]
