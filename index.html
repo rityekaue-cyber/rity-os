@@ -6702,7 +6702,7 @@ function TabRevProfunda({totalBlocos,onAddHoras}){
                 ))}
               </div>
             </div>
-            <input value={slot1.assunto} onChange={e=>setSlot1(s=>({...s,assunto:e.target.value}))}
+            <AssuntoInput mat={matSel} value={slot1.assunto} onChange={v=>setSlot1(s=>({...s,assunto:v}))}
               placeholder={`Assunto específico que vai revisar em ${matSel}...`}
               style={{width:'100%',padding:'10px 12px',borderRadius:9,border:'1px solid rgba(96,165,250,.25)',background:'rgba(96,165,250,.05)',color:'var(--text)',fontSize:15,outline:'none',boxSizing:'border-box'}}/>
             <div style={{display:'flex',alignItems:'center',gap:8,marginTop:8}}>
@@ -6994,6 +6994,22 @@ function ultimasQuestoes(n=7){
 }
 const ROTULO_ORIGEM={caderno_tec:'caderno TEC',guruja:'Guruja',questoes:'questões',reforcos:'reforço',profunda:'profunda',leiseca:'lei seca',simulado:'simulado',passiva:'passiva',rev_questoes:'questões',rev_reforcos:'reforço',rev_profunda:'profunda',rev_leiseca:'lei seca',app:'app'};
 
+// ── Assunto com sugestões (caderno, pontos fracos do Guruja, histórico e plano) ──
+function assuntosSugeridos(mat){
+  const m=new Map();
+  const add=t=>{t=String(t||'').trim();if(t&&t.length<110&&!/^Revisão —|^Caderno de erros/.test(t)&&!m.has(t))m.set(t,1);};
+  lsGet('rev_caderno',[]).forEach(t=>{if(t&&t.mat===mat)add(t.assunto);});
+  try{const sn=snapGuruja();((sn&&sn.fracos)||[]).forEach(f=>{if(matDaSigla(f.sigla,f.disciplina)===mat)add(f.titulo);});}catch(e){}
+  lsGet('historico_diario',[]).slice(-250).reverse().forEach(r=>{if(r&&r.materia===mat)add(r.assunto);});
+  try{PLANO_RAW.forEach(l=>{if(l[1]===mat)add(l[2]);});}catch(e){}
+  return [...m.keys()].slice(0,40);
+}
+function AssuntoInput({mat,value,onChange,placeholder,style}){
+  const id='dl_'+String(mat||'x').replace(/\W/g,'');
+  const op=mat?assuntosSugeridos(mat):[];
+  return(<React.Fragment><input list={id} value={value||''} onChange={e=>onChange(e.target.value)} placeholder={placeholder||'assunto (ex: LRF arts. 15 a 24)'} style={style}/><datalist id={id}>{op.map(o=><option key={o} value={o}/>)}</datalist></React.Fragment>);
+}
+
 // ── UI: causa do erro ──
 function CausasErro({erros,valor,onChange,cardsErro,onCards}){
   const v=valor||{};const tot=totalCausas(v);const mono="'DM Mono',monospace";
@@ -7048,7 +7064,7 @@ function RegistroQTA({area,titulo,cor='#60a5fa',matsLista,matFixa,matInicial,qPa
       {matFixa?<div style={{fontSize:14,fontWeight:800,color:'var(--text)',marginBottom:8}}>{matFixa}</div>
         :matsLista?<div style={{display:'flex',flexWrap:'wrap',gap:5,marginBottom:8}}>{matsLista.map(m=>(<button key={m} onClick={()=>setMat(m)} style={{padding:'6px 10px',borderRadius:7,border:`1px solid ${mat===m?cor:'var(--border)'}`,background:mat===m?`${cor}26`:'transparent',color:mat===m?cor:'var(--text4)',fontSize:13,fontWeight:700,cursor:'pointer'}}>{m}</button>))}</div>
         :<div style={{marginBottom:8}}><MatBtn value={mat} onChange={setMat} placeholder="Ou digitar matéria..."/></div>}
-      <input value={assunto} onChange={e=>setAssunto(e.target.value)} placeholder="assunto (opcional)" style={{width:'100%',padding:'8px 10px',borderRadius:8,border:`1px solid ${cor}33`,background:'transparent',color:'var(--text)',fontSize:14,outline:'none',boxSizing:'border-box',marginBottom:8}}/>
+      <div style={{marginBottom:8}}><AssuntoInput mat={matUso} value={assunto} onChange={setAssunto} placeholder="assunto (toque para ver sugestões)" style={{width:'100%',padding:'8px 10px',borderRadius:8,border:`1px solid ${cor}33`,background:'transparent',color:'var(--text)',fontSize:14,outline:'none',boxSizing:'border-box'}}/></div>
       <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8,marginBottom:6}}>
         <div><div style={{fontSize:12,color:'var(--text4)',marginBottom:3}}>QUESTÕES</div><input type="number" value={q} onChange={e=>setQ(e.target.value)} placeholder="0" style={inp()}/></div>
         <div><div style={{fontSize:12,color:'var(--text4)',marginBottom:3}}>ACERTOS</div><input type="number" value={a} onChange={e=>setA(e.target.value)} placeholder="0" style={inp('#34d399')}/></div>
@@ -7222,7 +7238,7 @@ function AnkiUltimas7(){
       {ult7.map((r,i)=>{const dk=dkDoReg(r);const p=pcR(r);return(
         <div key={r.id||i} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderTop:i?'1px solid rgba(148,163,184,.1)':'none'}}>
           <span style={{fontSize:12,fontFamily:mono,color:'var(--text4)',width:38,flexShrink:0}}>{dk===hoje?'hoje':fmtDM(dk)}</span>
-          <span style={{flex:1,minWidth:0,fontSize:14,fontWeight:700,color:'var(--text)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{r.mat||'—'}</span>
+          <span style={{flex:1,minWidth:0,overflow:'hidden'}}><span style={{display:'block',fontSize:14,fontWeight:700,color:'var(--text)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{r.mat||'—'}</span>{r.assunto&&<span style={{display:'block',fontSize:12,color:'var(--text4)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{r.assunto}</span>}</span>
           <span style={{fontSize:13,fontFamily:mono,color:'#c2ccd8',flexShrink:0}}>{r.cards?`${r.cards} cards`:'— cards'}{p!=null?` · ${p}%`:''}{r.tempo?` · ${r.tempo}min`:''}</span>
         </div>);})}
       {linhas.length>0&&<div style={{marginTop:10,paddingTop:8,borderTop:'1px solid var(--border)'}}>
@@ -7233,7 +7249,7 @@ function AnkiUltimas7(){
               <span style={{flex:1,fontSize:14,fontWeight:800,color:'var(--text)'}}>{mat}</span>
               <span style={{fontSize:12,fontFamily:mono,color:d>=3?'#f87171':'var(--text4)'}}>{d<=0?'hoje':`há ${d} dia(s)`}</span>
             </div>
-            <div style={{fontSize:12,fontFamily:mono,color:'#c2ccd8',lineHeight:1.6}}>{l.slice(0,7).map(r=>`${fmtDM(dkDoReg(r))}${r.cards?` (${r.cards})`:''}`).join(' · ')}</div>
+            <div style={{fontSize:12,fontFamily:mono,color:'#c2ccd8',lineHeight:1.6}}>{l.slice(0,7).map(r=>`${fmtDM(dkDoReg(r))}${r.cards?` (${r.cards})`:''}${r.assunto?` ${String(r.assunto).slice(0,22)}`:''}`).join(' · ')}</div>
           </div>);})}
       </div>}
     </div>
@@ -7408,7 +7424,7 @@ function CadernoTEC({onAddHoras,onSyncHistorico,onConcluir}){
   const hoje=getDK();
   const[rot,setRot]=useState(()=>lsGet('cad_rot',{ultima:null,hist:[]}));
   const[q,setQ]=useState('');const[a,setA]=useState('');
-  const[tempoCad,setTempoCad]=useState('30');const[causasCad,setCausasCad]=useState({});const[cardsCad,setCardsCad]=useState('');
+  const[tempoCad,setTempoCad]=useState('30');const[assuntoCad,setAssuntoCad]=useState('');const[causasCad,setCausasCad]=useState({});const[cardsCad,setCardsCad]=useState('');
   const mono="'DM Mono',monospace";
   const lista=materiasIniciadasPorDificuldade();
   const feitoHoje=(rot.hist||[]).find(h=>h.dia===hoje);
@@ -7431,13 +7447,13 @@ function CadernoTEC({onAddHoras,onSyncHistorico,onConcluir}){
     if(onAddHoras)onAddHoras({mat:`Caderno de erros — ${escolhida}`,min:mm,dt:agora});
     const rid=`${hoje}_cadtec_${agora}`;
     if(nq>0){
-      lsSet('historico_diario',[...lsGet('historico_diario',[]),{id:rid,materia:escolhida,assunto:'Caderno de erros (TEC)',tempo:String(mm),questoes:String(nq),acertei:String(na),dificuldade:0,obs:'Sessão do caderno de erros',dia:hoje,dt:agora,origem:'caderno_tec'}].sort((x,y)=>(x.dt||0)-(y.dt||0)));
+      lsSet('historico_diario',[...lsGet('historico_diario',[]),{id:rid,materia:escolhida,assunto:assuntoCad||'Caderno de erros (TEC)',tempo:String(mm),questoes:String(nq),acertei:String(na),dificuldade:0,obs:'Sessão do caderno de erros',dia:hoje,dt:agora,origem:'caderno_tec'}].sort((x,y)=>(x.dt||0)-(y.dt||0)));
     }
-    addSessao({id:rid,area:'questoes',mat:escolhida,assunto:'Caderno de erros (TEC)',q:nq,a:na,min:mm,causas:totalCausas(causasCad)>0?causasCad:null,cardsErro:cardsCad,semHist:true,semHoras:true});
+    addSessao({id:rid,area:'questoes',mat:escolhida,assunto:assuntoCad||'Caderno de erros (TEC)',q:nq,a:na,min:mm,causas:totalCausas(causasCad)>0?causasCad:null,cardsErro:cardsCad,semHist:true,semHoras:true});
     try{const dm={...lsGet('cad_dias',{})};dm[hoje]=true;lsSet('cad_dias',dm);}catch(e){}
     try{const fs=lsGet('feitos',[]);const it=CICLO.find(c=>[831,832,834].includes(c.id)&&!fs.includes(c.id)&&diaCicloLabel(c.dia).endsWith(hoje.slice(8)+'/'+hoje.slice(5,7)));if(it&&onConcluir)onConcluir(it.id);}catch(e){}
     if(onSyncHistorico)onSyncHistorico();
-    setQ('');setA('');setMat(null);setTempoCad('30');setCausasCad({});setCardsCad('');
+    setQ('');setA('');setMat(null);setAssuntoCad('');setTempoCad('30');setCausasCad({});setCardsCad('');
   };
   const desfazer=()=>{const h=(rot.hist||[]).filter(x=>x.dia!==hoje);const ult=h.length?h[h.length-1].mat:null;const n={ultima:ult,hist:h};lsSet('cad_rot',n);setRot(n);};
   return(
@@ -7459,6 +7475,7 @@ function CadernoTEC({onAddHoras,onSyncHistorico,onConcluir}){
         <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:8}}>
           {lista.map((x,i)=>(<button key={x.mat} onClick={()=>setMat(x.mat)} style={{padding:'3px 8px',borderRadius:6,border:`1px solid ${x.mat===escolhida?'#fb923c':'var(--border)'}`,background:x.mat===escolhida?'rgba(251,146,60,.18)':'transparent',color:x.mat===escolhida?'#fb923c':'var(--text4)',fontSize:12,cursor:'pointer'}}>{i+1}º {x.mat.split(' ')[0]} {Math.round(x.pct)}%</button>))}
         </div>
+        <div style={{marginBottom:8}}><AssuntoInput mat={escolhida} value={assuntoCad} onChange={setAssuntoCad} placeholder="assunto desta sessão (opcional)" style={{width:'100%',padding:'9px 10px',borderRadius:7,border:'1px solid rgba(251,146,60,.3)',background:'rgba(251,146,60,.04)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'}}/></div>
         <div style={{display:'flex',gap:8,marginBottom:8}}>
           <input type="number" value={q} onChange={e=>setQ(e.target.value)} placeholder="questões (opcional)" style={{flex:1,minWidth:0,padding:'9px 10px',borderRadius:7,border:'1px solid rgba(251,146,60,.3)',background:'rgba(251,146,60,.04)',color:'#f1f5f9',fontSize:15,outline:'none',boxSizing:'border-box'}}/>
           <input type="number" value={a} onChange={e=>setA(e.target.value)} placeholder="acertos" style={{flex:1,minWidth:0,padding:'9px 10px',borderRadius:7,border:'1px solid rgba(251,146,60,.3)',background:'rgba(251,146,60,.04)',color:'#34d399',fontSize:15,outline:'none',boxSizing:'border-box'}}/>
@@ -7812,7 +7829,7 @@ function TabRevisao({totalBlocos,tmSugestao,tmIA,onSyncHistorico,onAddHoras,anki
   const[critForm,setCritForm]=useState({mat:'',assunto:'',motivo:'',prioridade:'alta'});
   const[critSalvo,setCritSalvo]=useState(false);
   const[criticoIALoad,setCriticoIALoad]=useState(false);
-  const[ankiForm,setAnkiForm]=useState({mat:'',tempo:'',cards:'',acertos:'',questoes:'',dif:0});
+  const[ankiForm,setAnkiForm]=useState({mat:'',assunto:'',tempo:'',cards:'',acertos:'',questoes:'',dif:0});
   const[ankiSalvo,setAnkiSalvo]=useState(false);
   const[nlmForm,setNlmForm]=useState({mat:'',oque:'',tempo:'',questoes:'',acertos:'',dif:0,fonte:'NLM',pct:''});
   const[nlmSalvo,setNlmSalvo]=useState(false);
@@ -7907,7 +7924,7 @@ function TabRevisao({totalBlocos,tmSugestao,tmIA,onSyncHistorico,onAddHoras,anki
     const mins=parseInt(ankiForm.tempo)||Math.round((parseInt(ankiForm.cards)||0)*0.4+(parseInt(ankiForm.questoes)||0)*0.5);
     if(mins>0&&onAddHoras)onAddHoras({mat:`Anki — ${ankiForm.mat}`,min:mins,dt:Date.now()});
     else if(mins>0){const h=lsGet('horas',[]);lsSet('horas',[...h,{mat:`Anki — ${ankiForm.mat}`,min:mins,dt:Date.now()}]);}
-    setAnkiForm({mat:'',tempo:'',cards:'',acertos:'',questoes:'',dif:0});
+    setAnkiForm({mat:'',assunto:'',tempo:'',cards:'',acertos:'',questoes:'',dif:0});
     setAnkiSalvo(true);setTimeout(()=>setAnkiSalvo(false),2000);
   };
   const salvarNlm=()=>{
@@ -8133,7 +8150,7 @@ function TabRevisao({totalBlocos,tmSugestao,tmIA,onSyncHistorico,onAddHoras,anki
               </div>
               <div style={{marginBottom:8}}>
                 <div style={{fontSize:13,color:'#c2ccd8',marginBottom:4}}>ASSUNTO</div>
-                <input value={cadForm.assunto||''} onChange={e=>setCadForm(f=>({...f,assunto:e.target.value}))} placeholder="ex: Controle de constitucionalidade difuso" style={{width:'100%',padding:'9px 10px',borderRadius:7,border:'1px solid rgba(248,113,113,.15)',background:'rgba(248,113,113,.03)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'}}/>
+                <AssuntoInput mat={cadForm.mat} value={cadForm.assunto} onChange={v=>setCadForm(f=>({...f,assunto:v}))} placeholder="ex: Controle de constitucionalidade difuso" style={{width:'100%',padding:'9px 10px',borderRadius:7,border:'1px solid rgba(248,113,113,.15)',background:'rgba(248,113,113,.03)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'}}/>
               </div>
               <div style={{display:'flex',gap:8,marginBottom:8}}>
                 <div style={{flex:1}}>
@@ -8254,6 +8271,10 @@ function TabRevisao({totalBlocos,tmSugestao,tmIA,onSyncHistorico,onAddHoras,anki
                 <div style={{fontSize:13,color:'#c2ccd8',marginBottom:4}}>MATÉRIA</div>
                 <MatBtn value={ankiForm.mat} onChange={v=>setAnkiForm(f=>({...f,mat:v}))} placeholder="Ou digitar matéria..."/>
               </div>
+              <div style={{marginBottom:8}}>
+                <div style={{fontSize:13,color:'#c2ccd8',marginBottom:4}}>ASSUNTO <span style={{color:'#aab6c6'}}>(opcional — toque para ver sugestões)</span></div>
+                <AssuntoInput mat={ankiForm.mat} value={ankiForm.assunto} onChange={v=>setAnkiForm(f=>({...f,assunto:v}))} placeholder="ex: Limitações ao poder de tributar" style={{width:'100%',padding:'9px 10px',borderRadius:7,border:'1px solid rgba(167,139,250,.2)',background:'rgba(167,139,250,.04)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'}}/>
+              </div>
               <div style={{display:'flex',gap:8,marginBottom:10}}>
                 <div style={{flex:1}}>
                   <div style={{fontSize:13,color:'#c2ccd8',marginBottom:4}}>CARDS</div>
@@ -8366,7 +8387,7 @@ function TabRevisao({totalBlocos,tmSugestao,tmIA,onSyncHistorico,onAddHoras,anki
               </div>
               <div style={{marginBottom:8}}>
                 <div style={{fontSize:13,color:'#c2ccd8',marginBottom:4}}>ASSUNTO ESTUDADO <span style={{color:'#aab6c6'}}>(recomendado — liga o % à priorização)</span></div>
-                <input value={nlmForm.oque||''} onChange={e=>setNlmForm(f=>({...f,oque:e.target.value}))} placeholder="ex: LRF arts. 15 a 24" style={{width:'100%',padding:'9px 10px',borderRadius:7,border:'1px solid rgba(52,211,153,.2)',background:'rgba(52,211,153,.04)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'}}/>
+                <AssuntoInput mat={nlmForm.mat} value={nlmForm.oque} onChange={v=>setNlmForm(f=>({...f,oque:v}))} placeholder="ex: LRF arts. 15 a 24" style={{width:'100%',padding:'9px 10px',borderRadius:7,border:'1px solid rgba(52,211,153,.2)',background:'rgba(52,211,153,.04)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'}}/>
               </div>
               <div style={{marginBottom:8}}>
                 <div style={{fontSize:13,color:'#c2ccd8',marginBottom:4}}>⏱ TEMPO (min)</div>
