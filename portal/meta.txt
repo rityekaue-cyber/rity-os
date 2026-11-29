@@ -1,13 +1,13 @@
-# meta — lido em 2026-11-28T15:08Z
-3ª Meta — Consolidar a base (início em 26 de novembro) — 6 / 22 atividades; 16 atividades pendentes | 1 reforço | 0 aprofundamentos | 9 disciplinas
-Desempenho atingido 83,3% | Horas estudadas 7h 30m | Questões resolvidas 24 | Média diária hora/estudo 3h 32m
-4ª Meta: prevista para 03 de dezembro, bloqueada. Sequência de estudos: 4 dias consecutivos.
-Abas: Atividades 22 | Reforços 1 | Aprofundamentos 2
-Atividades (#|disciplina|tipo|título|tempo|desempenho|código):
+# meta — lido em 2026-11-29T15:08Z
+3ª Meta — Consolidar a base (início em 26 de novembro) — 9 / 22 atividades; 13 atividades pendentes | 3 reforços | 0 aprofundamentos | 9 disciplinas
+Desempenho atingido 89,7% | Horas estudadas 11h 30m | Questões resolvidas 68 | Média diária hora/estudo 3h 41m
+4ª Meta: prevista para 03 de dezembro, bloqueada. Sequência de estudos: 6 dias consecutivos.
+Abas: Atividades 22 | Reforços 3 | Aprofundamentos 2
+Atividades (#|disciplina|tipo|título|tempo|desempenho|código)
 1|Contabilidade Geral e Avançada|Mapeamento|Mapeamento Aula 01|01h 00m|-|CTBGA.2551.72834
-2|Tecnologia da Informação|Revisão|[TI I] Revisão Aula 03|00h 00m|-|TINFO.3857.109365
+2|Tecnologia da Informação|Revisão|[TI I] Revisão Aula 03|01h 00m|-|TINFO.3857.109365
 3|Raciocínio Lógico|Revisão|Revisão Aula 00 (Parte I)|00h 00m|-|RLOG.3723.106240
-4|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|00h 00m|-|TINFO.3857.110739
+4|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|02h 00m|90,0%|TINFO.3857.110739
 5|Contabilidade Geral e Avançada|Questões|Patrimônio: componentes patrimoniais|01h 00m|83,3%|CTBGA.2551.73410
 6|Auditoria Privada|Teoria|Julgamento Profissional. Evidência. Riscos.|01h 00m|-|AUD.3709.106121
 7|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|00h 00m|-|TINFO.3857.110741
@@ -19,7 +19,7 @@ Atividades (#|disciplina|tipo|título|tempo|desempenho|código):
 13|Contabilidade Geral e Avançada|Mapeamento|Contas contábeis. Teoria das contas.|00h 00m|-|CTBGA.2551.72844
 14|Matemática Financeira|Questões|Porcentagem|00h 00m|-|MATFI.4292.118229
 15|Direito Administrativo|Questões|Terceiro Setor e Parcerias.|00h 00m|-|DADM.4290.118319
-16|Direito Tributário|Questões|Competência Tributária|00h 00m|-|DTRIB.4306.118440
+16|Direito Tributário|Questões|Competência Tributária|01h 00m|95,8%|DTRIB.4306.118440
 17|Contabilidade Geral e Avançada|Questões|Plano de Contas. Teoria das Contas|00h 00m|-|CTBGA.2551.73428
 18|Português|Questões|Morfologia: Verbos|00h 00m|-|PORT.4262.118136
 19|Raciocínio Lógico|Teoria|Conversão para a Linguagem Proposicional. Ordem de Precedência dos Conectivos. Tabela-Verdade.|00h 00m|-|RLOG.3723.106245

@@ -1,48 +1,48 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-28T15:08:34Z",
+ "gerado_em": "2026-11-29T15:08:28Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 48,
-  "com_motivo": 19,
-  "cobertura_pct": 39.6,
+  "erros": 51,
+  "com_motivo": 21,
+  "cobertura_pct": 41.2,
   "motivo_predominante": "Desconhecimento",
-  "motivo_predominante_pct": 42.1
+  "motivo_predominante_pct": 47.6
  },
  "motivos": [
   {
    "motivo": "Desconhecimento",
-   "n": 8,
-   "pct": 42.1
+   "n": 10,
+   "pct": 47.6
   },
   {
    "motivo": "Confusão conceitual",
    "n": 7,
-   "pct": 36.8
+   "pct": 33.3
   },
   {
    "motivo": "Esquecimento",
    "n": 2,
-   "pct": 10.5
+   "pct": 9.5
   },
   {
    "motivo": "Erro de interpretação",
    "n": 1,
-   "pct": 5.3
+   "pct": 4.8
   },
   {
    "motivo": "Falta de atenção",
    "n": 1,
-   "pct": 5.3
+   "pct": 4.8
   }
  ],
  "disciplinas": [
   {
    "nome": "Direito Tributário",
-   "erros": 8,
+   "erros": 9,
    "com_motivo": 8,
-   "cobertura_pct": 100.0,
+   "cobertura_pct": 88.9,
    "motivo_predominante": "Confusão conceitual",
    "motivo_predominante_pct": 50.0,
    "atividades": [
@@ -63,6 +63,15 @@
      "a": 19,
      "erros": 6,
      "motivo_predominante": "Confusão conceitual"
+    },
+    {
+     "codigo": "DTRIB.4306.118440",
+     "meta": 3,
+     "assunto": "Competência Tributária",
+     "q": 24,
+     "a": 23,
+     "erros": 1,
+     "motivo_predominante": null
     }
    ]
   },
@@ -119,6 +128,43 @@
      "a": 14,
      "erros": 2,
      "motivo_predominante": null
+    }
+   ]
+  },
+  {
+   "nome": "Tecnologia da Informação",
+   "erros": 7,
+   "com_motivo": 2,
+   "cobertura_pct": 28.6,
+   "motivo_predominante": "Desconhecimento",
+   "motivo_predominante_pct": 100.0,
+   "atividades": [
+    {
+     "codigo": "TINFO.3857.110737",
+     "meta": 2,
+     "assunto": "[TI I] Conceitos Básicos de Banco de Dados",
+     "q": 20,
+     "a": 16,
+     "erros": 4,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "TINFO.3857.110738",
+     "meta": 2,
+     "assunto": "[TI I] Conceitos Básicos de Banco de Dados",
+     "q": 19,
+     "a": 18,
+     "erros": 1,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "TINFO.3857.110739",
+     "meta": 3,
+     "assunto": "[TI I] Modelagem Conceitual",
+     "q": 20,
+     "a": 18,
+     "erros": 2,
+     "motivo_predominante": "Desconhecimento"
     }
    ]
   },
@@ -261,34 +307,6 @@
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
    "atividades": []
-  },
-  {
-   "nome": "Tecnologia da Informação",
-   "erros": 5,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": [
-    {
-     "codigo": "TINFO.3857.110737",
-     "meta": 2,
-     "assunto": "[TI I] Conceitos Básicos de Banco de Dados",
-     "q": 20,
-     "a": 16,
-     "erros": 4,
-     "motivo_predominante": null
-    },
-    {
-     "codigo": "TINFO.3857.110738",
-     "meta": 2,
-     "assunto": "[TI I] Conceitos Básicos de Banco de Dados",
-     "q": 19,
-     "a": 18,
-     "erros": 1,
-     "motivo_predominante": null
-    }
-   ]
   },
   {
    "nome": "Raciocínio Lógico",

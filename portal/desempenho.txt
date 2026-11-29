@@ -1,6 +1,6 @@
-# desempenho — lido em 2026-11-28T15:08Z
+# desempenho — lido em 2026-11-29T15:08Z
 Desempenho Acumulado — Consolidar a base
-Desempenho atingido 87,0% | Horas estudadas 54h 50m | Questões resolvidas 372 | Média diária 3h 22m
+Desempenho atingido 87,7% | Horas estudadas 58h 50m | Questões resolvidas 416 | Média diária 3h 24m
 Disciplina|questões|acertos|desempenho|atividades|reforços|aprofundamentos|tempo total
 Auditoria Privada|-|-|-|1h14m|-|-|9h50m
 Contabilidade Geral e Avançada|47|38|80,8%|1h15m|-|-|15h
@@ -9,13 +9,13 @@ Direito Civil|41|35|85,3%|1h|-|-|2h
 Direito Constitucional|49|44|89,7%|1h15m|-|-|2h30m
 Direito Empresarial (Comercial)|25|24|96,0%|1h|-|-|1h
 Direito Penal|20|19|95,0%|1h|-|-|1h
-Direito Tributário|50|42|84,0%|1h15m|-|-|2h30m
+Direito Tributário|74|65|87,8%|1h10m|-|-|3h30m
 Matemática Financeira|-|-|-|-|-|-|-
 Português|61|52|85,2%|1h10m|-|-|3h30m
 Raciocínio Lógico|-|-|-|53m|-|-|3h30m
-Tecnologia da Informação|39|34|87,1%|1h13m|-|30m|12h30m
-Total|372|324|87,0%|1h10m|-|30m|54h50m
-Tempo médio por dia da semana: Dom 2h25m, Seg 3h, Ter 3h15m, Qua 4h, Qui 4h40m, Sex 4h10m, Sáb 3h
-Distribuição por disciplina (percentuais como exibidos): CTBGA 27,3%, TINFO 22,7%, AUD 17,9%, PORT 6,3%, RLOG 6,3%, DCON 4,5%, DTRIB 4,5%, DCIV 3,6%, DADM 2,7%, DEMP 1,8%, DPEN 1,8%
-Sistemática de revisão (consolidado): Revisou 11,7% | Não revisou 88,2% | Não informado 0,0%
-Sistemática de conferência (consolidado): A cada questão 58,8% | Só ao final 41,1% | Não informado 0,0%
+Tecnologia da Informação|59|52|88,1%|1h16m|-|30m|15h30m
+Total|416|365|87,7%|1h10m|-|30m|58h50m
+Tempo médio por dia da semana: Dom 2h17m | Seg 3h | Ter 3h15m | Qua 4h | Qui 4h40m | Sex 4h10m | Sáb 4h
+Distribuição do tempo por disciplina: TINFO 26,3% | CTBGA 25,4% | AUD 16,7% | DTRIB 5,9% | PORT 5,9% | RLOG 5,9% | DCON 4,2% | DCIV 3,3% | DADM 2,5% | DEMP 1,6% | DPEN 1,6%
+Sistemática de revisão (consolidado): Revisou 15,7% | Não revisou 84,2% | Não informado 0,0%
+Sistemática de conferência (consolidado): A cada questão 63,1% | Só ao final 36,8% | Não informado 0,0%
