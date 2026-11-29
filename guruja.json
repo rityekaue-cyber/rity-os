@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-28T07:11:50Z",
+ "gerado_em": "2026-11-29T07:12:32Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 6,
-  "atividades_pendentes": 16,
+  "atividades_concluidas": 8,
+  "atividades_pendentes": 14,
   "atividades_ignoradas": 0,
-  "questoes": 24,
-  "acertos": 20,
-  "minutos": 390
+  "questoes": 48,
+  "acertos": 43,
+  "minutos": 570
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-11-26T09:17:15.13",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 6,
+   "atividades_concluidas": 8,
    "atividades_ignoradas": 0,
-   "questoes": 24,
-   "acertos": 20,
-   "minutos": 390,
+   "questoes": 48,
+   "acertos": 43,
+   "minutos": 570,
    "atividades": [
     {
      "aid": 72834,
@@ -57,10 +57,10 @@
      "tipo": "Revisão",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -281,10 +281,10 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 24,
+     "a": 23,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -387,6 +387,18 @@
    ],
    "reforcos": [
     {
+     "aid": 117775,
+     "titulo": "Morfologia: Substantivo, Adjetivo, Advérbio, Artigo, Numeral, Interjeição e Palavras Especiais",
+     "disciplina": "Português",
+     "tipo_reforco": "Easy",
+     "concluido": false,
+     "ignorado": false,
+     "q": 18,
+     "a": 15,
+     "min": 0,
+     "link": null
+    },
+    {
      "aid": 118438,
      "titulo": "Limitações Constitucionais ao Poder de Tributar",
      "disciplina": "Direito Tributário",
@@ -395,6 +407,18 @@
      "ignorado": false,
      "q": 25,
      "a": 19,
+     "min": 0,
+     "link": null
+    },
+    {
+     "aid": 118193,
+     "titulo": "Organização Administrativa.",
+     "disciplina": "Direito Administrativo",
+     "tipo_reforco": "Easy",
+     "concluido": false,
+     "ignorado": false,
+     "q": 20,
+     "a": 16,
      "min": 0,
      "link": null
     }
@@ -1081,9 +1105,9 @@
    "q": 61,
    "a": 52,
    "pct": 85.24,
-   "media": 84.13,
+   "media": 84.27,
    "mediana": 85.2,
-   "decil": 6,
+   "decil": 5,
    "tendencia": null
   },
   {
@@ -1093,7 +1117,7 @@
    "q": 41,
    "a": 35,
    "pct": 85.36,
-   "media": 82.28,
+   "media": 82.24,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1105,7 +1129,7 @@
    "q": 47,
    "a": 38,
    "pct": 80.85,
-   "media": 77.6,
+   "media": 77.58,
    "mediana": 79.1,
    "decil": 6,
    "tendencia": null
@@ -1117,7 +1141,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 86.25,
+   "media": 86.31,
    "mediana": 87.5,
    "decil": 7,
    "tendencia": null
@@ -1126,12 +1150,12 @@
    "sigla": "DTRIB",
    "disciplina": "Direito Tributário",
    "peso": 0,
-   "q": 50,
-   "a": 42,
-   "pct": 84,
-   "media": 79.02,
-   "mediana": 80,
-   "decil": 7,
+   "q": 74,
+   "a": 65,
+   "pct": 87.83,
+   "media": 81.35,
+   "mediana": 82.4,
+   "decil": 8,
    "tendencia": null
   },
   {
@@ -1153,7 +1177,7 @@
    "q": 49,
    "a": 44,
    "pct": 89.79,
-   "media": 79.53,
+   "media": 79.71,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
@@ -1165,7 +1189,7 @@
    "q": 39,
    "a": 34,
    "pct": 87.17,
-   "media": 75.46,
+   "media": 75.45,
    "mediana": 76.9,
    "decil": 10,
    "tendencia": null
@@ -1184,15 +1208,15 @@
   }
  ],
  "tempo": {
-  "total_min": 3230,
+  "total_min": 3410,
   "por_tipo": {
    "Teoria": 1550,
-   "Questões": 1140,
+   "Questões": 1200,
    "Mapeamento": 300,
-   "Revisão": 210
+   "Revisão": 270
   },
   "reforcos_min": 0,
-  "aprofundamentos_min": 30,
+  "aprofundamentos_min": 90,
   "disciplinas": [
    {
     "sigla": "CTBGA",
@@ -1200,11 +1224,15 @@
    },
    {
     "sigla": "TINFO",
-    "min": 690
+    "min": 810
    },
    {
     "sigla": "AUD",
     "min": 590
+   },
+   {
+    "sigla": "DTRIB",
+    "min": 210
    },
    {
     "sigla": "PORT",
@@ -1216,10 +1244,6 @@
    },
    {
     "sigla": "DCON",
-    "min": 150
-   },
-   {
-    "sigla": "DTRIB",
     "min": 150
    },
    {
@@ -1272,6 +1296,15 @@
    "a": 16,
    "pct": 80,
    "media": 85.9,
+   "link": null
+  },
+  {
+   "titulo": "Morfologia: Substantivo, Adjetivo, Advérbio, Artigo, Numeral, Interjeição e Palavras Especiais",
+   "sigla": "PORT",
+   "q": 18,
+   "a": 15,
+   "pct": 83.3,
+   "media": 83.6,
    "link": null
   }
  ],
