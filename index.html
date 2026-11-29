@@ -846,7 +846,7 @@ let _syncSt='idle';
 const canon=v=>{if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';return JSON.stringify(v);};
 const canonRaw=raw=>{try{return canon(JSON.parse(raw));}catch(e){return String(raw);}};
 const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length;};
-const SYNC_KEYS=['feitos','feitos_dt','fora_feitos','ciclo_volta','cicloNum','horas','horas_dia','dias_trabalho','historico_diario','rev_anki','rev_nlm','rev_caderno','rev_1h30','rev_topicos','anki_meta','dif_base_materias','criticos_manuais','edital_status','guruja_data','plano_semanal','urgentes_ia','ia_hist','theme_mode','ciclo_versao','ciclo_extras','rev_profunda_hist','decisao_cfg','mit','semana_cfg','ia_ajustes','ia_combinados','ia_briefing','ia_fechamentos','ia_dia','alvo_nota','cad_rot','anki_filtro','anki_filtro_hist','lacunas_semana','edital_rs_saiu','rev_sessoes','anki_dias','cad_dias'];
+const SYNC_KEYS=['feitos','feitos_dt','fora_feitos','ciclo_volta','cicloNum','horas','horas_dia','dias_trabalho','historico_diario','rev_anki','rev_nlm','rev_caderno','rev_1h30','rev_topicos','anki_meta','dif_base_materias','criticos_manuais','edital_status','guruja_data','plano_semanal','urgentes_ia','ia_hist','theme_mode','ciclo_versao','ciclo_extras','rev_profunda_hist','decisao_cfg','mit','semana_cfg','ia_ajustes','ia_combinados','ia_briefing','ia_fechamentos','ia_dia','alvo_nota','cad_rot','anki_filtro','anki_filtro_hist','lacunas_semana','edital_rs_saiu','rev_sessoes','anki_dias','cad_dias','rev_assuntos'];
 const SYNC_VOLATEIS=new Set(['ultimo_acesso']);   // por aparelho: nunca sincroniza
 const SYNC_LAYOUT=new Set(['feitos','feitos_dt','ciclo_volta','horas_dia','dias_trabalho']);
 const _mkClient=()=>{const{url,key}=Sync.getCfg();return window.supabase.createClient(url,key);};
@@ -6968,6 +6968,9 @@ function calcPrioridadesQuestoes(){
   }catch(e){}
   const qp=calcQuestoesPrioridade(lsGet('historico_diario',[]));
   if(qp.top)out.push({score:90,ic:'📉',titulo:`${qp.top.mat}: ${qp.top.pct}% nos últimos 7 dias`,mat:qp.top.mat,motivo:`Pior desempenho ponderado pelo peso na prova (${qp.top.questoes} questões; ontem e hoje pesam mais). Cada questão aqui rende mais ponto por minuto.`});
+  try{const af=calcAssuntosFracos().lista.filter(x=>x.venc);
+    if(af.length){const x=af[0];out.push({score:92,ic:'🪜',titulo:`Escada: ${af.length>1?`${af.length} assuntos com rodada pendente, o primeiro é`:'rodada pendente de'} ${x.mat} · ${String(x.assunto).slice(0,50)}`,mat:x.mat,motivo:x.guruja?`O Guruja mostra ${x.pct}% neste assunto e você ainda não fez nenhuma rodada de 5 questões no app. Rodada de 5 sem consultar nada decide se o buraco é real.`:`Rodada ${x.falhas>0?'de volta ao início (a última ficou abaixo de 80%)':'agendada'}: 5 questões novas, meta 80%. Duas rodadas seguidas ≥80% tiram o assunto da lista.`});}
+  }catch(e){}
   const ed=errosDominantes(28).find(m=>m.total>=5&&m.pct>=40);
   if(ed)out.push({score:85,ic:'🧬',titulo:`${ed.mat}: seu erro dominante é “${ed.dom.l}” (${ed.pct}% de ${ed.total})`,mat:ed.mat,motivo:`O remédio é diferente de “fazer mais questões”: ${ed.dom.rem}`});
   const ult={};lsGet('historico_diario',[]).forEach(r=>{if(r&&(parseInt(r.questoes)||0)>0&&r.materia){const dk=dkDoReg(r);if(dk&&dk>(ult[r.materia]||''))ult[r.materia]=dk;}});
@@ -7037,9 +7040,9 @@ function CausasErro({erros,valor,onChange,cardsErro,onCards}){
 }
 
 // ── UI: registro rápido (questões · tempo · acertos) reutilizável em qualquer sub-aba ──
-function RegistroQTA({area,titulo,cor='#60a5fa',matsLista,matFixa,matInicial,qPadrao,minPadrao,mostraRitmo=false,semHist=false,rotuloHoras,aviso,onAddHoras,onSalvo,botao='💾 Registrar'}){
+function RegistroQTA({area,titulo,cor='#60a5fa',matsLista,matFixa,matInicial,assuntoInicial,qPadrao,minPadrao,mostraRitmo=false,semHist=false,rotuloHoras,aviso,onAddHoras,onSalvo,botao='💾 Registrar'}){
   const[mat,setMat]=useState(matFixa||matInicial||'');
-  const[assunto,setAssunto]=useState('');
+  const[assunto,setAssunto]=useState(assuntoInicial||'');
   const[q,setQ]=useState(qPadrao?String(qPadrao):'');const[a,setA]=useState('');const[min,setMin]=useState(minPadrao?String(minPadrao):'');
   const[causas,setCausas]=useState({});const[cardsErro,setCardsErro]=useState('');
   const[ok,setOk]=useState(false);
@@ -7048,12 +7051,12 @@ function RegistroQTA({area,titulo,cor='#60a5fa',matsLista,matFixa,matInicial,qPa
   const erros=Math.max(0,qn-an);
   const pct=qn>0?Math.round(an/qn*100):null;
   const matUso=matFixa||mat;
-  const pronto=!!matUso&&(qn>0||mn>0);
+  const pronto=!!matUso&&(qn>0||mn>0)&&(qn===0||a!=='');
   const inp=c=>({width:'100%',padding:'9px 6px',borderRadius:8,border:`1px solid ${cor}55`,background:`${cor}0d`,color:c||'#f1f5f9',fontSize:17,fontWeight:800,textAlign:'center',outline:'none',boxSizing:'border-box',fontFamily:mono});
   const salvar=()=>{
     if(!pronto)return;
     addSessao({area,mat:matUso,assunto,q:qn,a:an,min:mn,causas:totalCausas(causas)>0?causas:null,cardsErro,semHist,rotuloHoras},onAddHoras);
-    setQ(qPadrao?String(qPadrao):'');setA('');setMin(minPadrao?String(minPadrao):'');setAssunto('');setCausas({});setCardsErro('');
+    setQ(qPadrao?String(qPadrao):'');setA('');setMin(minPadrao?String(minPadrao):'');setAssunto(assuntoInicial||'');setCausas({});setCardsErro('');
     if(!matFixa&&!matInicial)setMat('');
     setOk(true);setTimeout(()=>setOk(false),2200);if(onSalvo)onSalvo();
   };
@@ -7073,7 +7076,7 @@ function RegistroQTA({area,titulo,cor='#60a5fa',matsLista,matFixa,matInicial,qPa
       {pct!=null&&a!==''&&<div style={{fontSize:14,fontWeight:800,fontFamily:mono,textAlign:'center',color:pct>=80?'#34d399':pct>=60?'#fbbf24':'#f87171',marginBottom:6}}>{pct}% de acerto{mostraRitmo&&mn>0?` · ${Math.round(mn*60/qn)} s por questão`:''}</div>}
       {a!==''&&erros>0&&<CausasErro erros={erros} valor={causas} onChange={setCausas} cardsErro={cardsErro} onCards={setCardsErro}/>}
       <button onClick={salvar} disabled={!pronto} style={{width:'100%',padding:'12px',borderRadius:9,border:'none',background:pronto?cor:'rgba(148,163,184,.2)',color:pronto?'#0f172a':'#aab6c8',fontSize:15,fontWeight:900,cursor:pronto?'pointer':'default'}}>{ok?'✅ SALVO!':botao}</button>
-      {!pronto&&<div style={{fontSize:12,color:'#fb923c',textAlign:'center',marginTop:5}}>Falta: {!matUso?'escolher a matéria':'questões ou tempo'}</div>}
+      {!pronto&&<div style={{fontSize:12,color:'#fb923c',textAlign:'center',marginTop:5}}>Falta: {!matUso?'escolher a matéria':(qn>0&&a==='')?'acertos (sem eles o app conta 0%)':'questões ou tempo'}</div>}
     </div>
   );
 }
@@ -7099,6 +7102,161 @@ function TentativaForm({t,onSave,onCancel}){
         <button onClick={()=>{if(qn>0)onSave({q:qn,a:an,min:parseInt(min)||0,causas,cardsErro});}} disabled={!qn} style={{flex:2,padding:'10px',borderRadius:8,border:'none',background:qn?'#60a5fa':'rgba(148,163,184,.2)',color:qn?'#0f172a':'#aab6c8',fontSize:14,fontWeight:900,cursor:qn?'pointer':'default'}}>🔁 Registrar tentativa</button>
         <button onClick={onCancel} style={{flex:1,padding:'10px',borderRadius:8,border:'1px solid var(--border)',background:'transparent',color:'var(--text4)',fontSize:14,cursor:'pointer'}}>cancelar</button>
       </div>
+    </div>
+  );
+}
+
+// ═══ ASSUNTOS FRACOS · 29/11 — ranking por assunto, remédio por causa do erro, escada de revisão ═══
+const PLANO_CAUSA={
+  nao_sabia:['Volte na teoria só deste assunto (aula, resumo ou podcast no NotebookLM). Sem pular parte.','Explique em voz alta, sem olhar, como se desse aula. Onde travar, volte e releia.','Crie 3 a 5 cards no Anki Profundo do que travou.','Só depois faça uma rodada de 5 questões novas deste assunto.'],
+  pegadinha:['Leia o dispositivo (artigo, prazo, exceção) uma vez, devagar.','Faça cards de lei seca com a palavra exata: número do artigo, prazo, “exceto”, “somente”.','Faça uma rodada de 5 questões e confira cada resposta contra o texto da lei.'],
+  interpretacao:['Refaça as questões erradas sublinhando o comando antes de olhar as alternativas (“incorreta”, “exceto”, “somente”).','Escreva em uma linha por que cada alternativa errada está errada.','Faça uma rodada de 5 questões novas aplicando o mesmo método.'],
+  desatencao:['Faça 5 questões sem pressa: releia o enunciado e a alternativa antes de marcar.','Anote o que causou o erro (pressa, cansaço, chute). Se for cansaço, mude o horário deste assunto.','Repita a rodada no mesmo ritmo.']
+};
+const PLANO_TEORIA=['Duas rodadas seguidas abaixo de 80%: o buraco é de base, e mais questão sozinha não resolve.','Reveja a teoria do assunto do começo (aula ou podcast), dizendo em voz alta o que cada regra afirma.','Revise os cards do assunto no Anki Profundo: apague os que não servem e crie os que faltam.','Só então volte para uma rodada de 5 questões.'];
+const limpaAssunto=a=>{const t=String(a||'').replace(/^Reforço( nº \d+)?\s*[—-]\s*/,'').replace(/\.\s*$/,'').trim();return /^Revisão —|^Caderno de erros/.test(t)?'':t;};
+const chaveAssunto=(mat,ass)=>{const n=String(ass||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();return n?`${mat}|${n}`:'';};
+function sessoesQuestoesTodas(){ // historico_diario + rev_sessoes, sem contar duas vezes; com a causa dos erros
+  const cs={};lsGet('rev_sessoes',[]).forEach(s=>{if(s&&s.causas)cs[s.id]=s.causas;});
+  const m=new Map();
+  lsGet('historico_diario',[]).forEach(r=>{
+    if(!r)return;const q=parseInt(r.questoes)||0;if(q<=0||r.origem==='guruja_simulado')return;
+    const id=r.id||('h'+(r.dt||Math.random()));
+    m.set(id,{id,dia:dkDoReg(r),dt:r.dt||0,mat:r.materia||'',assunto:r.assunto||'',q,a:Math.min(q,parseInt(r.acertei)||0),causas:cs[id]||null});
+  });
+  lsGet('rev_sessoes',[]).forEach(s=>{if(!s||!(s.q>0)||m.has(s.id))return;m.set(s.id,{id:s.id,dia:s.dia||'',dt:s.dt||0,mat:s.mat||'',assunto:s.assunto||'',q:s.q,a:Math.min(s.q,s.a||0),causas:s.causas||null});});
+  return [...m.values()];
+}
+// Rodada = dia com 5+ questões do assunto. ≥80% avança; <80% volta ao início; 2 seguidas ≥80% (dias diferentes) = sai da lista; 2 ruins seguidas = teoria nova.
+function calcAssuntosFracos(){
+  const hoje=getDK();const fora=lsGet('rev_assuntos',{});const ini60=diaDK(-60),ini30=diaDK(-30);
+  const grupos=new Map();let semQ=0;
+  sessoesQuestoesTodas().forEach(s=>{
+    if(!s.mat||!s.dia||!EDITAL_MATS.includes(s.mat))return;
+    const ass=limpaAssunto(s.assunto);const k=chaveAssunto(s.mat,ass);
+    if(!k){if(s.dia>=ini30)semQ+=s.q;return;}
+    const g=grupos.get(k)||{k,mat:s.mat,assunto:ass,dt:0,sess:[]};
+    if((s.dt||0)>=g.dt){g.dt=s.dt||0;g.assunto=ass;}
+    g.sess.push(s);grupos.set(k,g);
+  });
+  const lista=[],dominados=[];let ocultos=0;
+  grupos.forEach(g=>{
+    const porDia={};g.sess.forEach(s=>{const o=porDia[s.dia]=porDia[s.dia]||{dk:s.dia,q:0,a:0};o.q+=s.q;o.a+=s.a;});
+    const dias=Object.values(porDia).sort((x,y)=>x.dk.localeCompare(y.dk));
+    const rec=dias.filter(d=>d.dk>=ini60);
+    const q=rec.reduce((t,d)=>t+d.q,0),a=rec.reduce((t,d)=>t+d.a,0);
+    const rod=dias.filter(d=>d.q>=5);
+    let seq=0,falhas=0,domEm=null,ruim=false;
+    rod.forEach(r=>{if(r.a/r.q>=0.8){seq++;falhas=0;if(seq>=2&&!domEm)domEm=r.dk;}else{seq=0;falhas++;domEm=null;ruim=true;}});
+    if(domEm){if(domEm>=ini30)dominados.push({k:g.k,mat:g.mat,assunto:g.assunto,domEm});return;}
+    if(q<5)return;
+    const pct=Math.round(a/q*100);
+    if(!(pct<80||ruim))return;
+    const ult=dias[dias.length-1].dk,ultRod=rod.length?rod[rod.length-1].dk:null;
+    if(fora[g.k]&&!(falhas>0&&ultRod&&ultRod>fora[g.k])){ocultos++;return;}
+    const ult2=rod.slice(-2);const q2=ult2.reduce((t,d)=>t+d.q,0),a2=ult2.reduce((t,d)=>t+d.a,0);
+    const pctRef=q2>0?Math.round(a2/q2*100):pct;
+    let prox;if(!ultRod)prox=somaDias(ult,1);else if(seq===0)prox=somaDias(ultRod,1);else prox=somaDias(ultRod,3);
+    const causas={};let ct=0;g.sess.forEach(s=>{if(s.causas&&s.dia>=ini60)CAUSAS_ERRO.forEach(c=>{const n=parseInt(s.causas[c.id])||0;if(n){causas[c.id]=(causas[c.id]||0)+n;ct+=n;}});});
+    const domId=ct>0?Object.entries(causas).sort((x,y)=>y[1]-x[1])[0][0]:null;
+    const diasSem=difDias(ult,hoje);const venc=prox<=hoje;
+    lista.push({k:g.k,mat:g.mat,assunto:g.assunto,q,a,pct,pctRef,ult,ultRod,diasSem,seq,falhas,rod:rod.length,causas,ct,dom:domId?CAUSAS_ERRO.find(c=>c.id===domId):null,prox,venc,guruja:false,
+      score:((100-pctRef)+Math.min(diasSem,14)*1.2+(falhas>=2?12:0)+(venc?18:0))*Math.min(1,0.6+0.4*q/20)});
+  });
+  try{const sn=snapGuruja();((sn&&sn.fracos)||[]).forEach(f=>{
+    try{
+      const pct=parseFloat(f.pct);if(!(pct<80)||!((f.q||0)>=5))return;
+      const mat=matDaSigla(f.sigla,f.disciplina);if(!mat||!EDITAL_MATS.includes(mat))return;
+      const ass=limpaAssunto(f.titulo);const k=chaveAssunto(mat,ass);if(!k||grupos.has(k)||fora[k])return;
+      for(const k2 of grupos.keys()){if(assuntosParecidos(k,k2))return;}
+      lista.push({k,mat,assunto:ass,q:f.q,a:f.a||0,pct:Math.round(pct),pctRef:Math.round(pct),ult:null,ultRod:null,diasSem:null,seq:0,falhas:0,rod:0,causas:{},ct:0,dom:null,prox:hoje,venc:true,guruja:true,
+        score:(100-pct)+7*1.2+18});
+    }catch(e){}
+  });}catch(e){}
+  lista.sort((x,y)=>y.score-x.score);
+  return{lista,dominados:dominados.sort((x,y)=>y.domEm.localeCompare(x.domEm)),semQ,ocultos};
+}
+const _STOP=new Set(['de','da','do','das','dos','ao','aos','a','o','as','os','e','em','no','na','nos','nas','para','por']);
+const _toks=k=>new Set(String(k.split('|')[1]||'').split(' ').filter(t=>t&&!_STOP.has(t)));
+function assuntosParecidos(k1,k2){ // mesma matéria e 70%+ das palavras em comum (ex.: “Limitações ao Poder de Tributar” × “Limitações Constitucionais ao Poder de Tributar”)
+  if(k1.split('|')[0]!==k2.split('|')[0])return false;
+  const a=_toks(k1),b=_toks(k2);if(!a.size||!b.size)return false;
+  let c=0;a.forEach(t=>{if(b.has(t))c++;});return c/Math.max(a.size,b.size)>=0.7;
+}
+const rotuloProx=(prox,hoje)=>{const d=difDias(hoje,prox);return d<0?`atrasada ${-d}d`:d===0?'hoje':d===1?'amanhã':fmtDM(prox);};
+
+function AssuntosFracos({onAddHoras}){
+  const[,setV]=useState(0);const[aberto,setAberto]=useState(null);const[reg,setReg]=useState(null);const[verDom,setVerDom]=useState(false);
+  const hoje=getDK();const mono="'DM Mono',monospace";
+  const d=calcAssuntosFracos();const top=d.lista.slice(0,5);
+  const corPct=p=>p>=80?'#34d399':p>=60?'#fbbf24':'#f87171';
+  const tirar=it=>{if(!window.confirm(`Tirar “${it.assunto}” da lista de assuntos fracos?\nEle volta sozinho se uma rodada futura ficar abaixo de 80%.`))return;lsSet('rev_assuntos',{...lsGet('rev_assuntos',{}),[it.k]:hoje});setAberto(null);setReg(null);setV(x=>x+1);};
+  const passosDe=it=>{
+    if(it.falhas>=2)return{titulo:'Teoria nova antes de qualquer questão',lista:PLANO_TEORIA,nota:''};
+    if(it.dom)return{titulo:`Seu erro aqui é “${it.dom.l}”`,lista:PLANO_CAUSA[it.dom.id]||[],nota:''};
+    const sug=it.pct<50?'nao_sabia':'pegadinha';
+    return{titulo:'Sem causa classificada ainda',lista:PLANO_CAUSA[sug]||[],nota:`Até você classificar os erros ao registrar, o app assume “${CAUSAS_ERRO.find(c=>c.id===sug).l}” (${it.pct<50?'acerto abaixo de 50%':'acerto entre 50% e 79%'}).`};
+  };
+  return(
+    <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(232,121,249,.06)',border:'1px solid rgba(232,121,249,.35)',marginBottom:10}}>
+      <div style={{display:'flex',alignItems:'center',marginBottom:4}}>
+        <div style={{flex:1,fontSize:13,color:'#e879f9',fontFamily:mono,fontWeight:800,letterSpacing:'1px'}}>🪜 ASSUNTOS FRACOS — ranking, remédio e escada</div>
+        <div style={{fontSize:14,fontWeight:900,color:'var(--text)',fontFamily:mono}}>{d.lista.length}</div>
+      </div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:8}}>Rodada = dia com 5+ questões do assunto. 80% ou mais avança; abaixo disso a escada volta ao início. Duas rodadas seguidas ≥80%, em dias diferentes, tiram o assunto da lista. Duas ruins seguidas pedem teoria nova.</div>
+      {top.length===0&&<div style={{fontSize:14,color:'var(--text4)',lineHeight:1.5}}>Nenhum assunto fraco por enquanto. Ao registrar questões, preencha o <b>assunto</b>: com 5+ questões abaixo de 80% ele entra aqui com o plano de ataque.</div>}
+      {top.map((it,i)=>{const ab=aberto===it.k;const pl=ab?passosDe(it):null;
+        const atual=1+it.seq;const passos=['Corrigir pelo plano','Rodada 1 ≥80%','Rodada 2 ≥80% (outro dia)','Sai da lista'];
+        return(
+        <div key={it.k} style={{borderTop:'1px solid rgba(148,163,184,.14)',padding:'8px 0'}}>
+          <div onClick={()=>{setAberto(ab?null:it.k);setReg(null);}} style={{display:'flex',gap:8,alignItems:'center',cursor:'pointer'}}>
+            <b style={{fontFamily:mono,color:'#e879f9',width:16}}>{i+1}</b>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{it.mat}</div>
+              <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{it.assunto}</div>
+              <div style={{fontSize:12,color:'var(--text4)',marginTop:2,lineHeight:1.4}}>
+                {it.guruja?`Guruja: ${it.a}/${it.q} · ainda sem rodada no app`:`${it.a}/${it.q} questões · ${it.rod} rodada(s) · último estudo ${it.diasSem===0?'hoje':`há ${it.diasSem}d`}`}
+              </div>
+              <div style={{fontSize:13,fontWeight:700,marginTop:2,color:it.venc?'#f87171':'#94a3b8'}}>🪜 próxima rodada: {rotuloProx(it.prox,hoje)}{it.falhas>=2?' · teoria nova':''}</div>
+            </div>
+            <div style={{textAlign:'right',flexShrink:0}}>
+              <div style={{fontSize:18,fontWeight:900,fontFamily:mono,color:corPct(it.pctRef)}}>{it.pctRef}%</div>
+              <div style={{fontSize:11,color:'var(--text4)'}}>{ab?'▲':'▼'}</div>
+            </div>
+          </div>
+          {ab&&(
+            <div style={{marginTop:8,paddingLeft:24}}>
+              <div style={{fontSize:12,fontFamily:mono,color:'#fb923c',fontWeight:800,letterSpacing:'1px',marginBottom:3}}>🧬 POR QUE ERRA AQUI</div>
+              {it.ct>0?CAUSAS_ERRO.map(c=>{const n=it.causas[c.id]||0;if(!n)return null;return(
+                <div key={c.id} style={{display:'flex',alignItems:'center',gap:6,fontSize:13,color:'var(--text)',padding:'1px 0'}}>
+                  <span style={{flex:1}}>{c.ic} {c.l}</span><b style={{fontFamily:mono,color:c.cor}}>{n}</b><span style={{fontSize:11,color:'var(--text4)',width:34,textAlign:'right'}}>{Math.round(n/it.ct*100)}%</span>
+                </div>);})
+                :<div style={{fontSize:13,color:'var(--text4)',lineHeight:1.5}}>Nenhum erro deste assunto foi classificado. Ao registrar a rodada, distribua os erros em não sabia, pegadinha, interpretação ou desatenção.</div>}
+              <div style={{fontSize:12,fontFamily:mono,color:'#34d399',fontWeight:800,letterSpacing:'1px',margin:'8px 0 3px'}}>💊 PLANO DE ATAQUE — {pl.titulo}</div>
+              {pl.lista.map((p,j)=><div key={j} style={{fontSize:13,color:'#c2ccd8',lineHeight:1.5,padding:'1px 0'}}><b style={{fontFamily:mono,color:'#34d399'}}>{j+1}.</b> {p}</div>)}
+              {pl.nota&&<div style={{fontSize:12,color:'var(--text4)',marginTop:3,lineHeight:1.4}}>{pl.nota}</div>}
+              <div style={{fontSize:12,fontFamily:mono,color:'#60a5fa',fontWeight:800,letterSpacing:'1px',margin:'8px 0 4px'}}>🪜 ESCADA</div>
+              <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
+                {passos.map((p,j)=>{const feito=j<atual,ag=j===atual;return(
+                  <span key={j} style={{padding:'4px 8px',borderRadius:7,fontSize:12,fontWeight:700,border:`1px solid ${ag?'#60a5fa':feito?'rgba(52,211,153,.4)':'var(--border)'}`,background:ag?'rgba(96,165,250,.14)':feito?'rgba(52,211,153,.08)':'transparent',color:ag?'#60a5fa':feito?'#34d399':'var(--text4)'}}>{feito?'✓ ':ag?'▶ ':''}{p}</span>);})}
+              </div>
+              {it.falhas>0&&<div style={{fontSize:12,color:'#f87171',marginTop:4,lineHeight:1.4}}>A última rodada ficou abaixo de 80%{it.ultRod?` (${fmtDM(it.ultRod)})`:''}: a escada voltou ao início.</div>}
+              <div style={{display:'flex',gap:6,marginTop:8}}>
+                <button onClick={()=>setReg(reg===it.k?null:it.k)} style={{flex:2,padding:'10px',borderRadius:8,border:'none',background:'#e879f9',color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>{reg===it.k?'fechar registro':'▶ Registrar rodada'}</button>
+                <button onClick={()=>tirar(it)} style={{flex:1,padding:'10px',borderRadius:8,border:'1px solid var(--border)',background:'transparent',color:'var(--text4)',fontSize:13,cursor:'pointer'}}>tirar da lista</button>
+              </div>
+              {reg===it.k&&<div style={{marginTop:8}}><RegistroQTA key={'af'+it.k} area="questoes" titulo={`▶ RODADA — ${it.assunto}`} cor="#e879f9" matFixa={it.mat} assuntoInicial={it.assunto} qPadrao={5} aviso="Mínimo 5 questões novas deste assunto, sem consultar nada antes. Meta: 80% ou mais." onAddHoras={onAddHoras} onSalvo={()=>{setReg(null);setV(x=>x+1);}} botao="💾 Registrar rodada"/></div>}
+            </div>
+          )}
+        </div>);})}
+      {d.lista.length>top.length&&<div style={{fontSize:12,color:'var(--text4)',paddingTop:6,borderTop:'1px solid rgba(148,163,184,.14)'}}>+ {d.lista.length-top.length} assunto(s) fora do top 5. Ao resolver os de cima, eles sobem.</div>}
+      {d.semQ>0&&<div style={{fontSize:12,color:'#fb923c',paddingTop:6,lineHeight:1.4}}>⚠️ {d.semQ} questão(ões) dos últimos 30 dias estão sem assunto e não entram neste ranking. Preencha o assunto ao registrar.</div>}
+      {d.ocultos>0&&<div style={{fontSize:12,color:'var(--text4)',paddingTop:4}}>{d.ocultos} assunto(s) tirado(s) da lista por você.</div>}
+      {d.dominados.length>0&&(
+        <div style={{paddingTop:6}}>
+          <button onClick={()=>setVerDom(v=>!v)} style={{background:'none',border:'none',padding:0,color:'#34d399',fontSize:13,fontWeight:700,cursor:'pointer'}}>✅ Saíram da lista nos últimos 30 dias ({d.dominados.length}) {verDom?'▲':'▼'}</button>
+          {verDom&&d.dominados.map(x=><div key={x.k} style={{fontSize:13,color:'#c2ccd8',padding:'3px 0',lineHeight:1.4}}>{x.mat} · {x.assunto} <span style={{color:'var(--text4)',fontFamily:mono}}>({fmtDM(x.domEm)})</span></div>)}
+        </div>)}
     </div>
   );
 }
@@ -8110,6 +8268,7 @@ function TabRevisao({totalBlocos,tmSugestao,tmIA,onSyncHistorico,onAddHoras,anki
             <CadernoTEC onAddHoras={onAddHoras} onSyncHistorico={onSyncHistorico} onConcluir={onConcluir}/>
             <SemanaQuestoes/>
             <PrioridadesQuestoes/>
+            <AssuntosFracos onAddHoras={onAddHoras}/>
             <UltimasQuestoes/>
             <ErroDominantePainel/>
             {questPrior.top&&(
