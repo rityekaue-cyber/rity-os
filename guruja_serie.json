@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-11-29T07:12:32Z",
+  "gerado_em": "2026-11-30T07:11:57Z",
   "mat": {
    "PORT": {
     "q": 61,
@@ -34,15 +34,15 @@
     "a": 19,
     "min": 60
    },
+   "TINFO": {
+    "q": 79,
+    "a": 70,
+    "min": 1050
+   },
    "DCON": {
     "q": 49,
     "a": 44,
     "min": 150
-   },
-   "TINFO": {
-    "q": 39,
-    "a": 34,
-    "min": 810
    },
    "DEMP": {
     "q": 25,
@@ -67,13 +67,13 @@
   },
   "tipo": {
    "Teoria": 1550,
-   "Questões": 1200,
+   "Questões": 1440,
    "Mapeamento": 300,
    "Revisão": 270,
    "Reforços": 0,
    "Aprofundamentos": 90
   },
-  "atividades": 48
+  "atividades": 50
  },
  "dias": {
   "2026-11-12": {
@@ -421,6 +421,19 @@
     "Questões": 60,
     "Revisão": 60,
     "Aprofundamentos": 60
+   }
+  },
+  "2026-11-29": {
+   "atividades": 2,
+   "mat": {
+    "TINFO": {
+     "q": 40,
+     "a": 36,
+     "min": 240
+    }
+   },
+   "tipo": {
+    "Questões": 240
    }
   }
  }
