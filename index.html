@@ -847,7 +847,7 @@ const canon=v=>{if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&
 const canonRaw=raw=>{try{return canon(JSON.parse(raw));}catch(e){return String(raw);}};
 const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length;};
 const SYNC_KEYS=['feitos','feitos_dt','fora_feitos','ciclo_volta','cicloNum','horas','horas_dia','dias_trabalho','historico_diario','rev_anki','rev_nlm','rev_caderno','rev_1h30','rev_topicos','anki_meta','dif_base_materias','criticos_manuais','edital_status','guruja_data','plano_semanal','urgentes_ia','ia_hist','theme_mode','ciclo_versao','ciclo_extras','rev_profunda_hist','decisao_cfg','mit','semana_cfg','ia_ajustes','ia_combinados','ia_briefing','ia_fechamentos','ia_dia','alvo_nota','cad_rot','anki_filtro','anki_filtro_hist','lacunas_semana','edital_rs_saiu','rev_sessoes','anki_dias','cad_dias','rev_assuntos','anki_migr','ce_hist'];
-const SYNC_VOLATEIS=new Set(['ultimo_acesso']);   // por aparelho: nunca sincroniza
+const SYNC_VOLATEIS=new Set(['ultimo_acesso','ce_rascunho']);   // por aparelho: nunca sincroniza (ce_rascunho = sessão em andamento do Cadernos de erros)
 const SYNC_LAYOUT=new Set(['feitos','feitos_dt','ciclo_volta','horas_dia','dias_trabalho']);
 const _mkClient=()=>{const{url,key}=Sync.getCfg();return window.supabase.createClient(url,key);};
 const _setBase=(k,c)=>{try{localStorage.setItem('__base_'+k,hsh(c));}catch(e){}};
