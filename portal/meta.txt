@@ -1,17 +1,17 @@
-# meta — lido em 2026-11-29T15:08Z
-3ª Meta — Consolidar a base (início em 26 de novembro) — 9 / 22 atividades; 13 atividades pendentes | 3 reforços | 0 aprofundamentos | 9 disciplinas
-Desempenho atingido 89,7% | Horas estudadas 11h 30m | Questões resolvidas 68 | Média diária hora/estudo 3h 41m
-4ª Meta: prevista para 03 de dezembro, bloqueada. Sequência de estudos: 6 dias consecutivos.
+# meta — lido em 2026-11-30T17:21Z
+3ª Meta — Consolidar a base (início em 26 de novembro) — 12 / 22 atividades; 10 atividades pendentes | 3 reforços | 0 aprofundamentos | 9 disciplinas
+Desempenho atingido 89,7% | Horas estudadas 15h 30m | Questões resolvidas 88 | Média diária hora/estudo 3h 41m
+4ª Meta: prevista para 03 de dezembro, bloqueada. Sequência de estudos: 7 dias consecutivos.
 Abas: Atividades 22 | Reforços 3 | Aprofundamentos 2
 Atividades (#|disciplina|tipo|título|tempo|desempenho|código)
 1|Contabilidade Geral e Avançada|Mapeamento|Mapeamento Aula 01|01h 00m|-|CTBGA.2551.72834
 2|Tecnologia da Informação|Revisão|[TI I] Revisão Aula 03|01h 00m|-|TINFO.3857.109365
-3|Raciocínio Lógico|Revisão|Revisão Aula 00 (Parte I)|00h 00m|-|RLOG.3723.106240
+3|Raciocínio Lógico|Revisão|Revisão Aula 00 (Parte I)|01h 00m|-|RLOG.3723.106240
 4|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|02h 00m|90,0%|TINFO.3857.110739
 5|Contabilidade Geral e Avançada|Questões|Patrimônio: componentes patrimoniais|01h 00m|83,3%|CTBGA.2551.73410
 6|Auditoria Privada|Teoria|Julgamento Profissional. Evidência. Riscos.|01h 00m|-|AUD.3709.106121
-7|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|00h 00m|-|TINFO.3857.110741
-8|Raciocínio Lógico|Teoria|Conectivos Lógicos: Bicondicional|00h 00m|-|RLOG.3723.106243
+7|Tecnologia da Informação|Questões|[TI I] Modelagem Conceitual|02h 00m|90,0%|TINFO.3857.110741
+8|Raciocínio Lógico|Teoria|Conectivos Lógicos: Bicondicional|01h 00m|-|RLOG.3723.106243
 9|Contabilidade Geral e Avançada|Teoria|Contas contábeis. Teoria das contas.|01h 30m|-|CTBGA.2551.72843
 10|Auditoria Privada|Revisão|Revisão Aula 00|01h 00m|-|AUD.3709.106122
 11|Tecnologia da Informação|Teoria|[TI I] Modelagem Lógica (parte 1)|00h 00m|-|TINFO.3857.109367

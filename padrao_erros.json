@@ -1,40 +1,40 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-29T15:08:28Z",
+ "gerado_em": "2026-11-30T17:21:38Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 51,
-  "com_motivo": 21,
-  "cobertura_pct": 41.2,
+  "erros": 53,
+  "com_motivo": 23,
+  "cobertura_pct": 43.4,
   "motivo_predominante": "Desconhecimento",
-  "motivo_predominante_pct": 47.6
+  "motivo_predominante_pct": 52.2
  },
  "motivos": [
   {
    "motivo": "Desconhecimento",
-   "n": 10,
-   "pct": 47.6
+   "n": 12,
+   "pct": 52.2
   },
   {
    "motivo": "Confusão conceitual",
    "n": 7,
-   "pct": 33.3
+   "pct": 30.4
   },
   {
    "motivo": "Esquecimento",
    "n": 2,
-   "pct": 9.5
+   "pct": 8.7
   },
   {
    "motivo": "Erro de interpretação",
    "n": 1,
-   "pct": 4.8
+   "pct": 4.3
   },
   {
    "motivo": "Falta de atenção",
    "n": 1,
-   "pct": 4.8
+   "pct": 4.3
   }
  ],
  "disciplinas": [
@@ -133,9 +133,9 @@
   },
   {
    "nome": "Tecnologia da Informação",
-   "erros": 7,
-   "com_motivo": 2,
-   "cobertura_pct": 28.6,
+   "erros": 9,
+   "com_motivo": 4,
+   "cobertura_pct": 44.4,
    "motivo_predominante": "Desconhecimento",
    "motivo_predominante_pct": 100.0,
    "atividades": [
@@ -159,6 +159,15 @@
     },
     {
      "codigo": "TINFO.3857.110739",
+     "meta": 3,
+     "assunto": "[TI I] Modelagem Conceitual",
+     "q": 20,
+     "a": 18,
+     "erros": 2,
+     "motivo_predominante": "Desconhecimento"
+    },
+    {
+     "codigo": "TINFO.3857.110741",
      "meta": 3,
      "assunto": "[TI I] Modelagem Conceitual",
      "q": 20,

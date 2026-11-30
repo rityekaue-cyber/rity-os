@@ -1,6 +1,6 @@
-# desempenho — lido em 2026-11-29T15:08Z
+# desempenho — lido em 2026-11-30T17:22Z
 Desempenho Acumulado — Consolidar a base
-Desempenho atingido 87,7% | Horas estudadas 58h 50m | Questões resolvidas 416 | Média diária 3h 24m
+Desempenho atingido 87,8% | Horas estudadas 62h 50m | Questões resolvidas 436 | Média diária 3h 25m
 Disciplina|questões|acertos|desempenho|atividades|reforços|aprofundamentos|tempo total
 Auditoria Privada|-|-|-|1h14m|-|-|9h50m
 Contabilidade Geral e Avançada|47|38|80,8%|1h15m|-|-|15h
@@ -12,10 +12,10 @@ Direito Penal|20|19|95,0%|1h|-|-|1h
 Direito Tributário|74|65|87,8%|1h10m|-|-|3h30m
 Matemática Financeira|-|-|-|-|-|-|-
 Português|61|52|85,2%|1h10m|-|-|3h30m
-Raciocínio Lógico|-|-|-|53m|-|-|3h30m
-Tecnologia da Informação|59|52|88,1%|1h16m|-|30m|15h30m
-Total|416|365|87,7%|1h10m|-|30m|58h50m
-Tempo médio por dia da semana: Dom 2h17m | Seg 3h | Ter 3h15m | Qua 4h | Qui 4h40m | Sex 4h10m | Sáb 4h
-Distribuição do tempo por disciplina: TINFO 26,3% | CTBGA 25,4% | AUD 16,7% | DTRIB 5,9% | PORT 5,9% | RLOG 5,9% | DCON 4,2% | DCIV 3,3% | DADM 2,5% | DEMP 1,6% | DPEN 1,6%
-Sistemática de revisão (consolidado): Revisou 15,7% | Não revisou 84,2% | Não informado 0,0%
-Sistemática de conferência (consolidado): A cada questão 63,1% | Só ao final 36,8% | Não informado 0,0%
+Raciocínio Lógico|-|-|-|55m|-|-|5h30m
+Tecnologia da Informação|79|70|88,6%|1h20m|-|30m|17h30m
+Total|436|383|87,8%|1h11m|-|30m|62h50m
+Tempo médio por dia da semana: Dom 2h57m | Seg 2h30m | Ter 3h15m | Qua 4h | Qui 4h40m | Sex 4h10m | Sáb 4h
+Distribuição do tempo por disciplina: TINFO 27,8% | CTBGA 23,8% | AUD 15,6% | RLOG 8,7% | DTRIB 5,5% | PORT 5,5% | DCON 3,9% | DCIV 3,1% | DADM 2,3% | DEMP 1,5% | DPEN 1,5%
+Sistemática de revisão (consolidado): Revisou 20,0% | Não revisou 80,0% | Não informado 0,0%
+Sistemática de conferência (consolidado): A cada questão 65,0% | Só ao final 35,0% | Não informado 0,0%
