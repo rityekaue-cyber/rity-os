@@ -7605,6 +7605,7 @@ function CadernosErros({onAddHoras,onTentativa}){
   const bizu=comRegra.filter(t=>!bizuMat||t.mat===bizuMat).sort((a,b)=>((b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil))||(rep[b.mat+'|'+b.assunto]-rep[a.mat+'|'+a.assunto]));
   const hist=lsGet('ce_hist',[]).slice(-5).reverse();
   const inp={width:'100%',padding:'8px 9px',borderRadius:7,border:'1px solid rgba(96,165,250,.25)',background:'rgba(96,165,250,.05)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'};
+  const selSt={...inp,background:'#1e293b',colorScheme:'dark'};const optSt={background:'#1e293b',color:'#f1f5f9'};
   const btnRes=(ativo,cor)=>({width:42,height:38,borderRadius:8,border:`2px solid ${ativo?cor:'var(--border)'}`,background:ativo?`${cor}30`:'transparent',color:ativo?cor:'var(--text4)',fontSize:18,cursor:'pointer',flexShrink:0,padding:0});
   return(
     <div>
@@ -7637,9 +7638,9 @@ function CadernosErros({onAddHoras,onTentativa}){
         <div key={r.id} style={{padding:'9px 10px',borderRadius:10,border:`1px solid ${cor}`,borderLeft:`4px solid ${cor}`,background:'rgba(255,255,255,.02)',marginBottom:6}}>
           <div style={{display:'flex',alignItems:'center',gap:6}}>
             <b style={{fontFamily:mono,fontSize:14,color:'#60a5fa',width:30,flexShrink:0}}>Q{String(i+1).padStart(2,'0')}</b>
-            <select value={r.mat} onChange={x=>campo(i,'mat',x.target.value)} style={{...inp,flex:1,minWidth:0,padding:'8px 4px'}}>
-              <option value="">matéria…</option>
-              {EDITAL_MATS.map(m=><option key={m} value={m}>{m}</option>)}
+            <select value={r.mat} onChange={x=>campo(i,'mat',x.target.value)} style={{...selSt,flex:1,minWidth:0,padding:'8px 4px'}}>
+              <option value="" style={optSt}>matéria…</option>
+              {EDITAL_MATS.map(m=><option key={m} value={m} style={optSt}>{m}</option>)}
             </select>
             <button onClick={()=>marcar(i,'ok')} style={btnRes(ok,'#34d399')}>✅</button>
             <button onClick={()=>marcar(i,'erro')} style={btnRes(er,'#f87171')}>❌</button>
@@ -7706,9 +7707,9 @@ function CadernosErros({onAddHoras,onTentativa}){
         <summary style={{cursor:'pointer',fontSize:14,fontWeight:800,color:'#a78bfa',padding:'8px 2px'}}>📚 Bizu pré-prova — só as regras ({comRegra.length})</summary>
         <div style={{padding:'10px 12px',borderRadius:10,background:'rgba(167,139,250,.06)',border:'1px solid rgba(167,139,250,.3)'}}>
           <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Para ler nos 15 dias finais, uns 20 minutos por dia. Só as regras que você escreveu, sem as questões. Vêm primeiro os erros com certeza e os assuntos que mais se repetem.</div>
-          <select value={bizuMat} onChange={x=>setBizuMat(x.target.value)} style={{...inp,marginBottom:6}}>
-            <option value="">todas as matérias</option>
-            {matsBizu.map(m=><option key={m} value={m}>{m}</option>)}
+          <select value={bizuMat} onChange={x=>setBizuMat(x.target.value)} style={{...selSt,marginBottom:6}}>
+            <option value="" style={optSt}>todas as matérias</option>
+            {matsBizu.map(m=><option key={m} value={m} style={optSt}>{m}</option>)}
           </select>
           {bizu.length===0&&<div style={{fontSize:14,color:'var(--text4)'}}>Ainda não há regras. Escreva a “regra para a próxima vez” nos erros.</div>}
           {bizu.slice(0,40).map(t=><div key={t.id} style={{padding:'6px 0',borderTop:'1px solid rgba(148,163,184,.12)'}}>
