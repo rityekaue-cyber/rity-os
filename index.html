@@ -7635,7 +7635,7 @@ function CadernosErros({onAddHoras,onTentativa}){
         const ok=r.res==='ok',er=r.res==='erro',pu=r.res==='pulei';
         const fr=ceFragil(r);const vc=ok?(fr?'#fbbf24':'#34d399'):er?'#f87171':'#94a3b8';const cor=(ok||er||pu)?vc:'var(--border)';
         return(
-        <div key={r.id} style={{padding:'9px 10px',borderRadius:10,border:`2px solid ${cor}`,borderLeft:`8px solid ${cor}`,background:ok?(fr?'rgba(251,191,36,.18)':'rgba(52,211,153,.16)'):er?'rgba(248,113,113,.16)':pu?'rgba(148,163,184,.14)':'rgba(255,255,255,.02)',marginBottom:6,opacity:pu?.8:1}}>
+        <div key={r.id} style={{padding:'9px 10px',borderRadius:10,border:`2px solid ${cor}`,borderLeft:`8px solid ${cor}`,background:ok?(fr?'rgba(251,191,36,.42)':'rgba(52,211,153,.40)'):er?'rgba(248,113,113,.42)':pu?'rgba(148,163,184,.28)':'rgba(255,255,255,.02)',marginBottom:6,opacity:pu?.8:1}}>
           <div style={{display:'flex',alignItems:'center',gap:6}}>
             <b style={{fontFamily:mono,fontSize:14,color:(ok||er||pu)?vc:'#60a5fa',width:30,flexShrink:0}}>Q{String(i+1).padStart(2,'0')}</b>
             <select value={r.mat} onChange={x=>campo(i,'mat',x.target.value)} style={{...selSt,flex:1,minWidth:0,padding:'8px 4px'}}>
