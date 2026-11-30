@@ -7557,6 +7557,7 @@ function CadernosErros({onAddHoras,onTentativa}){
   const pausar=()=>mut(p=>({...p,acum:p.acum+(Date.now()-p.ini),rodando:false}));
   const marcar=(i,res)=>mut(p=>{
     const rows=p.rows.map(r=>({...r}));const r=rows[i];const el=elapsed(p);let marc=p.marc||0;
+    r.fechada=false;
     if(r.res===res){r.res='';r.t=null;r.cert='';r.causa='';}
     else{if(r.res===''&&p.rodando&&res!=='pulei'){r.t=Math.max(0,el-marc);marc=el;}r.res=res;if(res!=='erro')r.causa='';if(res==='pulei'){r.cert='';r.regra='';r.cod='';}}
     return{...p,rows,marc};
@@ -7566,6 +7567,11 @@ function CadernosErros({onAddHoras,onTentativa}){
     if(c==='mat'||c==='assunto')for(let j=i+1;j<rows.length;j++){const r=rows[j];if(r.res===''&&(r[c]===''||r[c]===ant))r[c]=val;}
     return{...p,rows};
   });
+  const concluir=i=>{
+    mut(p=>{const rows=p.rows.map(r=>({...r}));rows[i].fechada=true;if(i===rows.length-1){const u=rows[i];rows.push(ceLinha(u.mat||'',u.assunto||''));}return{...p,rows};});
+    setTimeout(()=>{try{const el=document.getElementById('ce-row-'+(i+1));if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'});}catch(x){}},120);
+  };
+  const reabrir=i=>mut(p=>({...p,rows:p.rows.map((r,j)=>j===i?{...r,fechada:false}:r)}));
   const add=()=>mut(p=>{const u=p.rows[p.rows.length-1]||{};return{...p,rows:[...p.rows,ceLinha(u.mat||'',u.assunto||'')]};});
   const rem=i=>mut(p=>p.rows.length<=1?p:{...p,rows:p.rows.filter((_,j)=>j!==i)});
   const zerar=()=>{if(!window.confirm('Apagar esta sessão sem gravar? As marcações serão perdidas.'))return;const n=ceNovo();setD(n);lsSet('ce_rascunho',n);setFechando(false);};
@@ -7617,7 +7623,7 @@ function CadernosErros({onAddHoras,onTentativa}){
           {!d.rodando?<button onClick={iniciar} style={{padding:'11px 16px',borderRadius:9,border:'none',background:'#34d399',color:'#0f172a',fontSize:15,fontWeight:900,cursor:'pointer'}}>{e>0?'▶ Continuar':'▶ Iniciar'}</button>
             :<button onClick={pausar} style={{padding:'11px 16px',borderRadius:9,border:'none',background:'#fbbf24',color:'#0f172a',fontSize:15,fontWeight:900,cursor:'pointer'}}>⏸ Pausar</button>}
         </div>
-        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginTop:6}}>Com o cronômetro rodando, cada ✅/❌ guarda o tempo daquela questão. Sem ele, a sessão funciona igual, só sem tempo. As marcações ficam salvas neste aparelho até você gravar.</div>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginTop:6}}>Com o cronômetro rodando, cada ✅/❌ guarda o tempo daquela questão. Sem ele, a sessão funciona igual, só sem tempo. As marcações ficam salvas neste aparelho até você gravar. <span style={{opacity:.7}}>(versão 30/11 · linha concluída)</span></div>
         <div style={{display:'flex',gap:10,fontSize:13,fontFamily:mono,marginTop:6,flexWrap:'wrap'}}>
           <span style={{color:'#34d399'}}>✅ {acertos}</span><span style={{color:'#f87171'}}>❌ {erros}</span>
           {frag>0&&<span style={{color:'#fbbf24'}}>🤔 {frag} frágil(eis)</span>}
@@ -7634,8 +7640,22 @@ function CadernosErros({onAddHoras,onTentativa}){
       {d.rows.map((r,i)=>{
         const ok=r.res==='ok',er=r.res==='erro',pu=r.res==='pulei';
         const fr=ceFragil(r);const vc=ok?(fr?'#fbbf24':'#34d399'):er?'#f87171':'#94a3b8';const cor=(ok||er||pu)?vc:'var(--border)';
+        if(r.fechada&&(ok||er||pu)){
+          const sol=ok?(fr?'#ca8a04':'#15803d'):er?'#dc2626':'#475569';
+          const cz=CE_CERTEZA.find(c=>c.id===r.cert);const cs=er&&r.causa?CAUSAS_ERRO.find(c=>c.id===r.causa):null;
+          return(
+          <div key={r.id} id={'ce-row-'+i} onClick={()=>reabrir(i)} style={{padding:'10px 12px',borderRadius:10,background:sol,marginBottom:6,cursor:'pointer',color:'#fff'}}>
+            <div style={{display:'flex',alignItems:'center',gap:8}}>
+              <b style={{fontFamily:mono,fontSize:15}}>Q{String(i+1).padStart(2,'0')}</b>
+              <span style={{fontSize:18}}>{ok?'✅':er?'❌':'⏭'}</span>
+              <span style={{flex:1,minWidth:0,fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{r.mat}{r.assunto?` · ${r.assunto}`:''}</span>
+              {r.t!=null&&<span style={{fontSize:12,fontFamily:mono}}>{ceFmt(r.t)}</span>}
+            </div>
+            <div style={{fontSize:12,marginTop:2,opacity:.95}}>{ok?(fr?'acertei com '+(r.cert==='chute'?'chute':'dúvida')+' (entra no caderno)':'acertei'+(cz?' com certeza':'')):er?'errei'+(cs?` · ${cs.l}`:'')+(cz?` · ${cz.l}`:''):'pulei'} · toque para editar</div>
+          </div>);
+        }
         return(
-        <div key={r.id} style={{padding:'9px 10px',borderRadius:10,border:`2px solid ${cor}`,borderLeft:`8px solid ${cor}`,background:ok?(fr?'rgba(251,191,36,.42)':'rgba(52,211,153,.40)'):er?'rgba(248,113,113,.42)':pu?'rgba(148,163,184,.28)':'rgba(255,255,255,.02)',marginBottom:6,opacity:pu?.8:1}}>
+        <div key={r.id} id={'ce-row-'+i} style={{padding:'9px 10px',borderRadius:10,border:`2px solid ${cor}`,borderLeft:`8px solid ${cor}`,background:ok?(fr?'rgba(251,191,36,.55)':'rgba(52,211,153,.50)'):er?'rgba(248,113,113,.55)':pu?'rgba(148,163,184,.35)':'rgba(255,255,255,.02)',marginBottom:6,opacity:pu?.8:1}}>
           <div style={{display:'flex',alignItems:'center',gap:6}}>
             <b style={{fontFamily:mono,fontSize:14,color:(ok||er||pu)?vc:'#60a5fa',width:30,flexShrink:0}}>Q{String(i+1).padStart(2,'0')}</b>
             <select value={r.mat} onChange={x=>campo(i,'mat',x.target.value)} style={{...selSt,flex:1,minWidth:0,padding:'8px 4px'}}>
@@ -7664,6 +7684,7 @@ function CadernosErros({onAddHoras,onTentativa}){
             <input value={r.regra} onChange={x=>campo(i,'regra',x.target.value)} placeholder="Regra para a próxima vez (curta: o que lembrar, artigo, exceção)" style={inp}/>
             <input value={r.cod} onChange={x=>campo(i,'cod',x.target.value)} placeholder="Nº da questão no TEC ou link (para refazer depois)" style={{...inp,marginTop:5}}/>
           </div>}
+          {(ok||er||pu)&&<button onClick={()=>concluir(i)} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'none',background:vc,color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>✔ Concluir Q{String(i+1).padStart(2,'0')} e ir para Q{String(i+2).padStart(2,'0')}</button>}
         </div>);})}
 
       <div style={{display:'flex',gap:6,marginBottom:12}}>
