@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-11-30T07:11:57Z",
+ "gerado_em": "2026-12-01T07:12:07Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 10,
-  "atividades_pendentes": 12,
+  "atividades_concluidas": 14,
+  "atividades_pendentes": 8,
   "atividades_ignoradas": 0,
-  "questoes": 88,
-  "acertos": 79,
-  "minutos": 810
+  "questoes": 132,
+  "acertos": 119,
+  "minutos": 1050
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-11-26T09:17:15.13",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 10,
+   "atividades_concluidas": 14,
    "atividades_ignoradas": 0,
-   "questoes": 88,
-   "acertos": 79,
-   "minutos": 810,
+   "questoes": 132,
+   "acertos": 119,
+   "minutos": 1050,
    "atividades": [
     {
      "aid": 72834,
@@ -73,10 +73,10 @@
      "tipo": "Revisão",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -153,10 +153,10 @@
      "tipo": "Teoria",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -217,10 +217,10 @@
      "tipo": "Questões",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 20,
+     "a": 17,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -313,10 +313,10 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 24,
+     "a": 23,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -407,6 +407,18 @@
      "ignorado": false,
      "q": 25,
      "a": 19,
+     "min": 0,
+     "link": null
+    },
+    {
+     "aid": 117961,
+     "titulo": "Morfologia: Pronomes, Preposição, Conjunção e Colocação Pronominal",
+     "disciplina": "Português",
+     "tipo_reforco": "Easy",
+     "concluido": false,
+     "ignorado": false,
+     "q": 24,
+     "a": 20,
      "min": 0,
      "link": null
     },
@@ -1102,13 +1114,13 @@
    "sigla": "PORT",
    "disciplina": "Português",
    "peso": 0,
-   "q": 61,
-   "a": 52,
-   "pct": 85.24,
-   "media": 84.33,
-   "mediana": 85.2,
-   "decil": 5,
-   "tendencia": null
+   "q": 85,
+   "a": 75,
+   "pct": 88.23,
+   "media": 85.47,
+   "mediana": 87,
+   "decil": 6,
+   "tendencia": "estavel"
   },
   {
    "sigla": "DCIV",
@@ -1117,7 +1129,7 @@
    "q": 41,
    "a": 35,
    "pct": 85.36,
-   "media": 82.2,
+   "media": 82.26,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1129,7 +1141,7 @@
    "q": 47,
    "a": 38,
    "pct": 80.85,
-   "media": 77.58,
+   "media": 77.59,
    "mediana": 79.1,
    "decil": 6,
    "tendencia": null
@@ -1141,9 +1153,21 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 86.26,
+   "media": 86.24,
    "mediana": 87.5,
    "decil": 7,
+   "tendencia": null
+  },
+  {
+   "sigla": "DPEN",
+   "disciplina": "Direito Penal",
+   "peso": 0,
+   "q": 40,
+   "a": 36,
+   "pct": 90,
+   "media": 84.53,
+   "mediana": 85,
+   "decil": 8,
    "tendencia": null
   },
   {
@@ -1159,25 +1183,13 @@
    "tendencia": null
   },
   {
-   "sigla": "DPEN",
-   "disciplina": "Direito Penal",
-   "peso": 0,
-   "q": 20,
-   "a": 19,
-   "pct": 95,
-   "media": 87.67,
-   "mediana": 90,
-   "decil": 8,
-   "tendencia": null
-  },
-  {
    "sigla": "TINFO",
    "disciplina": "Tecnologia da Informação",
    "peso": 0,
    "q": 79,
    "a": 70,
    "pct": 88.6,
-   "media": 80.03,
+   "media": 80.04,
    "mediana": 79.7,
    "decil": 9,
    "tendencia": "estavel"
@@ -1189,7 +1201,7 @@
    "q": 49,
    "a": 44,
    "pct": 89.79,
-   "media": 79.72,
+   "media": 79.7,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
@@ -1201,19 +1213,19 @@
    "q": 25,
    "a": 24,
    "pct": 96,
-   "media": 83.39,
+   "media": 83.25,
    "mediana": 84,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 3650,
+  "total_min": 3890,
   "por_tipo": {
-   "Teoria": 1550,
-   "Questões": 1440,
-   "Mapeamento": 300,
-   "Revisão": 270
+   "Teoria": 1610,
+   "Questões": 1560,
+   "Revisão": 330,
+   "Mapeamento": 300
   },
   "reforcos_min": 0,
   "aprofundamentos_min": 90,
@@ -1231,15 +1243,15 @@
     "min": 590
    },
    {
-    "sigla": "DTRIB",
-    "min": 210
+    "sigla": "RLOG",
+    "min": 330
    },
    {
     "sigla": "PORT",
-    "min": 210
+    "min": 270
    },
    {
-    "sigla": "RLOG",
+    "sigla": "DTRIB",
     "min": 210
    },
    {
@@ -1251,12 +1263,12 @@
     "min": 120
    },
    {
-    "sigla": "DADM",
-    "min": 90
+    "sigla": "DPEN",
+    "min": 120
    },
    {
-    "sigla": "DPEN",
-    "min": 60
+    "sigla": "DADM",
+    "min": 90
    },
    {
     "sigla": "DEMP",
