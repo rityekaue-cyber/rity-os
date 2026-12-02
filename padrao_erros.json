@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-02T11:25:47Z",
+ "gerado_em": "2026-12-02T15:07:15Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
@@ -273,7 +273,7 @@
   {
    "nome": "Auditoria Privada",
    "erros": 0,
-   "com_motivo": 0,
+   "com_motivo": null,
    "cobertura_pct": null,
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
@@ -329,7 +329,7 @@
   {
    "nome": "Matemática Financeira",
    "erros": 0,
-   "com_motivo": 0,
+   "com_motivo": null,
    "cobertura_pct": null,
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
@@ -338,7 +338,7 @@
   {
    "nome": "Raciocínio Lógico",
    "erros": 0,
-   "com_motivo": 0,
+   "com_motivo": null,
    "cobertura_pct": null,
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
