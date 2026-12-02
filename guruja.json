@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-01T07:12:07Z",
+ "gerado_em": "2026-12-02T07:12:09Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -8,15 +8,15 @@
   "target_id": 1094466,
   "data_inicio": "2026-11-26T09:17:15.13",
   "dias_atraso": 0,
-  "vezes_adiada": 0,
+  "vezes_adiada": 1,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 14,
-  "atividades_pendentes": 8,
+  "atividades_concluidas": 15,
+  "atividades_pendentes": 7,
   "atividades_ignoradas": 0,
   "questoes": 132,
   "acertos": 119,
-  "minutos": 1050
+  "minutos": 1170
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-11-26T09:17:15.13",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 14,
+   "atividades_concluidas": 15,
    "atividades_ignoradas": 0,
    "questoes": 132,
    "acertos": 119,
-   "minutos": 1050,
+   "minutos": 1170,
    "atividades": [
     {
      "aid": 72834,
@@ -329,10 +329,10 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -403,11 +403,11 @@
      "titulo": "Limitações Constitucionais ao Poder de Tributar",
      "disciplina": "Direito Tributário",
      "tipo_reforco": "Easy",
-     "concluido": false,
+     "concluido": true,
      "ignorado": false,
      "q": 25,
      "a": 19,
-     "min": 0,
+     "min": 60,
      "link": null
     },
     {
@@ -1117,7 +1117,7 @@
    "q": 85,
    "a": 75,
    "pct": 88.23,
-   "media": 85.47,
+   "media": 85.54,
    "mediana": 87,
    "decil": 6,
    "tendencia": "estavel"
@@ -1129,7 +1129,7 @@
    "q": 41,
    "a": 35,
    "pct": 85.36,
-   "media": 82.26,
+   "media": 82.3,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1153,7 +1153,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 86.24,
+   "media": 86.32,
    "mediana": 87.5,
    "decil": 7,
    "tendencia": null
@@ -1165,7 +1165,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.53,
+   "media": 84.2,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1177,7 +1177,7 @@
    "q": 74,
    "a": 65,
    "pct": 87.83,
-   "media": 81.3,
+   "media": 81.26,
    "mediana": 82.4,
    "decil": 8,
    "tendencia": null
@@ -1201,7 +1201,7 @@
    "q": 49,
    "a": 44,
    "pct": 89.79,
-   "media": 79.7,
+   "media": 79.67,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
@@ -1213,21 +1213,21 @@
    "q": 25,
    "a": 24,
    "pct": 96,
-   "media": 83.25,
+   "media": 83.38,
    "mediana": 84,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 3890,
+  "total_min": 4010,
   "por_tipo": {
-   "Teoria": 1610,
+   "Teoria": 1670,
    "Questões": 1560,
    "Revisão": 330,
    "Mapeamento": 300
   },
-  "reforcos_min": 0,
+  "reforcos_min": 60,
   "aprofundamentos_min": 90,
   "disciplinas": [
    {
@@ -1244,15 +1244,15 @@
    },
    {
     "sigla": "RLOG",
-    "min": 330
+    "min": 390
+   },
+   {
+    "sigla": "DTRIB",
+    "min": 270
    },
    {
     "sigla": "PORT",
     "min": 270
-   },
-   {
-    "sigla": "DTRIB",
-    "min": 210
    },
    {
     "sigla": "DCON",
@@ -1298,7 +1298,7 @@
    "q": 25,
    "a": 19,
    "pct": 76,
-   "media": 81.1,
+   "media": 81,
    "link": null
   },
   {
@@ -1307,7 +1307,7 @@
    "q": 20,
    "a": 16,
    "pct": 80,
-   "media": 85.9,
+   "media": 86,
    "link": null
   },
   {
@@ -1316,7 +1316,7 @@
    "q": 18,
    "a": 15,
    "pct": 83.3,
-   "media": 83.6,
+   "media": 83.7,
    "link": null
   }
  ],
