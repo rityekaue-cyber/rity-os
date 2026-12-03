@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-02T07:12:09Z",
+ "gerado_em": "2026-12-03T07:12:16Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 1,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 15,
-  "atividades_pendentes": 7,
+  "atividades_concluidas": 18,
+  "atividades_pendentes": 4,
   "atividades_ignoradas": 0,
-  "questoes": 132,
-  "acertos": 119,
-  "minutos": 1170
+  "questoes": 152,
+  "acertos": 138,
+  "minutos": 1470
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-11-26T09:17:15.13",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 15,
+   "atividades_concluidas": 18,
    "atividades_ignoradas": 0,
-   "questoes": 132,
-   "acertos": 119,
-   "minutos": 1170,
+   "questoes": 152,
+   "acertos": 138,
+   "minutos": 1470,
    "atividades": [
     {
      "aid": 72834,
@@ -201,10 +201,10 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -265,10 +265,10 @@
      "tipo": "Questões",
      "rel": 3,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 20,
+     "a": 19,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -377,10 +377,10 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     }
@@ -1117,7 +1117,7 @@
    "q": 85,
    "a": 75,
    "pct": 88.23,
-   "media": 85.54,
+   "media": 85.6,
    "mediana": 87,
    "decil": 6,
    "tendencia": "estavel"
@@ -1129,7 +1129,7 @@
    "q": 41,
    "a": 35,
    "pct": 85.36,
-   "media": 82.3,
+   "media": 82.38,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1147,25 +1147,13 @@
    "tendencia": null
   },
   {
-   "sigla": "DADM",
-   "disciplina": "Direito Administrativo",
-   "peso": 0,
-   "q": 40,
-   "a": 36,
-   "pct": 90,
-   "media": 86.32,
-   "mediana": 87.5,
-   "decil": 7,
-   "tendencia": null
-  },
-  {
    "sigla": "DPEN",
    "disciplina": "Direito Penal",
    "peso": 0,
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.2,
+   "media": 84.15,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1177,9 +1165,21 @@
    "q": 74,
    "a": 65,
    "pct": 87.83,
-   "media": 81.26,
+   "media": 81.24,
    "mediana": 82.4,
    "decil": 8,
+   "tendencia": null
+  },
+  {
+   "sigla": "DADM",
+   "disciplina": "Direito Administrativo",
+   "peso": 0,
+   "q": 60,
+   "a": 55,
+   "pct": 91.66,
+   "media": 84.47,
+   "mediana": 86.6,
+   "decil": 9,
    "tendencia": null
   },
   {
@@ -1189,7 +1189,7 @@
    "q": 79,
    "a": 70,
    "pct": 88.6,
-   "media": 80.04,
+   "media": 80.03,
    "mediana": 79.7,
    "decil": 9,
    "tendencia": "estavel"
@@ -1201,7 +1201,7 @@
    "q": 49,
    "a": 44,
    "pct": 89.79,
-   "media": 79.67,
+   "media": 79.72,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
@@ -1220,10 +1220,10 @@
   }
  ],
  "tempo": {
-  "total_min": 4010,
+  "total_min": 4310,
   "por_tipo": {
-   "Teoria": 1670,
-   "Questões": 1560,
+   "Teoria": 1910,
+   "Questões": 1620,
    "Revisão": 330,
    "Mapeamento": 300
   },
@@ -1232,7 +1232,7 @@
   "disciplinas": [
    {
     "sigla": "TINFO",
-    "min": 1050
+    "min": 1290
    },
    {
     "sigla": "CTBGA",
@@ -1255,6 +1255,10 @@
     "min": 270
    },
    {
+    "sigla": "DADM",
+    "min": 150
+   },
+   {
     "sigla": "DCON",
     "min": 150
    },
@@ -1265,10 +1269,6 @@
    {
     "sigla": "DPEN",
     "min": 120
-   },
-   {
-    "sigla": "DADM",
-    "min": 90
    },
    {
     "sigla": "DEMP",
