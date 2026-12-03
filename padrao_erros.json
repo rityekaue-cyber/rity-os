@@ -1,12 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-02T15:07:15Z",
+ "gerado_em": "2026-12-03T15:08:57Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 57,
+  "erros": 58,
   "com_motivo": 23,
-  "cobertura_pct": 40.4,
+  "cobertura_pct": 39.7,
   "motivo_predominante": "Desconhecimento",
   "motivo_predominante_pct": 52.2
  },
@@ -281,7 +281,7 @@
   },
   {
    "nome": "Direito Administrativo",
-   "erros": 4,
+   "erros": 5,
    "com_motivo": 0,
    "cobertura_pct": null,
    "motivo_predominante": null,
@@ -294,6 +294,15 @@
      "q": 20,
      "a": 16,
      "erros": 4,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DADM.4290.118319",
+     "meta": 3,
+     "assunto": "Terceiro Setor e Parcerias.",
+     "q": 20,
+     "a": 19,
+     "erros": 1,
      "motivo_predominante": null
     }
    ]

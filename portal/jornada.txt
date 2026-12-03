@@ -1,4 +1,5 @@
-# jornada — lido em 2026-12-02T15:07Z
+# jornada — lido em 2026-12-03T15:08Z
 Jornada — planejamento Consolidar a base
-Dezembro de 2026: 1 dia de estudo no mês; melhor sequência 1 dia seguido; média 1 atividade por dia; tempo de estudo mensal 2h00min.
-Metas 1ª a 39ª de 39; quantidade de atividades por meta: 20, 22, 20 nas metas 1 a 3 (média 20; antecipação/adiamento/atraso: -1, +1 sinalizados no gráfico).
+Dezembro de 2026: dias de estudo 3 no mês; melhor sequência 3 dias seguidos; média 1,6 atividades por dia; tempo de estudo mensal 8h00min
+Metas 1ª a 39ª de 39. Quantidade de atividades por meta (visível): 20, 22, 22, 20 (variação -1 / +1 indicada nos gráficos)
+Legendas: Atividades por Meta, Média de atividades, Antecipação, Adiamento, Atraso

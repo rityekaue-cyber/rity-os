@@ -1,3 +1,26 @@
-# meta — lido em 2026-12-02T15:07Z
-Sequência de estudos
-8 dias de estudo consecutivos (tela Meta/visão geral: o texto legível trouxe apenas este bloco).
+# meta — lido em 2026-12-03T15:08Z
+Meta atual: 4ª Meta — Consolidar a base, início em 03 de dezembro; 22 atividades pendentes | 3 reforços | 0 aprofundamentos | 10 disciplinas.
+5ª Meta: prevista para 10 de dezembro (bloqueada). Sequência de estudos: 10 dias consecutivos.
+Atividades pendentes (disciplina | tipo | título | relevância | código):
+CTBGA | Teste | Teste 00-02 | 5 | CTBGA.2551.73429
+TINFO | Teoria | [TI I] Modelagem Lógica (parte 3) | 5 | TINFO.3857.109369
+AUD | Questões | NBC TA 200 | 5 | AUD.3709.106125
+TINFO | Mapeamento | [TI I] Mapeamento Aula 04 | 5 | TINFO.3857.109371
+CTBGA | Teoria | CPC 00: aspectos introdutórios, objetivos das demonstrações contábeis, características qualitativas | 5 | CTBGA.2551.73065
+RLOG | Teoria | Construção da Tabela-Verdade. Tautologia, Contradição e Contingência | 5 | RLOG.3723.106249
+TINFO | Revisão | [TI I] Revisão Aula 04 | 5 | TINFO.3857.109370
+AUD | Teoria | Auditoria Interna. | 4 | AUD.3709.106233
+CTBGA | Teoria | CPC 00: entidade que reporta, elementos das demonstrações contábeis, reconhecimento e desreconhecimento | 5 | CTBGA.2551.73066
+TINFO | Questões | [TI I] Modelagem Lógica | 5 | TINFO.3857.110742
+DEMP | Questões | Institutos Complementares | 4 | DEMP.4281.118402
+MATFI | Revisão | Juros Simples [Desafio e Prática] | 4 | MATFI.4525.127484
+CTBGA | Teoria | CPC 00: critérios de reconhecimento, mensuração, apresentação e divulgação e capital e manutenção | 5 | CTBGA.2551.73067
+DCON | Questões | Direitos e Deveres Individuais e Coletivos Pt.1 | 5 | DCON.4299.118385
+DCIV | Questões | Pessoas Jurídicas e Domicílio | 5 | DCIV.4273.118496
+DTRIB | Questões | Legislação Tributária | 4 | DTRIB.4306.118442
+CTBGA | Revisão | Revisão Aula 14 | 5 | CTBGA.2551.73068
+PORT | Teste | Resolução de questões favoritas | 2 | PORT.4262.118188
+RLOG | Teoria | Método da Tabela-Verdade. Método da Prova por Absurdo. Implicação | 4 | RLOG.3723.106250
+CTBGA | Mapeamento | Mapeamento Aula 14 | 5 | CTBGA.2551.73069
+AUD | Teoria | Auditoria Interna. NBC PI 01. | 5 | AUD.3709.106239
+TINFO | Questões | [TI I] Modelagem Lógica | 5 | TINFO.3857.110744

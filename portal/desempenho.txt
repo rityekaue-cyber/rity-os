@@ -1,10 +1,9 @@
-# desempenho — lido em 2026-12-02T15:07Z
-Desempenho Acumulado — planejamento Consolidar a base
-Desempenho atingido 88,1% | Horas estudadas 66h50m | Questões resolvidas 480 | Média diária 3h17m
-Por disciplina (questões / acertos / desempenho):
-Contabilidade Geral e Avançada 47/38 80,8% | Direito Administrativo 40/36 90,0% | Direito Civil 41/35 85,3% | Direito Constitucional 49/44 89,7% | Direito Empresarial 25/24 96,0% | Direito Penal 40/36 90,0% | Direito Tributário 74/65 87,8% | Português 85/75 88,2% | Tecnologia da Informação 79/70 88,6% | Total 480/423 88,1%
-Auditoria Privada, Matemática Financeira, Raciocínio Lógico: sem questões resolvidas (tempo/atividades apenas).
-Tempo médio por dia da semana: Dom 2h57m, Seg 3h30m, Ter 2h50m, Qua 4h, Qui 4h40m, Sex 4h10m, Sáb 4h
-Distribuição de questões resolvidas: TINFO 26,1%, CTBGA 22,4%, AUD 14,7%, RLOG 9,7%, DTRIB 6,7%, PORT 6,7%, DCON 3,7%, DCIV 2,9%, DPEN 2,9%, DADM 2,2%, DEMP 1,4%
-Sistemática de revisão: revisou 18,1% | não revisou 81,8%
-Sistemática de conferência: a cada questão 63,6% | só ao final 36,3%
+# desempenho — lido em 2026-12-03T15:08Z
+Desempenho Acumulado — planejamento Consolidar a base (todas as metas, todas as disciplinas)
+Desempenho atingido 88,4% | Horas estudadas 72h 50m | Questões resolvidas 500 | Média diária hora/estudo 3h 25m
+Total: questões 500, acertos 442, desempenho 88,4%, atividades 1h12m, reforços 1h, aprofundamentos 30m, tempo total 72h50m
+Distribuição de questões resolvidas por disciplina: TINFO 29,5%, CTBGA 21,9%, AUD 13,5%, RLOG 8,9%, DTRIB 6,1%, PORT 6,1%, DADM 3,4%, DCON 3,4%, DCIV 2,7%, DPEN 2,7%
+Nota: a tabela por disciplina veio com colunas desalinhadas no texto da página (células vazias omitidas); só os totais acima são confiáveis.
+Tempo médio por dia da semana: Dom 2h57m, Seg 3h30m, Ter 2h50m, Qua 4h20m, Qui 3h45m, Sex 4h10m, Sáb 4h
+Sistemática de revisão (período): Revisou 17,3%, Não revisou 82,6%, Não informado 0,0%
+Sistemática de conferência (período): A cada questão 60,8%, Só ao final 39,1%, Não informado 0,0%
