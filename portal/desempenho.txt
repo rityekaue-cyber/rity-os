@@ -1,9 +1,19 @@
-# desempenho — lido em 2026-12-03T15:08Z
-Desempenho Acumulado — planejamento Consolidar a base (todas as metas, todas as disciplinas)
-Desempenho atingido 88,4% | Horas estudadas 72h 50m | Questões resolvidas 500 | Média diária hora/estudo 3h 25m
-Total: questões 500, acertos 442, desempenho 88,4%, atividades 1h12m, reforços 1h, aprofundamentos 30m, tempo total 72h50m
-Distribuição de questões resolvidas por disciplina: TINFO 29,5%, CTBGA 21,9%, AUD 13,5%, RLOG 8,9%, DTRIB 6,1%, PORT 6,1%, DADM 3,4%, DCON 3,4%, DCIV 2,7%, DPEN 2,7%
-Nota: a tabela por disciplina veio com colunas desalinhadas no texto da página (células vazias omitidas); só os totais acima são confiáveis.
-Tempo médio por dia da semana: Dom 2h57m, Seg 3h30m, Ter 2h50m, Qua 4h20m, Qui 3h45m, Sex 4h10m, Sáb 4h
-Sistemática de revisão (período): Revisou 17,3%, Não revisou 82,6%, Não informado 0,0%
-Sistemática de conferência (período): A cada questão 60,8%, Só ao final 39,1%, Não informado 0,0%
+# desempenho — lido em 2026-12-05T15:08Z
+Desempenho acumulado: desempenho 87,8%; horas estudadas 84h20m; questões resolvidas 575; média diária 3h37m.
+Disciplina | Questões | Acertos | Desempenho | Tempo total
+Auditoria Privada | 25 | 22 | 88,0% | 10h50m
+Contabilidade Geral e Avançada | 97 | 79 | 81,4% | 21h30m
+Direito Administrativo | 60 | 55 | 91,6% | 2h30m
+Direito Civil | 41 | 35 | 85,3% | 2h
+Direito Constitucional | 49 | 44 | 89,7% | 2h30m
+Direito Empresarial (Comercial) | 25 | 24 | 96,0% | 1h
+Direito Penal | 40 | 36 | 90,0% | 2h
+Direito Tributário | 74 | 65 | 87,8% | 4h30m
+Matemática Financeira | - | - | - | -
+Português | 85 | 75 | 88,2% | 4h30m
+Raciocínio Lógico | (valores não alinhados na leitura; ver tabela bruta: 57m e 8h30m aparecem sem rótulo)
+Tecnologia da Informação | 79 | 70 | 88,6% | 24h30m
+Total | 575 | 505 | 87,8% | 84h20m
+Tempo médio por dia da semana: Dom 2h57m; Seg 3h30m; Ter 2h50m; Qua 4h20m; Qui 5h; Sex 3h53m; Sáb 3h50m.
+Questões por disciplina (%): TINFO 29,0; CTBGA 25,4; AUD 12,8; RLOG 10,0; DTRIB 5,3; PORT 5,3; DADM 2,9; DCON 2,9; DCIV 2,3; DPEN 2,3; DEMP 1,1.
+Sistemática de revisão: revisou 15,3%; não revisou 84,6%. Conferência: a cada questão 65,3%; só ao final 34,6%.
