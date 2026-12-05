@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-04T07:12:17Z",
+ "gerado_em": "2026-12-05T07:12:05Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 1,
-  "atividades_pendentes": 21,
+  "atividades_concluidas": 4,
+  "atividades_pendentes": 18,
   "atividades_ignoradas": 0,
-  "questoes": 0,
-  "acertos": 0,
-  "minutos": 120
+  "questoes": 50,
+  "acertos": 43,
+  "minutos": 300
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-03T06:40:36.1566667",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 1,
+   "atividades_concluidas": 4,
    "atividades_ignoradas": 0,
-   "questoes": 0,
-   "acertos": 0,
-   "minutos": 120,
+   "questoes": 50,
+   "acertos": 43,
+   "minutos": 300,
    "atividades": [
     {
      "aid": 73429,
@@ -41,10 +41,10 @@
      "tipo": "Teste",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 25,
+     "a": 21,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -73,10 +73,10 @@
      "tipo": "Questões",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 25,
+     "a": 22,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -89,10 +89,10 @@
      "tipo": "Mapeamento",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -1164,9 +1164,9 @@
    "a": 75,
    "pct": 88.23,
    "media": 85.66,
-   "mediana": 87,
-   "decil": 6,
-   "tendencia": "estavel"
+   "mediana": null,
+   "decil": null,
+   "tendencia": null
   },
   {
    "sigla": "DCIV",
@@ -1175,21 +1175,33 @@
    "q": 41,
    "a": 35,
    "pct": 85.36,
-   "media": 82.49,
-   "mediana": 84,
-   "decil": 6,
+   "media": 82.57,
+   "mediana": null,
+   "decil": null,
+   "tendencia": null
+  },
+  {
+   "sigla": "AUD",
+   "disciplina": "Auditoria Privada",
+   "peso": 0,
+   "q": 25,
+   "a": 22,
+   "pct": 88,
+   "media": 84.05,
+   "mediana": null,
+   "decil": null,
    "tendencia": null
   },
   {
    "sigla": "CTBGA",
    "disciplina": "Contabilidade Geral e Avançada",
    "peso": 0,
-   "q": 72,
-   "a": 58,
-   "pct": 80.55,
-   "media": 75.96,
-   "mediana": 77.5,
-   "decil": 7,
+   "q": 97,
+   "a": 79,
+   "pct": 81.44,
+   "media": 76.11,
+   "mediana": null,
+   "decil": null,
    "tendencia": null
   },
   {
@@ -1199,9 +1211,9 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.06,
-   "mediana": 85,
-   "decil": 8,
+   "media": 84.15,
+   "mediana": null,
+   "decil": null,
    "tendencia": null
   },
   {
@@ -1212,8 +1224,8 @@
    "a": 65,
    "pct": 87.83,
    "media": 81.18,
-   "mediana": 82.4,
-   "decil": 8,
+   "mediana": null,
+   "decil": null,
    "tendencia": null
   },
   {
@@ -1223,9 +1235,9 @@
    "q": 60,
    "a": 55,
    "pct": 91.66,
-   "media": 84.47,
-   "mediana": 86.6,
-   "decil": 9,
+   "media": 84.52,
+   "mediana": null,
+   "decil": null,
    "tendencia": null
   },
   {
@@ -1235,10 +1247,10 @@
    "q": 79,
    "a": 70,
    "pct": 88.6,
-   "media": 80.01,
-   "mediana": 79.7,
-   "decil": 9,
-   "tendencia": "estavel"
+   "media": 80,
+   "mediana": null,
+   "decil": null,
+   "tendencia": null
   },
   {
    "sigla": "DCON",
@@ -1247,9 +1259,9 @@
    "q": 49,
    "a": 44,
    "pct": 89.79,
-   "media": 79.68,
-   "mediana": 80,
-   "decil": 10,
+   "media": 79.78,
+   "mediana": null,
+   "decil": null,
    "tendencia": null
   },
   {
@@ -1259,34 +1271,35 @@
    "q": 25,
    "a": 24,
    "pct": 96,
-   "media": 83.39,
-   "mediana": 84,
-   "decil": 10,
+   "media": 83.51,
+   "mediana": null,
+   "decil": null,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 4670,
+  "total_min": 4850,
   "por_tipo": {
    "Teoria": 2030,
-   "Questões": 1740,
+   "Questões": 1800,
+   "Mapeamento": 420,
    "Revisão": 390,
-   "Mapeamento": 360
+   "Teste": 60
   },
   "reforcos_min": 60,
   "aprofundamentos_min": 90,
   "disciplinas": [
    {
     "sigla": "TINFO",
-    "min": 1410
+    "min": 1470
    },
    {
     "sigla": "CTBGA",
-    "min": 1140
+    "min": 1200
    },
    {
     "sigla": "AUD",
-    "min": 590
+    "min": 650
    },
    {
     "sigla": "RLOG",
