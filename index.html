@@ -242,7 +242,7 @@ const _w=console.warn;console.warn=(...a)=>{if(String(a[0]||'').includes('Babel'
 const{useState,useEffect,useRef,useMemo,useCallback}=React;
 
 // ─── CONSTANTES ───────────────────────────────────────────────
-const CICLO_INI_MS=new Date(2026,10,26).setHours(0,0,0,0); // fim da Meta 2 SEFAZ-RS — dia 1 = qui 26/11/2026 · dia 2 = sex 27/11 · dia 7 = qua 02/12 (a janela de 7 dias anda quando a meta acaba)
+const CICLO_INI_MS=new Date(2026,11,3).setHours(0,0,0,0); // Meta 4 SEFAZ-RS — dia 1 = qui 03/12/2026 · dia 4 = dom 06/12 · dia 7 = qua 09/12 (a janela de 7 dias anda quando a meta acaba)
 const NIVEL_INI_MS=new Date(2026,9,12).setHours(0,0,0,0); // registros de questões contam desde a Meta 1 (12/10)
 // ── CICLO — PLANO 02/11–08/11/2026 · refeito em 03/11 (férias até a prova): 5 atividades por dia = TI + difícil + média + fácil + 1 reforço (30 no total) · TI e Previdenciário em prioridade ──
 // Regras (combinadas com a Ritchely): 1h30 = matéria difícil e de peso (Previdenciário) · 1h = bom peso e facilidade,
@@ -256,7 +256,7 @@ const MAT_TI='Tecnologia da Informação';
 const ehTINova=i=>i.mat===MAT_TI&&!/teste|favoritas|revis/i.test(i.conteudo||'');   // Teste/Favoritas/Revisão = revisão, não conta como meta nova
 const REGRAS_PLANO=[
   {ic:'🧠',t:'Revisão refeita em 13/11: o que cada sub-aba faz',d:'Reforços = lista do Guruja. Questões = caderno de erros do TEC, 30 min na quarta, sexta e domingo, da matéria mais difícil para a mais fácil. Memorização = baralho filtrado de 100 notas, montado toda segunda, contador "restam N". Passiva = 2 áudios por dia (1 do que você estudou + 1 da matéria de menor contato), calculados uma vez por dia. Profunda = segunda, 1h30, lista sua. Estratégia = fechamento da semana e fila única de lacunas. O teto é 5h por dia; o que sobra até 300 min é folga.'},
-  {ic:'🎯',t:'Foco no SEFAZ-RS desde 12/11 (pré-edital, banca FCC)',d:'Decisão sua com o mentor: o plano é o planejamento "Consolidar a base" do Guruja. A Meta 1 (20 atividades) fechou em 18/11. A Meta 2 (20 atividades) foi de 19 a 26/11 em uma semana atípica; 3 delas foram puladas no Guruja e voltam na sexta 27/11. A Meta 3 (22 atividades) está de quinta 26/11 a quarta 02/12, em semana normal. Antes, a Meta 2 foi assim: 4 atividades na quinta, 3 na sexta, 2 fáceis no sábado (viagem), domingo de prova (SEFAZ-SC, só treino), 2 fáceis na segunda, 3 na terça e 4 na quarta. Ficam 2 de fora (Dir. Penal e Dir. Empresarial, questões), para 26/11. A Meta 5 do SC fica pendente e inativa no portal.'},
+  {ic:'🎯',t:'Foco no SEFAZ-RS desde 12/11 (pré-edital, banca FCC)',d:'Decisão sua com o mentor: o plano é o planejamento "Consolidar a base" do Guruja. A Meta 1 (20 atividades) fechou em 18/11. A Meta 2 (20 atividades) foi de 19 a 26/11 em uma semana atípica; 3 delas foram puladas no Guruja e voltam na sexta 27/11. A Meta 3 (22 atividades) foi de 26/11 a 02/12 (21 feitas, Porcentagem ignorada). A Meta 4 (22 atividades) começou na quinta 03/12: 9 feitas até sábado 05/12, as 13 restantes vão de domingo 06/12 a quarta 09/12. Antes, a Meta 2 foi assim: 4 atividades na quinta, 3 na sexta, 2 fáceis no sábado (viagem), domingo de prova (SEFAZ-SC, só treino), 2 fáceis na segunda, 3 na terça e 4 na quarta. Ficam 2 de fora (Dir. Penal e Dir. Empresarial, questões), para 26/11. A Meta 5 do SC fica pendente e inativa no portal.'},
   {ic:'⏱',t:'Rotina do dia: 1h de TI + 2h de Contabilidade + 1h de revisão das outras matérias',d:'São até 5h por dia (o Anki profundo das 05h, 30 min, fica fora; o que sobrar até 5h é folga). O dia tem sempre esta ordem: TI primeiro, depois Contabilidade, e a hora de revisão por último.'},
   {ic:'🧱',t:'Ordem de pré-requisitos',d:'Contabilidade vem antes de Auditoria (a Auditoria só entra a partir de segunda 16/11, depois da base contábil). Direito Tributário vem antes de Legislação Tributária Estadual.'},
   {ic:'🧪',t:'Os minutos são estimativa minha',d:'O Guruja não informa quanto tempo leva cada atividade. As linhas "Questões FCC" marcadas como rotina do mentor não são do Guruja: elas completam a carga de Contabilidade e de TI e são as primeiras a cortar se o dia apertar.'},
@@ -265,7 +265,7 @@ const REGRAS_PLANO=[
 ];
 const CAP_DIA_PADRAO=240, TOL_DIA=15;
 // Minutos planejados por dia (seg..dom) = soma do plano (sábado e domingo refeitos em 07/11 de manhã com os dados do conector). Dá para mudar em Estudo › Ciclo › Horas por dia.
-const CAP_PLANO=[180,195,165,210,300,165,135]; // qui26 sex27 sáb28 dom29 seg30 ter01/12 qua02/12 · semana normal da Meta 3: 4, 4 (3 puladas da Meta 2 + 1), 3, 4, 4, 3, 3 atividades · caderno qua/sex/dom, Profunda segunda. Teto de 5h por dia: segunda fecha em 5h com a Profunda (o primeiro bloco a cortar).
+const CAP_PLANO=[210,210,240,195,270,165,150]; // qui03 sex04 sáb05 (feitos) dom06 seg07 ter08 qua09/12 · Meta 4: 9 feitas até sáb; restam 13 = 3 dom (+caderno), 3 seg (+Profunda), 4 ter (dia de trabalho, atividades curtas), 3 qua (+caderno)
 const MAT_INFO={
   'Dir. Constitucional':{ic:'📜'},'Dir. Administrativo':{ic:'🏛️'},'Dir. Financeiro / AFO':{ic:'📈'},
   'Dir. Previdenciário':{ic:'🛡️'},'Dir. Civil':{ic:'📘'},'Dir. Penal':{ic:'⚖️'},'Reforma Tributária':{ic:'🧾'},
@@ -291,35 +291,32 @@ function gurujaLabel(o){
   return{longo:o,curto:o};
 }
 const PLANO_RAW=[
-  [72834, "Contabilidade Geral", "Mapeamento — Aula 01 (Patrimônio)", 30, 5, 1, 99, "Mapeamento", "Meta 3 · Consolidar a base", "Mapa mental do Patrimônio que você viu na Meta 2. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [73410, "Contabilidade Geral", "Patrimônio: componentes patrimoniais — Questões", 60, 5, 1, 99, "Questões", "Meta 3 · Consolidar a base", "Fixa o Patrimônio logo depois do mapa. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [118440, "Dir. Tributário", "Competência Tributária — Questões", 60, 4, 1, 99, "Questões", "Meta 3 · Consolidar a base", "Dir. Tributário vem antes de Legislação Tributária Estadual. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [106240, "Raciocínio Lógico", "Revisão — Aula 00 (Parte I)", 30, 5, 1, 99, "Revisão", "Meta 3 · Consolidar a base", "Revisão leve para fechar o dia. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [109364, "Tecnologia da Informação", "[TI I] Modelagem Conceitual (MER) — Teoria (parte 2)", 60, 3, 2, 99, "Teoria", "Refazer · Meta 2 (pulada)", "PRIORIDADE: você marcou como concluída no Guruja sem estudar e quer refazer. TI abre o dia e não corta. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [109366, "Tecnologia da Informação", "[TI I] Mapeamento — Aula 03", 30, 4, 2, 99, "Mapeamento", "Refazer · Meta 2 (pulada)", "PRIORIDADE: você marcou como concluída no Guruja sem estudar e quer refazer. Fecha o MER logo depois da teoria. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [109365, "Tecnologia da Informação", "[TI I] Revisão — Aula 03", 30, 4, 2, 99, "Revisão", "Meta 3 · Consolidar a base", "Fecha a Aula 03 de TI, depois do mapa. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [106120, "Auditoria", "Princípios Éticos. Ceticismo Profissional.", 45, 4, 2, 99, "Teoria", "Refazer · Meta 2 (pulada)", "PRIORIDADE: você marcou como concluída no Guruja sem estudar e quer refazer. A base de Contabilidade já foi vista. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [831, "Revisão · Caderno de erros", "Erros do TEC — 30 min (matéria da vez em Revisão › Erros do TEC)", 30, 4, 2, 99, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: caderno de erros 30 min na quarta, na sexta e no domingo."],
-  [110739, "Tecnologia da Informação", "[TI I] Modelagem Conceitual — Questões (1ª série)", 45, 5, 3, 99, "Questões", "Meta 3 · Consolidar a base", "TI do dia: questões do MER. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [72843, "Contabilidade Geral", "Contas contábeis. Teoria das contas.", 75, 4, 3, 99, "Teoria", "Meta 3 · Consolidar a base", "Aula 02 de Contabilidade. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [106243, "Raciocínio Lógico", "Conectivos Lógicos: Bicondicional", 45, 4, 3, 99, "Teoria", "Meta 3 · Consolidar a base", "Continua os conectivos. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [110741, "Tecnologia da Informação", "[TI I] Modelagem Conceitual — Questões (2ª série)", 45, 5, 4, 99, "Questões", "Meta 3 · Consolidar a base", "TI do dia: segunda série de questões do MER. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [72844, "Contabilidade Geral", "Contas contábeis. Teoria das contas — Mapeamento", 30, 4, 4, 99, "Mapeamento", "Meta 3 · Consolidar a base", "Mapa mental da teoria de ontem. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [106121, "Auditoria", "Julgamento Profissional. Evidência. Riscos.", 60, 5, 4, 99, "Teoria", "Meta 3 · Consolidar a base", "Auditoria entra depois da base de Contabilidade. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [118319, "Dir. Administrativo", "Terceiro Setor e Parcerias — Questões", 45, 3, 4, 2, "Questões", "Meta 3 · Consolidar a base", "Menor relevância da semana (3 estrelas): primeira a cortar entre as atividades. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [832, "Revisão · Caderno de erros", "Erros do TEC — 30 min (matéria da vez em Revisão › Erros do TEC)", 30, 4, 4, 99, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: caderno de erros 30 min na quarta, na sexta e no domingo."],
-  [109367, "Tecnologia da Informação", "[TI I] Modelagem Lógica (parte 1) — Teoria", 60, 5, 5, 99, "Teoria", "Meta 3 · Consolidar a base", "1h de TI do dia: assunto novo. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [73428, "Contabilidade Geral", "Plano de Contas. Teoria das Contas — Questões", 60, 5, 5, 99, "Questões", "Meta 3 · Consolidar a base", "Fixa a Aula 02 de Contabilidade. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [118300, "Dir. Penal", "Teoria do Crime — Fato típico e Iter Criminis — Questões", 45, 5, 5, 4, "Questões", "Meta 3 · Consolidar a base", "Direito Penal em questões. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [118136, "Português", "Morfologia: Verbos — Questões", 45, 4, 5, 3, "Questões", "Meta 3 · Consolidar a base", "Português em questões. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [833, "Revisão · Profunda", "Revisão Profunda de segunda — 1h30 (TI, Contabilidade e as 3 prioridades da semana)", 90, 4, 5, 1, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: Profunda de segunda, 1h30. É o primeiro bloco a cortar se o dia apertar (com ela, segunda fecha em 5h)."],
-  [109368, "Tecnologia da Informação", "[TI I] Modelagem Lógica (parte 2) — Teoria", 60, 5, 6, 99, "Teoria", "Meta 3 · Consolidar a base", "1h de TI do dia. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [72845, "Contabilidade Geral", "Revisão — Aulas 00, 01 e 02", 45, 4, 6, 99, "Revisão", "Meta 3 · Consolidar a base", "Fecha a Contabilidade da Meta 3. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [106245, "Raciocínio Lógico", "Conversão para a Linguagem Proposicional. Ordem de Precedência dos Conectivos. Tabela-Verdade.", 60, 5, 6, 99, "Teoria", "Meta 3 · Consolidar a base", "Fecha Raciocínio Lógico da meta. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [106124, "Auditoria", "Mapeamento — Aula 00", 30, 3, 7, 99, "Mapeamento", "Meta 3 · Consolidar a base", "Mapa mental da Auditoria. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [106122, "Auditoria", "Revisão — Aula 00", 30, 3, 7, 99, "Revisão", "Meta 3 · Consolidar a base", "Fecha a Auditoria da meta. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [118229, "Matemática Financeira e Estatística", "Porcentagem — Questões", 45, 4, 7, 3, "Questões", "Meta 3 · Consolidar a base", "Matemática Financeira em questões. Tempo estimado por mim (o Guruja não informa minutos)."],
-  [834, "Revisão · Caderno de erros", "Erros do TEC — 30 min (matéria da vez em Revisão › Erros do TEC)", 30, 4, 7, 99, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: caderno de erros 30 min na quarta, na sexta e no domingo."],
+  [109369, "Tecnologia da Informação", "[TI I] Modelagem Lógica (parte 3) — Teoria", 120, 5, 1, 99, "Teoria", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [73065, "Contabilidade Geral", "CPC 00: aspectos introdutórios, objetivos e características qualitativas — Teoria", 90, 5, 1, 99, "Teoria", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [109371, "Tecnologia da Informação", "[TI I] Mapeamento — Aula 04", 60, 5, 2, 99, "Mapeamento", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [73429, "Contabilidade Geral", "Teste 00-02 (21/25 · 84%)", 60, 5, 2, 99, "Teste", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [106125, "Auditoria", "NBC TA 200 — Questões (22/25 · 88%)", 60, 5, 2, 99, "Questões", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [841, "Revisão · Caderno de erros", "Caderno de erros — 30 min (aba ✍️ Cadernos)", 30, 4, 2, 99, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: caderno de erros 30 min na quarta, na sexta e no domingo."],
+  [106249, "Raciocínio Lógico", "Construção da Tabela-Verdade. Tautologia, Contradição e Contingência", 60, 5, 3, 99, "Teoria", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [106250, "Raciocínio Lógico", "Método da Tabela-Verdade. Prova por Absurdo. Implicação", 60, 4, 3, 99, "Teoria", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [118385, "Dir. Constitucional", "Direitos e Deveres Individuais e Coletivos Pt.1 — Questões (24/25 · 96%)", 60, 5, 3, 99, "Questões", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [118496, "Dir. Civil", "Pessoas Jurídicas e Domicílio — Questões (22/25 · 88%)", 60, 5, 3, 99, "Questões", "Meta 4 · Consolidar a base", "Feita no Guruja; minutos do Guruja."],
+  [109370, "Tecnologia da Informação", "[TI I] Revisão — Aula 04", 30, 5, 4, 99, "Revisão", "Meta 4 · Consolidar a base", "TI abre o dia: fecha a Aula 04 depois do mapeamento. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [73066, "Contabilidade Geral", "CPC 00: entidade que reporta, elementos das demonstrações, reconhecimento e desreconhecimento — Teoria", 75, 5, 4, 99, "Teoria", "Meta 4 · Consolidar a base", "Continua o CPC 00 de onde você parou. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [118442, "Dir. Tributário", "Legislação Tributária — Questões", 60, 4, 4, 4, "Questões", "Meta 4 · Consolidar a base", "Revisão das outras matérias do dia. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [842, "Revisão · Caderno de erros", "Caderno de erros — 30 min (aba ✍️ Cadernos)", 30, 4, 4, 99, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: caderno de erros 30 min na quarta, na sexta e no domingo."],
+  [110742, "Tecnologia da Informação", "[TI I] Modelagem Lógica — Questões (1ª série)", 45, 5, 5, 99, "Questões", "Meta 4 · Consolidar a base", "TI do dia: questões da Modelagem Lógica que você já estudou. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [73067, "Contabilidade Geral", "CPC 00: critérios de reconhecimento, mensuração, apresentação e divulgação; capital e manutenção de capital — Teoria", 75, 5, 5, 99, "Teoria", "Meta 4 · Consolidar a base", "Fecha a teoria do CPC 00. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [106233, "Auditoria", "Auditoria Interna — Teoria", 60, 4, 5, 5, "Teoria", "Meta 4 · Consolidar a base", "Auditoria depois da Contabilidade, como sempre. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [843, "Revisão · Profunda", "Revisão Profunda de segunda — 1h30 (TI, Contabilidade e as 3 prioridades da semana)", 90, 4, 5, 1, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: Profunda de segunda, 1h30. É o primeiro bloco a cortar se o dia apertar."],
+  [110744, "Tecnologia da Informação", "[TI I] Modelagem Lógica — Questões (2ª série)", 45, 5, 6, 99, "Questões", "Meta 4 · Consolidar a base", "Dia de trabalho: TI curta e em questões. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [73068, "Contabilidade Geral", "Revisão — Aula 14 (CPC 00)", 30, 5, 6, 99, "Revisão", "Meta 4 · Consolidar a base", "Revisão do CPC 00 depois das três teorias. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [118402, "Direito Empresarial (Comercial)", "Institutos Complementares — Questões", 45, 4, 6, 3, "Questões", "Meta 4 · Consolidar a base", "Questões curtas para o dia de trabalho. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [127484, "Matemática Financeira e Estatística", "Juros Simples [Desafio e Prática]", 45, 4, 6, 2, "Revisão", "Meta 4 · Consolidar a base", "Fecha o dia de trabalho; corta antes das outras se apertar. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [73069, "Contabilidade Geral", "Mapeamento — Aula 14 (CPC 00)", 30, 5, 7, 99, "Mapeamento", "Meta 4 · Consolidar a base", "Mapa mental do CPC 00 para fechar a Contabilidade da meta. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [106239, "Auditoria", "Auditoria Interna. NBC PI 01 — Teoria", 60, 5, 7, 99, "Teoria", "Meta 4 · Consolidar a base", "Fecha a Auditoria da meta (depois da Auditoria Interna de segunda). Tempo estimado por mim (o Guruja não informa minutos)."],
+  [118188, "Português", "Resolução de questões favoritas", 30, 2, 7, 1, "Teste", "Meta 4 · Consolidar a base", "Menor relevância da meta (2 estrelas): a primeira a cortar. Tempo estimado por mim (o Guruja não informa minutos)."],
+  [844, "Revisão · Caderno de erros", "Caderno de erros — 30 min (aba ✍️ Cadernos)", 30, 4, 7, 99, "Revisão", "Plano · rotina de revisão", "Rotina de revisão: caderno de erros 30 min na quarta, na sexta e no domingo."],
 ];
 const CICLO_BASE=PLANO_RAW.map(([id,mat,conteudo,min,est,diaPlano,corte,tipo,origem,por],idx)=>{
   const f=faixaMin(min);
@@ -559,6 +556,26 @@ const CICLO=(()=>{
       localStorage.setItem('ciclo_versao',JSON.stringify('v62'));
     }
   }catch(e){}
+  // v63 (06/12): Meta 4 (22 atividades) de qui 03/12 a qua 09/12. 9 já feitas no Guruja; as 4 com nota entram no histórico (antes do snapshot, para não contar duas vezes no nível). Rotinas com ids novos (841-844); ciclo nº 4.
+  try{
+    if(cv<63){
+      localStorage.removeItem('horas_dia');localStorage.removeItem('ia_dia');localStorage.removeItem('ia_briefing');localStorage.removeItem('ciclo_volta');
+      localStorage.setItem('cicloNum',JSON.stringify(4));
+      const hist=lsj('historico_diario',[]);
+      const add=(aid,mat,assunto,q,a,dd)=>{const rid=`2026-12-0${dd}_guruja_m4_${aid}`;if(hist.some(r=>r&&r.id===rid))return;
+        hist.push({id:rid,materia:mat,assunto,tempo:'60',questoes:String(q),acertei:String(a),dificuldade:0,obs:'Meta 4 do Guruja · nota lida do Guruja em 06/12',pendente:'',dia:`2026-12-0${dd}`,dt:new Date(2026,11,dd,12,0).getTime(),origem:'guruja',parcial:false});};
+      add(73429,'Contabilidade Geral','Teste 00-02',25,21,4);
+      add(106125,'Auditoria','NBC TA 200',25,22,4);
+      add(118385,'Dir. Constitucional','Direitos e Deveres Individuais e Coletivos Pt.1',25,24,5);
+      add(118496,'Dir. Civil','Pessoas Jurídicas e Domicílio',25,22,5);
+      // as 9 feitas ficam nos dias em que foram feitas (qui/sex/sáb), e não em hoje
+      const fs=lsj('feitos',[]),fdt=lsj('feitos_dt',{});
+      [[109369,3],[73065,3],[109371,4],[73429,4],[106125,4],[106249,5],[106250,5],[118385,5],[118496,5]].forEach(([id,dd])=>{if(!fs.includes(id))fs.push(id);fdt[id]=new Date(2026,11,dd).setHours(0,0,0,0);});
+      localStorage.setItem('feitos',JSON.stringify(fs));localStorage.setItem('feitos_dt',JSON.stringify(fdt));
+      localStorage.setItem('historico_diario',JSON.stringify(hist.sort((x,y)=>(x.dt||0)-(y.dt||0))));
+      localStorage.setItem('ciclo_versao',JSON.stringify('v63'));
+    }
+  }catch(e){}
   try{seedRegistro101((k,v)=>localStorage.setItem(k,JSON.stringify(v)),false);}catch(e){}
   try{seedRegistroEtica((k,v)=>localStorage.setItem(k,JSON.stringify(v)),false);}catch(e){}
   let dw=lsj('dias_trabalho',[2,4,5]);
@@ -634,7 +651,8 @@ const CRONOGRAMA_MACRO=[
   {periodo:'NOV/2026 — Virada para o SEFAZ-RS',eventos:[
     {data:'12-18/11',acao:'Meta 1 do planejamento "Consolidar a base" — 20 atividades, concluída em 18/11',tipo:'estudo'},
     {data:'19-25/11',acao:'Meta 2 — semana atípica (viagem e prova do SC): 16 de 20 atividades feitas até 26/11',tipo:'estudo'},
-    {data:'26/11-02/12',acao:'Meta 3 (22 atividades) + 3 puladas da Meta 2: 4, 4 (puladas na sexta), 3, 4, 4, 3 e 3 por dia; caderno qua/sex/dom, Profunda segunda 1h30',tipo:'estudo'},
+    {data:'26/11-02/12',acao:'Meta 3 (22 atividades): 21 feitas, Porcentagem ignorada',tipo:'estudo'},
+    {data:'03-09/12',acao:'Meta 4 (22 atividades): 9 feitas até 05/12; restam 13 = 3 dom, 3 seg (+Profunda), 4 ter, 3 qua; caderno sex/dom/qua',tipo:'estudo'},
     {data:'13/11',acao:'📋 SEFAZ-SC: Edital de Convocação — confirmar local da prova',tipo:'edital'},
     {data:'20-21/11',acao:'Viagem a Florianópolis (sem conteúdo novo)',tipo:'descanso'},
     {data:'22/11',acao:'✅ Prova SEFAZ-SC feita como treino FCC: quase 80% da prova. Não bastou para passar, mas é um grande salto',tipo:'prova'},
@@ -5999,7 +6017,7 @@ APENAS JSON sem markdown: {"prioridades":[{"mat":"nome","taxa":85.0,"relevancia"
           const diasTrabalhoCiclo=getDiasTrabalho();
           const DIAS_CICLO11={};
           [...new Set(CICLO.map(s=>s.dia))].forEach(dd=>{
-            DIAS_CICLO11[dd]=`${diaCicloLabel(dd)} · ${fmtMinG(CICLO.filter(x=>x.dia===dd).reduce((a,x)=>a+x.min,0))} · ${diasTrabalhoCiclo.includes(dd%7)?'trabalho':'livre'}`;
+            DIAS_CICLO11[dd]=`${diaCicloLabel(dd)} · ${fmtMinG(CICLO.filter(x=>x.dia===dd).reduce((a,x)=>a+x.min,0))} · ${diasTrabalhoCiclo.includes(new Date(CICLO_INI_MS+(dd-1)*86400000+3600000).getDay())?'trabalho':'livre'}`;
           });
           const diasUnicos=[...new Set(CICLO.map(s=>s.dia))].sort((a,b)=>a-b);
           return diasUnicos.map(dia=>{
@@ -8151,7 +8169,7 @@ function CadernoTEC({onAddHoras,onSyncHistorico,onConcluir}){
     }
     addSessao({id:rid,area:'questoes',mat:escolhida,assunto:assuntoCad||'Caderno de erros (TEC)',q:nq,a:na,min:mm,causas:totalCausas(causasCad)>0?causasCad:null,cardsErro:cardsCad,semHist:true,semHoras:true});
     try{const dm={...lsGet('cad_dias',{})};dm[hoje]=true;lsSet('cad_dias',dm);}catch(e){}
-    try{const fs=lsGet('feitos',[]);const it=CICLO.find(c=>[831,832,834].includes(c.id)&&!fs.includes(c.id)&&diaCicloLabel(c.dia).endsWith(hoje.slice(8)+'/'+hoje.slice(5,7)));if(it&&onConcluir)onConcluir(it.id);}catch(e){}
+    try{const fs=lsGet('feitos',[]);const it=CICLO.find(c=>[831,832,834,841,842,844].includes(c.id)&&!fs.includes(c.id)&&diaCicloLabel(c.dia).endsWith(hoje.slice(8)+'/'+hoje.slice(5,7)));if(it&&onConcluir)onConcluir(it.id);}catch(e){}
     if(onSyncHistorico)onSyncHistorico();
     setQ('');setA('');setMat(null);setAssuntoCad('');setTempoCad('30');setCausasCad({});setCardsCad('');
   };
@@ -8388,7 +8406,7 @@ function calcFechamentoSemana(){
 function decisaoDaSemana(F){
   const diaHojeIdx=Math.min(7,Math.max(1,Math.round((new Date().setHours(0,0,0,0)-CICLO_INI_MS)/86400000)+1));
   const esperado=Math.round(F.metaTotal*Math.min(1,diaHojeIdx/7));
-  if(F.metaFeitas<esperado-2){const c=(typeof calcOrdemCorte==='function'?calcOrdemCorte():[])[0];return{t:'A Meta 3 está atrasada',x:`${F.metaFeitas} de ${F.metaTotal} feitas; o ritmo pediria ~${esperado}. Decisão: ${c?`cortar “${(c.conteudo||'').slice(0,60)}” (${c.mat}) primeiro ou`:'cortar o que for de menor peso ou'} esticar o dia.`};}
+  if(F.metaFeitas<esperado-2){const c=(typeof calcOrdemCorte==='function'?calcOrdemCorte():[])[0];return{t:'A Meta 4 está atrasada',x:`${F.metaFeitas} de ${F.metaTotal} feitas; o ritmo pediria ~${esperado}. Decisão: ${c?`cortar “${(c.conteudo||'').slice(0,60)}” (${c.mat}) primeiro ou`:'cortar o que for de menor peso ou'} esticar o dia.`};}
   if(F.diasPlano>=3&&F.totCT<F.metaCT*0.7)return{t:'Contabilidade abaixo do combinado',x:`${fmtMinG(F.totCT)} de ${fmtMinG(F.metaCT)} (planejado até hoje). Decisão: onde encaixar o que faltou — folga até 5h ou tirar de outra matéria.`};
   if(F.diasPlano>=3&&F.totTI<F.metaTI*0.7)return{t:'TI abaixo do combinado',x:`${fmtMinG(F.totTI)} de ${fmtMinG(F.metaTI)} (planejado até hoje). Decisão: repor na folga ou aceitar o atraso.`};
   if(F.filtro&&F.filtro.restam>F.filtro.total*0.6&&new Date().getDay()>=4)return{t:'Filtro do Anki atrasado',x:`Restam ${F.filtro.restam} de ${F.filtro.total} e a semana está acabando. Decisão: dobrar o Anki nos próximos dias.`};
@@ -8441,7 +8459,7 @@ function EstrategiaSemana({onAddHoras}){
         {linha('Lei seca FCC (30 min)',`${F.leiseca} / 1`,F.leiseca,1)}
         {linha('Mini-simulado misto (20 q)',`${F.simulado} / 1`,F.simulado,1)}
         {F.filtro?linha('Baralho filtrado do Anki',`${F.filtro.total-F.filtro.restam} / ${F.filtro.total}`,F.filtro.total-F.filtro.restam,F.filtro.total,F.filtro.restam===0?'zerado ✅':`restam ${F.filtro.restam}`):<div style={{fontSize:13,color:'var(--text4)',marginBottom:8}}>Baralho filtrado: ainda não montado nesta semana (Revisão › Memorização).</div>}
-        {linha('Meta 3 (Consolidar a base)',`${F.metaFeitas} / ${F.metaTotal}`,F.metaFeitas,F.metaTotal)}
+        {linha('Meta 4 (Consolidar a base)',`${F.metaFeitas} / ${F.metaTotal}`,F.metaFeitas,F.metaTotal)}
       </div>
       <LeiSeca onAddHoras={onAddHoras}/>
       <MiniSimulado onAddHoras={onAddHoras}/>
@@ -9457,7 +9475,7 @@ function TabDiscursiva({onRapido,rapidoVer}){
       {sub==='disp'&&!CICLO_DISP.length&&(
         <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(96,165,250,.07)',border:'1px solid rgba(96,165,250,.3)'}}>
           <div style={{fontSize:13,color:'#60a5fa',fontFamily:"'DM Mono',monospace",fontWeight:800,letterSpacing:'1px',marginBottom:5}}>📦 FORA DO CICLO</div>
-          <div style={{fontSize:14,color:'var(--text3)',lineHeight:1.6}}>Nada fora do ciclo. As 22 atividades da Meta 3 e as 3 que você pulou na Meta 2 (TI MER parte 2, TI Mapeamento Aula 03 e Auditoria Princípios Éticos) estão no plano de 26/11 a 02/12. O reforço de Dir. Tributário fica na aba Revisão. O ciclo antigo do SEFAZ-SC foi arquivado.</div>
+          <div style={{fontSize:14,color:'var(--text3)',lineHeight:1.6}}>Nada fora do ciclo. As 22 atividades da Meta 4 estão no plano de 03 a 09/12 (9 já feitas). Os 3 reforços pendentes (Português ×2 e Dir. Administrativo) ficam na aba Revisão. O ciclo antigo do SEFAZ-SC foi arquivado.</div>
         </div>
       )}
       {sub==='disp'&&CICLO_DISP.length>0&&(()=>{
@@ -10694,7 +10712,9 @@ const GURUJA_MAP={
   // Meta 2 · Consolidar a base (planejamento 105325): o id do app é o próprio activity_id do Guruja
   110737:'A:110737',72830:'A:72830',72831:'A:72831',118438:'A:118438',110738:'A:110738',73408:'A:73408',106237:'A:106237',106115:'A:106115',117961:'A:117961',118193:'A:118193',118383:'A:118383',109363:'A:109363',72832:'A:72832',118490:'A:118490',109364:'A:109364',109366:'A:109366',106242:'A:106242',106120:'A:106120',
   // Meta 3 · Consolidar a base: o id do app é o activity_id do Guruja
-  72834:'A:72834',73410:'A:73410',118440:'A:118440',106240:'A:106240',109365:'A:109365',110739:'A:110739',72843:'A:72843',106243:'A:106243',110741:'A:110741',72844:'A:72844',106121:'A:106121',118319:'A:118319',109367:'A:109367',73428:'A:73428',118300:'A:118300',118136:'A:118136',109368:'A:109368',72845:'A:72845',106245:'A:106245',106124:'A:106124',106122:'A:106122',118229:'A:118229'
+  // Meta 4 (03/12): 73429,109369,106125,109371,73065,106249,109370,106233,73066,110742,118402,127484,73067,118385,118496,118442,73068,118188,106250,73069,106239,110744
+  72834:'A:72834',73410:'A:73410',118440:'A:118440',106240:'A:106240',109365:'A:109365',110739:'A:110739',72843:'A:72843',106243:'A:106243',110741:'A:110741',72844:'A:72844',106121:'A:106121',118319:'A:118319',109367:'A:109367',73428:'A:73428',118300:'A:118300',118136:'A:118136',109368:'A:109368',72845:'A:72845',106245:'A:106245',106124:'A:106124',106122:'A:106122',118229:'A:118229',
+  109369:'A:109369',73065:'A:73065',109371:'A:109371',73429:'A:73429',106125:'A:106125',106249:'A:106249',106250:'A:106250',118385:'A:118385',118496:'A:118496',109370:'A:109370',73066:'A:73066',118442:'A:118442',110742:'A:110742',73067:'A:73067',106233:'A:106233',110744:'A:110744',73068:'A:73068',118402:'A:118402',127484:'A:127484',73069:'A:73069',106239:'A:106239',118188:'A:118188'
 };
 // Puladas na Meta 2 (finalizadas no Guruja sem estudar): o app NÃO marca como feitas; só você marca quando refizer.
 const REFAZER_GURUJA=new Set([109364,109366,106120]);
