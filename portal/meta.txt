@@ -1,17 +1,6 @@
-# meta — lido em 2026-12-05T15:08Z
-4ª Meta — Consolidar a base, início em 03 de dezembro. 7/22 atividades; 15 pendentes; 3 reforços; 0 aprofundamentos; 10 disciplinas.
-Desempenho 86,0%; horas estudadas 8h30m; questões 50; média diária 3h49m. 5ª Meta prevista para 10 de dezembro (bloqueada). Sequência de estudos: 12 dias.
-Lista (leitura parcial, truncada na atividade 13):
-1 CTBGA Teste 00-02 1h 84,0% CTBGA.2551.73429
-2 TINFO Teoria [TI I] Modelagem Lógica (parte 3) 2h TINFO.3857.109369
-3 AUD Questões NBC TA 200 1h 88,0% AUD.3709.106125
-4 TINFO Mapeamento Aula 04 1h TINFO.3857.109371
-5 CTBGA Teoria CPC 00 aspectos introdutórios 1h30 CTBGA.2551.73065
-6 RLOG Teoria Tabela-Verdade, Tautologia 1h RLOG.3723.106249
-7 TINFO Revisão Aula 04 TINFO.3857.109370
-8 AUD Teoria Auditoria Interna AUD.3709.106233
-9 CTBGA Teoria CPC 00 entidade que reporta CTBGA.2551.73066
-10 TINFO Questões Modelagem Lógica TINFO.3857.110742
-11 DEMP Questões Institutos Complementares DEMP.4281.118402
-12 MATFI Revisão Juros Simples MATFI.4525.127484
-13 CTBGA Teoria CPC 00 critérios de reconhecimento (truncado)
+# meta — lido em 2026-12-06T15:08Z
+Sequência de estudos
+12 dias
+De estudo consecutivos
+S T Q Q S S D
+(obs: a tela retornou apenas este bloco no get_page_text)

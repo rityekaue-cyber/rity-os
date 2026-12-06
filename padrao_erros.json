@@ -1,12 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-05T15:08:08Z",
+ "gerado_em": "2026-12-06T15:07:56Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 70,
+  "erros": 74,
   "com_motivo": 23,
-  "cobertura_pct": 32.9,
+  "cobertura_pct": 31.1,
   "motivo_predominante": "Desconhecimento",
   "motivo_predominante_pct": 52.2
  },
@@ -77,9 +77,9 @@
   },
   {
    "nome": "Direito Constitucional",
-   "erros": 5,
+   "erros": 6,
    "com_motivo": 4,
-   "cobertura_pct": 80.0,
+   "cobertura_pct": 66.7,
    "motivo_predominante": "Desconhecimento",
    "motivo_predominante_pct": 100.0,
    "atividades": [
@@ -100,14 +100,23 @@
      "a": 24,
      "erros": 1,
      "motivo_predominante": null
+    },
+    {
+     "codigo": "DCON.4299.118385",
+     "meta": 4,
+     "assunto": "Direitos e Deveres Individuais e Coletivos Pt.1",
+     "q": 25,
+     "a": 24,
+     "erros": 1,
+     "motivo_predominante": null
     }
    ]
   },
   {
    "nome": "Direito Civil",
-   "erros": 6,
+   "erros": 9,
    "com_motivo": 4,
-   "cobertura_pct": 66.7,
+   "cobertura_pct": 44.4,
    "motivo_predominante": "Desconhecimento",
    "motivo_predominante_pct": 25.0,
    "atividades": [
@@ -127,6 +136,15 @@
      "q": 16,
      "a": 14,
      "erros": 2,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DCIV.4273.118496",
+     "meta": 4,
+     "assunto": "Pessoas Jurídicas e Domicílio",
+     "q": 25,
+     "a": 22,
+     "erros": 3,
      "motivo_predominante": null
     }
    ]
