@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-06T07:11:58Z",
+ "gerado_em": "2026-12-07T07:11:50Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -1163,7 +1163,7 @@
    "q": 85,
    "a": 75,
    "pct": 88.23,
-   "media": 85.63,
+   "media": 85.61,
    "mediana": 86.5,
    "decil": 6,
    "tendencia": "estavel"
@@ -1175,7 +1175,7 @@
    "q": 66,
    "a": 57,
    "pct": 86.36,
-   "media": 82.98,
+   "media": 82.94,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1211,7 +1211,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.22,
+   "media": 84.27,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1223,8 +1223,8 @@
    "q": 74,
    "a": 65,
    "pct": 87.83,
-   "media": 81.16,
-   "mediana": 82.4,
+   "media": 81.13,
+   "mediana": 82,
    "decil": 8,
    "tendencia": null
   },
@@ -1235,7 +1235,7 @@
    "q": 60,
    "a": 55,
    "pct": 91.66,
-   "media": 84.57,
+   "media": 84.54,
    "mediana": 86.6,
    "decil": 9,
    "tendencia": null
@@ -1259,7 +1259,7 @@
    "q": 74,
    "a": 68,
    "pct": 91.89,
-   "media": 85.21,
+   "media": 85.22,
    "mediana": 86.6,
    "decil": 8,
    "tendencia": null
@@ -1366,7 +1366,7 @@
    "q": 20,
    "a": 16,
    "pct": 80,
-   "media": 86.2,
+   "media": 86.1,
    "link": null
   },
   {

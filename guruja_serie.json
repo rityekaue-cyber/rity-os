@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-06T07:11:58Z",
+  "gerado_em": "2026-12-07T07:11:50Z",
   "mat": {
    "PORT": {
     "q": 85,
@@ -574,6 +574,11 @@
     "Teoria": 210,
     "Questões": 120
    }
+  },
+  "2026-12-06": {
+   "atividades": 0,
+   "mat": {},
+   "tipo": {}
   }
  }
 }
