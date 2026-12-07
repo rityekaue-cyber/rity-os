@@ -7563,7 +7563,7 @@ const ceFragil=r=>r.res==='ok'&&(r.cert==='duvida'||r.cert==='chute');
 const ceVaiCaderno=r=>r.res==='erro'||ceFragil(r);
 const ceCodLink=c=>{const t=String(c||'').trim();return /^https?:\/\//i.test(t)?t:(/^[\w-]+\.[\w.-]+\/\S*/.test(t)?'https://'+t:'');};
 
-function CadernosErros({onAddHoras,onTentativa,onMudou}){
+function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
   const mono="'DM Mono',monospace";const hoje=getDK();
   const[d,setD]=useState(()=>{const x=lsGet('ce_rascunho',null);return x&&Array.isArray(x.rows)&&x.rows.length?x:ceNovo();});
   const[,setT]=useState(0);const[fechando,setFechando]=useState(false);const[ultimo,setUltimo]=useState(null);
@@ -7629,7 +7629,7 @@ function CadernosErros({onAddHoras,onTentativa,onMudou}){
     setUltimo({q:resp.length,a:acertos,erros,frag,cad:itens.length,seg:e,lentas:textoLentas(lentas),reinc:itens.filter(x=>x.reinc>=2).length});
     const n=ceNovo();setD(n);lsSet('ce_rascunho',n);setFechando(false);setV(x=>x+1);
     if(onMudou)onMudou();
-    setTimeout(()=>{try{const el=document.getElementById(itens.length?'ce-tratar':'ce-topo');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(x){}},150);
+    setTimeout(()=>{try{const el=document.getElementById('ce-topo');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(x){}},150);
   };
   // revisão do que caiu no caderno
   const todos=lsGet('rev_caderno',[]).filter(t=>t&&t.origem==='caderno_erros');
@@ -7665,8 +7665,9 @@ function CadernosErros({onAddHoras,onTentativa,onMudou}){
       </div>
 
       {ultimo&&<div style={{padding:'11px 14px',borderRadius:12,background:'rgba(52,211,153,.08)',border:'1px solid rgba(52,211,153,.4)',marginBottom:12,fontSize:14,color:'#c2ccd8',lineHeight:1.5}}>
-        <b style={{color:'#34d399'}}>✅ Sessão gravada:</b> {ultimo.a}/{ultimo.q} ({Math.round(ultimo.a/ultimo.q*100)}%) em {ceFmt(ultimo.seg)}. {ultimo.cad>0?`${ultimo.cad} item(ns) foram para o caderno e voltam amanhã na revisão.`:'Nenhum item novo no caderno.'}{ultimo.frag>0?` ${ultimo.frag} acerto(s) com dúvida/chute entraram como erro.`:''}{ultimo.reinc>0?` 🔁 ${ultimo.reinc} erro(s) reincidente(s).`:''}{ultimo.cad>0?' Agora trate os erros no quadro laranja (🧰) acima.':''}
+        <b style={{color:'#34d399'}}>✅ Sessão gravada:</b> {ultimo.a}/{ultimo.q} ({Math.round(ultimo.a/ultimo.q*100)}%) em {ceFmt(ultimo.seg)}. {ultimo.cad>0?`${ultimo.cad} item(ns) foram para o caderno. Trate agora (🧰 Tratar); eles voltam amanhã em 🔁 Refazer.`:'Nenhum item novo no caderno.'}{ultimo.frag>0?` ${ultimo.frag} acerto(s) com dúvida/chute entraram como erro.`:''}{ultimo.reinc>0?` 🔁 ${ultimo.reinc} erro(s) reincidente(s).`:''}
         {ultimo.lentas&&<div style={{marginTop:4,color:'#fbbf24'}}>⏱ {ultimo.lentas}</div>}
+        {ultimo.cad>0&&onIrTratar&&<button onClick={onIrTratar} style={{marginTop:8,display:'block',width:'100%',padding:'10px',borderRadius:9,border:'none',background:'#fb923c',color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>🧰 Tratar agora os {ultimo.cad} erro(s)</button>}
         <button onClick={()=>setUltimo(null)} style={{marginTop:6,background:'none',border:'none',color:'var(--text4)',fontSize:12,cursor:'pointer',padding:0}}>fechar aviso</button>
       </div>}
 
@@ -7729,7 +7730,7 @@ function CadernosErros({onAddHoras,onTentativa,onMudou}){
         <div style={{fontSize:13,color:'#34d399',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:6}}>FECHAMENTO DA SESSÃO</div>
         <div style={{fontSize:14,color:'var(--text)',lineHeight:1.6}}>
           {acertos}/{resp.length} ({Math.round(acertos/resp.length*100)}%){e>0?` em ${ceFmt(e)}`:' (sem cronômetro)'}.<br/>
-          {erros+frag>0?`${erros+frag} item(ns) vão para o caderno e voltam amanhã na revisão (depois em 7 e 30 dias).`:'Nada vai para o caderno.'}
+          {erros+frag>0?`${erros+frag} item(ns) vão para o caderno. Primeiro você trata (aba 🧰 Tratar). Amanhã eles voltam em 🔁 Refazer e, se você acertar, voltam de novo em 7 dias. Com 2 acertos em dias diferentes o erro sai do caderno (um reteste só em 30 dias confirma).`:'Nada vai para o caderno.'}
         </div>
         {semMat>0&&<div style={{fontSize:13,color:'#f87171',marginTop:6}}>⚠️ {semMat} questão(ões) respondida(s) sem matéria. Escolha a matéria antes de gravar.</div>}
         {semCausa>0&&<div style={{fontSize:13,color:'#fb923c',marginTop:6,lineHeight:1.5}}>⚠️ {semCausa} erro(s) sem causa. Dá para gravar assim, mas sem a causa o ranking e o plano de ataque não sabem o que recomendar.</div>}
@@ -7804,6 +7805,8 @@ const ceTratadoOk=t=>!!t.tratado||(!!(t.trat&&t.trat.coment)&&!!String(t.regra||
 const ceSemTratar=()=>ceItens().filter(t=>!t.dominado&&!ceTratadoOk(t));
 const ceVencidos=()=>{const h=getDK();return ceItens().filter(t=>statusProxItem(t,h).venc);};
 const ceAtivosTotal=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&EDITAL_MATS.includes(t.mat)).length;
+const ceAtivosCad=()=>ceItens().filter(t=>!t.dominado&&EDITAL_MATS.includes(t.mat)).length;
+const ceAtivosAntigos=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&t.origem!=='caderno_erros'&&EDITAL_MATS.includes(t.mat)).length;
 const ceMesmoAssunto=(a,b)=>{if(!a||!b||a.mat!==b.mat)return false;const ka=chaveAssunto(a.mat,limpaAssunto(a.assunto)),kb=chaveAssunto(b.mat,limpaAssunto(b.assunto));return !!ka&&!!kb&&(ka===kb||assuntosParecidos(ka,kb));};
 const ceVezTxt=n=>n>=2?`🔁 ${n}ª vez`:'';
 function ceBadgeApp(){try{return ceSemTratar().length+ceVencidos().length;}catch(e){return 0;}}
@@ -7846,7 +7849,7 @@ function CETratar({onMudou}){
   return(
     <div id="ce-tratar" style={{padding:'12px 14px',borderRadius:12,background:'rgba(251,146,60,.08)',border:'2px solid rgba(251,146,60,.5)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#fb923c',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🧰 TRATAR OS ERROS · {lista.length} pendente(s)</div>
-      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco: leia o comentário da questão, escreva a regra e, se o erro pede, crie o card no Anki Profundo. O item sai daqui quando tudo estiver marcado.</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco: leia o comentário da questão, escreva a regra e, se o erro pede, crie o card no Anki Profundo. O item sai desta lista quando tudo estiver marcado, mas continua no caderno: amanhã ele volta em 🔁 Refazer.</div>
       {lista.slice(0,12).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const tr=t.trat||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
         const temRegra=!!String(t.regra||'').trim();
         return(
@@ -7880,8 +7883,8 @@ function CERefazer({onAddHoras,onMudou}){
   const tentar=(t,ok)=>{registrarTentativaCad(t.id,{q:1,a:ok?1:0,min:0,causas:null,cardsErro:0},onAddHoras);setRev(null);setV(x=>x+1);onMudou&&onMudou();};
   return(
     <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(248,113,113,.06)',border:'1px solid rgba(248,113,113,.35)',marginBottom:12}}>
-      <div style={{fontSize:13,color:'#f87171',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🔁 REFAZER HOJE · {devidos.length}</div>
-      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Erros com revisão vencida (1, 7 e 30 dias). Os reincidentes vêm primeiro. Refaça a questão sem olhar a sua regra e só então confira.</div>
+      <div style={{fontSize:13,color:'#f87171',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🔁 REFAZER HOJE · {ceVencidos().length}</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Erros que chegaram na data de voltar: amanhã e, se você acertar, de novo em 7 dias. 2 acertos (≥ 80%) em dias diferentes tiram o erro do caderno; um reteste em 30 dias confirma. Errou, volta amanhã e a contagem zera. Os reincidentes vêm primeiro. Refaça a questão sem olhar a sua regra e só então confira.{ceVencidos().length>10?` Mostrando os 10 mais urgentes de ${ceVencidos().length}.`:''}</div>
       {devidos.length===0&&<div style={{fontSize:14,color:'#34d399'}}>✅ Nada vencido hoje.</div>}
       {devidos.map(t=>{const lk=ceCodLink(t.cod);const aberto=rev===t.id;const st=statusProxItem(t,hoje);return(
         <div key={t.id} style={{padding:'8px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
@@ -7971,28 +7974,115 @@ function CadernosLinkCard({onIr}){
     </div>
   );
 }
-// Aba principal
-function TabCadernos({onAddHoras,onSetTab}){
-  const[v,setV]=useState(0);const mono="'DM Mono',monospace";
-  const ativos=ceAtivosTotal();const sem=semanaChave();const pr=lsGet('ce_prioridade',null);
-  const irRevisao=()=>{try{sessionStorage.setItem('rev_aba_ini','caderno');}catch(e){}onSetTab&&onSetTab('revisao');};
+// ── Painel: fila completa — em que etapa está cada erro ──
+function cePhase(t,hoje){
+  const falta=[];
+  if(!t.dominado&&!ceTratadoOk(t)){
+    if(!(t.trat&&t.trat.coment))falta.push('comentário');
+    if(!String(t.regra||'').trim())falta.push('regra');
+    if(cePedeCard(t)&&!(t.trat&&t.trat.card))falta.push('card');
+  }
+  const base={falta,tratar:falta.length>0};
+  if(t.dominado){
+    if(t.reteste&&!t.retestado){
+      const d=difDias(hoje,t.reteste);
+      if(d<=0)return{...base,k:'hoje',cor:'#60a5fa',txt:'🧪 reteste de 30 dias: hoje',ord:0};
+      return{...base,k:'dom',cor:'#34d399',txt:`✅ dominado${t.dominadoEm?` em ${fmtDM(t.dominadoEm)}`:''} · 🧪 reteste em ${d}d (${fmtDM(t.reteste)})`,ord:0};
+    }
+    return{...base,k:'dom',cor:'#34d399',txt:`✅ dominado${t.dominadoEm?` em ${fmtDM(t.dominadoEm)}`:''}${t.retestado?' · reteste ok':''}${t.semProva?' · sem prova':''}`,ord:0};
+  }
+  const st=statusProxItem(t,hoje);const ac=`${t.seqOk||0}/2 acertos`;
+  if(st.venc)return{...base,k:'hoje',cor:'#f87171',txt:`${st.txt} · ${ac}`,ord:0};
+  if(!t.prox)return{...base,k:'ag',cor:'#94a3b8',txt:'sem agenda — faça uma tentativa',ord:999999};
+  return{...base,k:'ag',cor:'#94a3b8',txt:`⏳ ${st.txt} · ${ac}`,ord:difDias(hoje,t.prox)};
+}
+function CEFila({onIrRevisao}){
+  const mono="'DM Mono',monospace";const hoje=getDK();
+  const[f,setF]=useState('abertos');const[aberto,setAberto]=useState(null);
+  const todos=ceItens().filter(t=>EDITAL_MATS.includes(t.mat)).map(t=>({t,p:cePhase(t,hoje)}));
+  const cont={abertos:todos.filter(x=>!x.t.dominado).length,tratar:todos.filter(x=>x.p.tratar).length,ag:todos.filter(x=>x.p.k==='ag').length,hoje:todos.filter(x=>x.p.k==='hoje').length,dom:todos.filter(x=>x.t.dominado).length};
+  let lista=todos.filter(x=>f==='abertos'?!x.t.dominado:f==='tratar'?x.p.tratar:f==='dom'?!!x.t.dominado:x.p.k===f);
+  lista=lista.sort((a,b)=>f==='dom'?String(b.t.dominadoEm||'').localeCompare(String(a.t.dominadoEm||'')):((a.p.k==='hoje'?0:1)-(b.p.k==='hoje'?0:1))||(a.p.ord-b.p.ord)||((b.t.reinc||0)-(a.t.reinc||0)));
+  const FIL=[['abertos','Abertos'],['tratar','Sem tratar'],['ag','Aguardando'],['hoje','Hoje'],['dom','Dominados']];
+  const antigos=ceAtivosAntigos();const max=40;
   return(
     <div>
-      <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(96,165,250,.05)',border:'1px solid rgba(96,165,250,.3)',marginBottom:12}}>
+      <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(255,255,255,.03)',border:'1px solid var(--border)',marginBottom:12}}>
+        <div style={{fontSize:13,color:'#60a5fa',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>📚 FILA — EM QUE ETAPA ESTÁ CADA ERRO</div>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:8}}>Aqui estão todos os erros que vieram dos Cadernos, não só os de hoje. Cada um mostra a etapa: o que falta tratar, quando volta e quantos acertos já tem (precisa de 2 em dias diferentes para sair).</div>
+        <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
+          {FIL.map(([id,l])=>{const on=f===id;return(
+            <button key={id} onClick={()=>setF(id)} style={{padding:'7px 10px',borderRadius:8,fontSize:13,fontWeight:800,cursor:'pointer',border:`1px solid ${on?'#60a5fa':'var(--border)'}`,background:on?'rgba(96,165,250,.18)':'transparent',color:on?'#60a5fa':'var(--text4)'}}>{l} <span style={{fontFamily:mono}}>{cont[id]}</span></button>);})}
+        </div>
+      </div>
+      {lista.length===0&&<div style={{padding:'12px 14px',borderRadius:12,border:'1px dashed var(--border)',fontSize:14,color:'var(--text4)',lineHeight:1.5,marginBottom:12}}>{todos.length===0?'Ainda não há erros dos Cadernos. Grave uma sessão com erros na aba ✍️ Anotar e eles aparecem aqui.':'Nenhum erro neste filtro.'}</div>}
+      {lista.slice(0,max).map(({t,p})=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const lk=ceCodLink(t.cod);const on=aberto===t.id;return(
+        <div key={t.id} onClick={()=>setAberto(on?null:t.id)} style={{padding:'10px 12px',borderRadius:10,border:'1px solid var(--border)',borderLeft:`5px solid ${p.cor}`,background:'rgba(255,255,255,.02)',marginBottom:6,cursor:'pointer'}}>
+          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · criado {t.dia===hoje?'hoje':fmtDM(t.dia)}{t.fragil?' · acerto com dúvida/chute':''}</div>
+          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.assunto}{(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
+          <div style={{fontSize:13,color:p.cor,marginTop:2,fontWeight:700}}>{p.txt}</div>
+          {p.tratar&&<div style={{fontSize:12,color:'#fb923c',marginTop:2}}>🧰 falta tratar: {p.falta.join(', ')}</div>}
+          {on&&<div style={{marginTop:6,paddingTop:6,borderTop:'1px solid rgba(148,163,184,.14)',fontSize:13,color:'#c2ccd8',lineHeight:1.5}} onClick={e=>e.stopPropagation()}>
+            {cs&&<div style={{color:cs.cor}}>{cs.ic} {cs.l} — {cs.rem}</div>}
+            <div>✍️ {String(t.regra||'').trim()||'(sem regra escrita)'}</div>
+            {t.cod&&<div style={{marginTop:2}}>{lk?<a href={lk} target="_blank" rel="noreferrer" style={{color:'#60a5fa'}}>🔗 abrir a questão</a>:<span style={{fontFamily:mono}}>📌 {t.cod}</span>}</div>}
+            <div style={{fontSize:12,color:'var(--text4)',marginTop:2}}>{t.tentativas||1} tentativa(s) · {t.acertei||0} acerto(s) nas revisões</div>
+          </div>}
+        </div>);})}
+      {lista.length>max&&<div style={{fontSize:12,color:'var(--text4)',padding:'2px 2px 8px'}}>+ {lista.length-max} abaixo destes.</div>}
+      {antigos>0&&<div onClick={onIrRevisao} style={{padding:'10px 13px',borderRadius:10,border:'1px solid rgba(167,139,250,.4)',background:'rgba(167,139,250,.07)',fontSize:13,color:'#c2ccd8',lineHeight:1.5,cursor:'pointer',marginTop:4}}>📕 Há mais <b>{antigos}</b> erro(s) antigos que vêm da aba <b>Erros do TEC</b> (Revisão). Eles não entram nesta fila nem na conta de 30. Toque para ver.</div>}
+    </div>
+  );
+}
+// Aba principal — 5 sub-abas, na ordem da vida do erro
+function TabCadernos({onAddHoras,onSetTab}){
+  const SUBS=['anotar','tratar','refazer','fila','semana'];
+  const[v,setV]=useState(0);const mono="'DM Mono',monospace";
+  const[sub,setSubS]=useState(()=>{try{const x=sessionStorage.getItem('cad_sub');return SUBS.includes(x)?x:'anotar';}catch(e){return 'anotar';}});
+  const setSub=x=>{setSubS(x);try{sessionStorage.setItem('cad_sub',x);}catch(e){}};
+  const ativos=ceAtivosCad();const antigos=ceAtivosAntigos();const sem=semanaChave();const pr=lsGet('ce_prioridade',null);
+  const nTratar=ceSemTratar().length,nRef=ceVencidos().length;
+  const nFila=ceItens().filter(t=>!t.dominado&&EDITAL_MATS.includes(t.mat)).length;
+  const irRevisao=()=>{try{sessionStorage.setItem('rev_aba_ini','caderno');}catch(e){}onSetTab&&onSetTab('revisao');};
+  const mud=()=>setV(x=>x+1);
+  const NAV=[
+    {id:'anotar',e:'✍️',l:'Anotar',n:0,cor:'#60a5fa'},
+    {id:'tratar',e:'🧰',l:'Tratar',n:nTratar,cor:'#fb923c'},
+    {id:'refazer',e:'🔁',l:'Refazer',n:nRef,cor:'#f87171'},
+    {id:'fila',e:'📚',l:'Fila',n:nFila,cor:'#94a3b8'},
+    {id:'semana',e:'📊',l:'Semana',n:0,cor:'#60a5fa'},
+  ];
+  const vazio=(t,msg)=><div style={{padding:'14px',borderRadius:12,border:'1px dashed var(--border)',fontSize:14,color:'var(--text4)',lineHeight:1.6,marginBottom:12}}><b style={{color:'#34d399'}}>✅ {t}</b><br/>{msg}</div>;
+  return(
+    <div>
+      <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(96,165,250,.05)',border:'1px solid rgba(96,165,250,.3)',marginBottom:10}}>
         <div style={{fontSize:16,fontWeight:900,color:'#60a5fa',fontFamily:mono}}>✍️ CADERNOS DE ERROS</div>
         <div style={{display:'flex',gap:12,fontSize:13,fontFamily:mono,marginTop:4,flexWrap:'wrap'}}>
-          <span style={{color:ativos>CE_LIMITE_ATIVOS?'#f87171':'var(--text)'}}>📦 {ativos}/{CE_LIMITE_ATIVOS} ativos</span>
-          <span style={{color:'#fb923c'}}>🧰 {ceSemTratar().length} sem tratar</span>
-          <span style={{color:'#f87171'}}>🔁 {ceVencidos().length} p/ refazer</span>
+          <span style={{color:ativos>CE_LIMITE_ATIVOS?'#f87171':'var(--text)'}}>📦 {ativos}/{CE_LIMITE_ATIVOS} abertos</span>
+          <span onClick={()=>setSub('tratar')} style={{color:'#fb923c',cursor:'pointer'}}>🧰 {nTratar} sem tratar</span>
+          <span onClick={()=>setSub('refazer')} style={{color:'#f87171',cursor:'pointer'}}>🔁 {nRef} p/ refazer</span>
+        </div>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.6,marginTop:8}}>
+          <b style={{color:'#c2ccd8'}}>Caminho de um erro:</b> ✍️ anotar → 🧰 tratar (no mesmo dia) → 🔁 refazer amanhã → 🔁 refazer em 7 dias → ✅ sai do caderno com 2 acertos em dias diferentes → 🧪 reteste em 30 dias. Errou em qualquer refazer: volta amanhã.
         </div>
         {ativos>CE_LIMITE_ATIVOS&&<div style={{fontSize:13,color:'#f87171',marginTop:6,lineHeight:1.5}}>⚠️ O caderno passou de {CE_LIMITE_ATIVOS} erros abertos. Pare de alimentar e limpe: refaça os vencidos antes de uma bateria nova. Um caderno que não cabe numa revisão por semana deixa de funcionar.</div>}
+        {antigos>0&&<div style={{fontSize:12,color:'var(--text4)',marginTop:4}}>Fora desta conta: {antigos} erro(s) antigos na Revisão → Erros do TEC.</div>}
         {pr&&pr.semana===sem&&<div style={{fontSize:14,color:'#60a5fa',fontWeight:800,marginTop:6}}>🎯 Prioridade da semana: {pr.mat} · {pr.assunto}</div>}
         <button onClick={irRevisao} style={{marginTop:8,padding:'7px 11px',borderRadius:8,border:'1px solid rgba(167,139,250,.5)',background:'rgba(167,139,250,.08)',color:'#a78bfa',fontSize:13,fontWeight:800,cursor:'pointer'}}>🧠 Ver assuntos fracos e escada na Revisão</button>
       </div>
-      <CETratar onMudou={()=>setV(x=>x+1)}/>
-      <CERefazer onAddHoras={onAddHoras} onMudou={()=>setV(x=>x+1)}/>
-      <CadernosErros onAddHoras={onAddHoras} onMudou={()=>setV(x=>x+1)}/>
-      <CEFechamento/>
+      <div style={{display:'flex',gap:5,marginBottom:12}}>
+        {NAV.map(x=>{const on=sub===x.id;return(
+          <button key={x.id} onClick={()=>setSub(x.id)} style={{flex:'1 1 0',minWidth:0,padding:'8px 2px 7px',borderRadius:10,cursor:'pointer',border:`2px solid ${on?x.cor:'var(--border)'}`,background:on?`${x.cor}26`:'transparent',color:on?x.cor:'var(--text4)',position:'relative',lineHeight:1.15}}>
+            <div style={{fontSize:18}}>{x.e}</div>
+            <div style={{fontSize:12,fontWeight:800}}>{x.l}</div>
+            {x.n>0&&<span style={{position:'absolute',top:-6,right:-3,minWidth:19,height:19,borderRadius:10,background:x.cor,color:'#0f172a',fontSize:11,fontWeight:900,fontFamily:mono,display:'flex',alignItems:'center',justifyContent:'center',padding:'0 4px'}}>{x.n}</span>}
+          </button>);})}
+      </div>
+      {sub==='anotar'&&<CadernosErros onAddHoras={onAddHoras} onMudou={mud} onIrTratar={()=>setSub('tratar')}/>}
+      {sub==='tratar'&&(nTratar>0?<CETratar onMudou={mud}/>:vazio('Nada para tratar.','Todo erro novo aparece aqui logo depois que você grava uma sessão com erros na aba ✍️ Anotar. Tratar é: ler o comentário, escrever a regra e, quando o erro pede, criar o card.'))}
+      {sub==='refazer'&&<CERefazer onAddHoras={onAddHoras} onMudou={mud}/>}
+      {sub==='fila'&&<CEFila onIrRevisao={irRevisao}/>}
+      {sub==='semana'&&<CEFechamento/>}
     </div>
   );
 }
