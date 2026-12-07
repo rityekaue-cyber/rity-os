@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-06T15:07:56Z",
+ "gerado_em": "2026-12-07T15:07:33Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
@@ -113,43 +113,6 @@
    ]
   },
   {
-   "nome": "Direito Civil",
-   "erros": 9,
-   "com_motivo": 4,
-   "cobertura_pct": 44.4,
-   "motivo_predominante": "Desconhecimento",
-   "motivo_predominante_pct": 25.0,
-   "atividades": [
-    {
-     "codigo": "DCIV.4273.118483",
-     "meta": 1,
-     "assunto": "LINDB - Lei de Introdução às Normas do Direito Brasileiro",
-     "q": 25,
-     "a": 21,
-     "erros": 4,
-     "motivo_predominante": "Desconhecimento"
-    },
-    {
-     "codigo": "DCIV.4273.118490",
-     "meta": 2,
-     "assunto": "Pessoas Naturais",
-     "q": 16,
-     "a": 14,
-     "erros": 2,
-     "motivo_predominante": null
-    },
-    {
-     "codigo": "DCIV.4273.118496",
-     "meta": 4,
-     "assunto": "Pessoas Jurídicas e Domicílio",
-     "q": 25,
-     "a": 22,
-     "erros": 3,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
    "nome": "Tecnologia da Informação",
    "erros": 9,
    "com_motivo": 4,
@@ -192,6 +155,43 @@
      "a": 18,
      "erros": 2,
      "motivo_predominante": "Desconhecimento"
+    }
+   ]
+  },
+  {
+   "nome": "Direito Civil",
+   "erros": 9,
+   "com_motivo": 4,
+   "cobertura_pct": 44.4,
+   "motivo_predominante": "Desconhecimento",
+   "motivo_predominante_pct": 25.0,
+   "atividades": [
+    {
+     "codigo": "DCIV.4273.118483",
+     "meta": 1,
+     "assunto": "LINDB - Lei de Introdução às Normas do Direito Brasileiro",
+     "q": 25,
+     "a": 21,
+     "erros": 4,
+     "motivo_predominante": "Desconhecimento"
+    },
+    {
+     "codigo": "DCIV.4273.118490",
+     "meta": 2,
+     "assunto": "Pessoas Naturais",
+     "q": 16,
+     "a": 14,
+     "erros": 2,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DCIV.4273.118496",
+     "meta": 4,
+     "assunto": "Pessoas Jurídicas e Domicílio",
+     "q": 25,
+     "a": 22,
+     "erros": 3,
+     "motivo_predominante": null
     }
    ]
   },
@@ -307,53 +307,6 @@
    ]
   },
   {
-   "nome": "Auditoria Privada",
-   "erros": 3,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": [
-    {
-     "codigo": "AUD.3709.106125",
-     "meta": 4,
-     "assunto": "NBC TA 200",
-     "q": 25,
-     "a": 22,
-     "erros": 3,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
-   "nome": "Direito Administrativo",
-   "erros": 5,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": [
-    {
-     "codigo": "DADM.4290.118193",
-     "meta": 2,
-     "assunto": "Organização Administrativa.",
-     "q": 20,
-     "a": 16,
-     "erros": 4,
-     "motivo_predominante": null
-    },
-    {
-     "codigo": "DADM.4290.118319",
-     "meta": 3,
-     "assunto": "Terceiro Setor e Parcerias.",
-     "q": 20,
-     "a": 19,
-     "erros": 1,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
    "nome": "Direito Penal",
    "erros": 4,
    "com_motivo": 0,
@@ -382,13 +335,23 @@
    ]
   },
   {
-   "nome": "Matemática Financeira",
-   "erros": 0,
+   "nome": "Auditoria Privada",
+   "erros": 3,
    "com_motivo": 0,
    "cobertura_pct": null,
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
-   "atividades": []
+   "atividades": [
+    {
+     "codigo": "AUD.3709.106125",
+     "meta": 4,
+     "assunto": "NBC TA 200",
+     "q": 25,
+     "a": 22,
+     "erros": 3,
+     "motivo_predominante": null
+    }
+   ]
   },
   {
    "nome": "Raciocínio Lógico",
@@ -398,6 +361,43 @@
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
    "atividades": []
+  },
+  {
+   "nome": "Matemática Financeira",
+   "erros": 0,
+   "com_motivo": 0,
+   "cobertura_pct": null,
+   "motivo_predominante": null,
+   "motivo_predominante_pct": null,
+   "atividades": []
+  },
+  {
+   "nome": "Direito Administrativo",
+   "erros": 5,
+   "com_motivo": 0,
+   "cobertura_pct": null,
+   "motivo_predominante": null,
+   "motivo_predominante_pct": null,
+   "atividades": [
+    {
+     "codigo": "DADM.4290.118193",
+     "meta": 2,
+     "assunto": "Organização Administrativa.",
+     "q": 20,
+     "a": 16,
+     "erros": 4,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DADM.4290.118319",
+     "meta": 3,
+     "assunto": "Terceiro Setor e Parcerias.",
+     "q": 20,
+     "a": 19,
+     "erros": 1,
+     "motivo_predominante": null
+    }
+   ]
   }
  ],
  "evolucao_motivos": null

@@ -1,6 +1,5 @@
-# meta — lido em 2026-12-06T15:08Z
+# meta — lido em 2026-12-07T15:07Z
 Sequência de estudos
-12 dias
+1 dia
 De estudo consecutivos
 S T Q Q S S D
-(obs: a tela retornou apenas este bloco no get_page_text)
