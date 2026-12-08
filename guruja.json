@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-07T07:11:50Z",
+ "gerado_em": "2026-12-08T07:11:29Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 9,
-  "atividades_pendentes": 13,
+  "atividades_concluidas": 11,
+  "atividades_pendentes": 11,
   "atividades_ignoradas": 0,
   "questoes": 100,
   "acertos": 89,
-  "minutos": 630
+  "minutos": 900
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-03T06:40:36.1566667",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 9,
+   "atividades_concluidas": 11,
    "atividades_ignoradas": 0,
    "questoes": 100,
    "acertos": 89,
-   "minutos": 630,
+   "minutos": 900,
    "atividades": [
     {
      "aid": 73429,
@@ -140,7 +140,7 @@
      "q": null,
      "a": null,
      "min": 0,
-     "concluida": false,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -172,7 +172,7 @@
      "q": null,
      "a": null,
      "min": 0,
-     "concluida": false,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -391,11 +391,11 @@
      "titulo": "Morfologia: Substantivo, Adjetivo, Advérbio, Artigo, Numeral, Interjeição e Palavras Especiais",
      "disciplina": "Português",
      "tipo_reforco": "Easy",
-     "concluido": false,
+     "concluido": true,
      "ignorado": false,
      "q": 18,
      "a": 15,
-     "min": 0,
+     "min": 90,
      "link": null
     },
     {
@@ -1163,7 +1163,7 @@
    "q": 85,
    "a": 75,
    "pct": 88.23,
-   "media": 85.61,
+   "media": 85.66,
    "mediana": 86.5,
    "decil": 6,
    "tendencia": "estavel"
@@ -1175,7 +1175,7 @@
    "q": 66,
    "a": 57,
    "pct": 86.36,
-   "media": 82.94,
+   "media": 82.93,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1187,7 +1187,7 @@
    "q": 25,
    "a": 22,
    "pct": 88,
-   "media": 84.12,
+   "media": 84.13,
    "mediana": 84,
    "decil": 7,
    "tendencia": null
@@ -1211,7 +1211,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.27,
+   "media": 84.2,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1235,7 +1235,7 @@
    "q": 60,
    "a": 55,
    "pct": 91.66,
-   "media": 84.54,
+   "media": 84.55,
    "mediana": 86.6,
    "decil": 9,
    "tendencia": null
@@ -1247,7 +1247,7 @@
    "q": 79,
    "a": 70,
    "pct": 88.6,
-   "media": 79.97,
+   "media": 79.95,
    "mediana": 79.7,
    "decil": 9,
    "tendencia": "estavel"
@@ -1259,7 +1259,7 @@
    "q": 74,
    "a": 68,
    "pct": 91.89,
-   "media": 85.22,
+   "media": 85.23,
    "mediana": 86.6,
    "decil": 8,
    "tendencia": null
@@ -1271,31 +1271,31 @@
    "q": 25,
    "a": 24,
    "pct": 96,
-   "media": 83.57,
+   "media": 83.58,
    "mediana": 84,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 5180,
+  "total_min": 5450,
   "por_tipo": {
-   "Teoria": 2240,
+   "Teoria": 2360,
    "Questões": 1920,
+   "Revisão": 450,
    "Mapeamento": 420,
-   "Revisão": 390,
    "Teste": 60
   },
-  "reforcos_min": 60,
+  "reforcos_min": 150,
   "aprofundamentos_min": 90,
   "disciplinas": [
    {
     "sigla": "TINFO",
-    "min": 1470
+    "min": 1530
    },
    {
     "sigla": "CTBGA",
-    "min": 1290
+    "min": 1410
    },
    {
     "sigla": "AUD",
@@ -1306,11 +1306,11 @@
     "min": 510
    },
    {
-    "sigla": "DTRIB",
-    "min": 270
+    "sigla": "PORT",
+    "min": 360
    },
    {
-    "sigla": "PORT",
+    "sigla": "DTRIB",
     "min": 270
    },
    {
@@ -1375,7 +1375,16 @@
    "q": 18,
    "a": 15,
    "pct": 83.3,
-   "media": 83.8,
+   "media": 83.9,
+   "link": null
+  },
+  {
+   "titulo": "Morfologia: Pronomes, Preposição, Conjunção e Colocação Pronominal",
+   "sigla": "PORT",
+   "q": 24,
+   "a": 20,
+   "pct": 83.3,
+   "media": 83.4,
    "link": null
   }
  ],
