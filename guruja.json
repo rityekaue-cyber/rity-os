@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-08T07:11:29Z",
+ "gerado_em": "2026-12-09T07:11:46Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 11,
-  "atividades_pendentes": 11,
+  "atividades_concluidas": 13,
+  "atividades_pendentes": 9,
   "atividades_ignoradas": 0,
-  "questoes": 100,
-  "acertos": 89,
-  "minutos": 900
+  "questoes": 122,
+  "acertos": 108,
+  "minutos": 1140
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-03T06:40:36.1566667",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 11,
+   "atividades_concluidas": 13,
    "atividades_ignoradas": 0,
-   "questoes": 100,
-   "acertos": 89,
-   "minutos": 900,
+   "questoes": 122,
+   "acertos": 108,
+   "minutos": 1140,
    "atividades": [
     {
      "aid": 73429,
@@ -137,9 +137,9 @@
      "tipo": "Revisão",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
+     "q": 0,
+     "a": 0,
+     "min": 60,
      "concluida": true,
      "ignorada": false,
      "link": null
@@ -153,10 +153,10 @@
      "tipo": "Teoria",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -169,9 +169,9 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
+     "q": 0,
+     "a": 0,
+     "min": 120,
      "concluida": true,
      "ignorada": false,
      "link": null
@@ -313,10 +313,10 @@
      "tipo": "Teste",
      "rel": 2,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 22,
+     "a": 19,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -1160,11 +1160,11 @@
    "sigla": "PORT",
    "disciplina": "Português",
    "peso": 0,
-   "q": 85,
-   "a": 75,
-   "pct": 88.23,
-   "media": 85.66,
-   "mediana": 86.5,
+   "q": 107,
+   "a": 94,
+   "pct": 87.85,
+   "media": 86.75,
+   "mediana": 87,
    "decil": 6,
    "tendencia": "estavel"
   },
@@ -1175,7 +1175,7 @@
    "q": 66,
    "a": 57,
    "pct": 86.36,
-   "media": 82.93,
+   "media": 82.81,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1187,7 +1187,7 @@
    "q": 25,
    "a": 22,
    "pct": 88,
-   "media": 84.13,
+   "media": 84.05,
    "mediana": 84,
    "decil": 7,
    "tendencia": null
@@ -1199,7 +1199,7 @@
    "q": 97,
    "a": 79,
    "pct": 81.44,
-   "media": 76.1,
+   "media": 76.08,
    "mediana": 77,
    "decil": 8,
    "tendencia": "estavel"
@@ -1211,7 +1211,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.2,
+   "media": 84.28,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1223,8 +1223,20 @@
    "q": 74,
    "a": 65,
    "pct": 87.83,
-   "media": 81.13,
+   "media": 81.14,
    "mediana": 82,
+   "decil": 8,
+   "tendencia": null
+  },
+  {
+   "sigla": "DCON",
+   "disciplina": "Direito Constitucional",
+   "peso": 0,
+   "q": 74,
+   "a": 68,
+   "pct": 91.89,
+   "media": 85.17,
+   "mediana": 86.6,
    "decil": 8,
    "tendencia": null
   },
@@ -1235,7 +1247,7 @@
    "q": 60,
    "a": 55,
    "pct": 91.66,
-   "media": 84.55,
+   "media": 84.53,
    "mediana": 86.6,
    "decil": 9,
    "tendencia": null
@@ -1253,38 +1265,26 @@
    "tendencia": "estavel"
   },
   {
-   "sigla": "DCON",
-   "disciplina": "Direito Constitucional",
-   "peso": 0,
-   "q": 74,
-   "a": 68,
-   "pct": 91.89,
-   "media": 85.23,
-   "mediana": 86.6,
-   "decil": 8,
-   "tendencia": null
-  },
-  {
    "sigla": "DEMP",
    "disciplina": "Direito Empresarial (Comercial)",
    "peso": 0,
    "q": 25,
    "a": 24,
    "pct": 96,
-   "media": 83.58,
+   "media": 83.59,
    "mediana": 84,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 5450,
+  "total_min": 5690,
   "por_tipo": {
-   "Teoria": 2360,
+   "Teoria": 2480,
    "Questões": 1920,
    "Revisão": 450,
    "Mapeamento": 420,
-   "Teste": 60
+   "Teste": 180
   },
   "reforcos_min": 150,
   "aprofundamentos_min": 90,
@@ -1299,7 +1299,7 @@
    },
    {
     "sigla": "AUD",
-    "min": 650
+    "min": 770
    },
    {
     "sigla": "RLOG",
@@ -1307,7 +1307,7 @@
    },
    {
     "sigla": "PORT",
-    "min": 360
+    "min": 480
    },
    {
     "sigla": "DTRIB",
@@ -1357,7 +1357,7 @@
    "q": 25,
    "a": 19,
    "pct": 76,
-   "media": 80.9,
+   "media": 81,
    "link": null
   },
   {
@@ -1366,7 +1366,7 @@
    "q": 20,
    "a": 16,
    "pct": 80,
-   "media": 86.1,
+   "media": 86.2,
    "link": null
   },
   {
@@ -1385,6 +1385,15 @@
    "a": 20,
    "pct": 83.3,
    "media": 83.4,
+   "link": null
+  },
+  {
+   "titulo": "Resolução de questões favoritas",
+   "sigla": "PORT",
+   "q": 22,
+   "a": 19,
+   "pct": 86.3,
+   "media": 90.9,
    "link": null
   }
  ],
