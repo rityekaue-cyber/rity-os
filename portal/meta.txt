@@ -1,29 +1,16 @@
-# meta — lido em 2026-12-09T00:32Z
-Meta atual: 4ª Meta — Consolidar a base (início em 03 de dezembro), 22 atividades
-9 atividades pendentes | 2 reforços | 0 aprofundamentos | 10 disciplinas
-Desempenho atingido 88,5% | Horas estudadas 19h | Questões resolvidas 122 | Média diária hora/estudo 3h 22m
-5ª Meta: prevista para 10 de dezembro (bloqueada)
-Sequência de estudos: 2 dias consecutivos
-Atividades (status | disciplina | tipo | título | relevância | tempo | desempenho | código):
-Concluída | Contabilidade Geral e Avançada | Teste | Teste 00-02 | 5 | 01h00m | 84,0% | CTBGA.2551.73429
-Concluída | Tecnologia da Informação | Teoria | [TI I] Modelagem Lógica (parte 3) | 5 | 02h00m | | TINFO.3857.109369
-Concluída | Auditoria Privada | Questões | NBC TA 200 | 5 | 01h00m | 88,0% | AUD.3709.106125
-Concluída | Tecnologia da Informação | Mapeamento | [TI I] Mapeamento Aula 04 | 5 | 01h00m | | TINFO.3857.109371
-Concluída | Contabilidade Geral e Avançada | Teoria | CPC 00: aspectos introdutórios, objetivos das demonstrações contábeis, características qualitativas | 5 | 01h30m | | CTBGA.2551.73065
-Concluída | Raciocínio Lógico | Teoria | Construção da Tabela-Verdade. Tautologia, Contradição e Contingência | 5 | 01h00m | | RLOG.3723.106249
-Concluída | Tecnologia da Informação | Revisão | [TI I] Revisão Aula 04 | 5 | 01h00m | | TINFO.3857.109370
-Concluída | Auditoria Privada | Teoria | Auditoria Interna. | 4 | 02h00m | | AUD.3709.106233
-Concluída | Contabilidade Geral e Avançada | Teoria | CPC 00: entidade que reporta, elementos das demonstrações contábeis, reconhecimento e desreconhecime | 5 | 02h00m | | CTBGA.2551.73066
-Pendente | Tecnologia da Informação | Questões | [TI I] Modelagem Lógica | 5 | 00h00m | | TINFO.3857.110742
-Pendente | Direito Empresarial (Comercial) | Questões | Institutos Complementares | 4 | 00h00m | | DEMP.4281.118402
-Pendente | Matemática Financeira | Revisão | Juros Simples [Desafio e Prática] | 4 | 00h00m | | MATFI.4525.127484
-Pendente | Contabilidade Geral e Avançada | Teoria | CPC 00: critérios de reconhecimento, mensuração, apresentação e divulgação e capital e manutenção de | 5 | 00h00m | | CTBGA.2551.73067
-Concluída | Direito Constitucional | Questões | Direitos e Deveres Individuais e Coletivos Pt.1 | 5 | 01h00m | 96,0% | DCON.4299.118385
-Concluída | Direito Civil | Questões | Pessoas Jurídicas e Domicílio | 5 | 01h00m | 88,0% | DCIV.4273.118496
-Pendente | Direito Tributário | Questões | Legislação Tributária | 4 | 00h00m | | DTRIB.4306.118442
-Pendente | Contabilidade Geral e Avançada | Revisão | Revisão Aula 14 | 5 | 00h00m | | CTBGA.2551.73068
-Concluída | Português | Teste | Resolução de questões favoritas | 2 | 02h00m | 86,3% | PORT.4262.118188
-Concluída | Raciocínio Lógico | Teoria | Método da Tabela-Verdade. Método da Prova por Absurdo. Implicação | 4 | 01h00m | | RLOG.3723.106250
-Pendente | Contabilidade Geral e Avançada | Mapeamento | Mapeamento Aula 14 | 5 | 00h00m | | CTBGA.2551.73069
-Pendente | Auditoria Privada | Teoria | Auditoria Interna. NBC PI 01. | 5 | 00h00m | | AUD.3709.106239
-Pendente | Tecnologia da Informação | Questões | [TI I] Modelagem Lógica | 5 | 00h00m | | TINFO.3857.110744
+# meta — lido em 2026-12-09T15:07:07Z (trecho parcial)
+4ª Meta — Consolidar a base • Início em 03 de dezembro
+14 / 22 atividades | 8 pendentes | 2 reforços | 0 aprofundamentos | 10 disciplinas
+Desempenho atingido 88,5% | Horas estudadas 21h | Questões resolvidas 122 | Média diária 3h 22m
+5ª Meta prevista para 10 de dezembro (bloqueada)
+Sequência de estudos: 3 dias consecutivos
+Atividades 22 | Reforços 3 | Aprofundamentos 0
+1 Contabilidade Geral e Avançada | Teste | Teste 00-02 | 01h00 | 84,0% | CTBGA.2551.73429
+2 Tecnologia da Informação | Teoria | [TI I] Modelagem Lógica (parte 3) | 02h00 | TINFO.3857.109369
+3 Auditoria Privada | Questões | NBC TA 200 | 01h00 | 88,0% | AUD.3709.106125
+4 Tecnologia da Informação | Mapeamento | [TI I] Mapeamento Aula 04 | 01h00 | TINFO.3857.109371
+5 Contabilidade Geral e Avançada | Teoria | CPC 00: aspectos introdutórios... | 01h30 | CTBGA.2551.73065
+6 Raciocínio Lógico | Teoria | Construção da Tabela-Verdade. Tautologia, Contradição e Contingência | 01h00 | RLOG.3723.106249
+7 Tecnologia da Informação | Revisão | [TI I] Revisão Aula 04 | 01h00 | TINFO.3857.109370
+8 Auditoria Privada | Teoria | Auditoria Interna. | 02h00 | AUD.3709.106233
+(demais linhas truncadas na leitura)
