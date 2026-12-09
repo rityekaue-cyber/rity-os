@@ -1,12 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-07T15:07:33Z",
+ "gerado_em": "2026-12-09T00:32:29Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 74,
+  "erros": 77,
   "com_motivo": 23,
-  "cobertura_pct": 31.1,
+  "cobertura_pct": 29.9,
   "motivo_predominante": "Desconhecimento",
   "motivo_predominante_pct": 52.2
  },
@@ -113,6 +113,43 @@
    ]
   },
   {
+   "nome": "Direito Civil",
+   "erros": 9,
+   "com_motivo": 4,
+   "cobertura_pct": 44.4,
+   "motivo_predominante": "Desconhecimento",
+   "motivo_predominante_pct": 25.0,
+   "atividades": [
+    {
+     "codigo": "DCIV.4273.118483",
+     "meta": 1,
+     "assunto": "LINDB - Lei de Introdução às Normas do Direito Brasileiro",
+     "q": 25,
+     "a": 21,
+     "erros": 4,
+     "motivo_predominante": "Desconhecimento"
+    },
+    {
+     "codigo": "DCIV.4273.118490",
+     "meta": 2,
+     "assunto": "Pessoas Naturais",
+     "q": 16,
+     "a": 14,
+     "erros": 2,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DCIV.4273.118496",
+     "meta": 4,
+     "assunto": "Pessoas Jurídicas e Domicílio",
+     "q": 25,
+     "a": 22,
+     "erros": 3,
+     "motivo_predominante": null
+    }
+   ]
+  },
+  {
    "nome": "Tecnologia da Informação",
    "erros": 9,
    "com_motivo": 4,
@@ -159,47 +196,10 @@
    ]
   },
   {
-   "nome": "Direito Civil",
-   "erros": 9,
-   "com_motivo": 4,
-   "cobertura_pct": 44.4,
-   "motivo_predominante": "Desconhecimento",
-   "motivo_predominante_pct": 25.0,
-   "atividades": [
-    {
-     "codigo": "DCIV.4273.118483",
-     "meta": 1,
-     "assunto": "LINDB - Lei de Introdução às Normas do Direito Brasileiro",
-     "q": 25,
-     "a": 21,
-     "erros": 4,
-     "motivo_predominante": "Desconhecimento"
-    },
-    {
-     "codigo": "DCIV.4273.118490",
-     "meta": 2,
-     "assunto": "Pessoas Naturais",
-     "q": 16,
-     "a": 14,
-     "erros": 2,
-     "motivo_predominante": null
-    },
-    {
-     "codigo": "DCIV.4273.118496",
-     "meta": 4,
-     "assunto": "Pessoas Jurídicas e Domicílio",
-     "q": 25,
-     "a": 22,
-     "erros": 3,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
    "nome": "Português",
-   "erros": 10,
+   "erros": 13,
    "com_motivo": 2,
-   "cobertura_pct": 20.0,
+   "cobertura_pct": 15.4,
    "motivo_predominante": "Confusão conceitual",
    "motivo_predominante_pct": 50.0,
    "atividades": [
@@ -237,6 +237,15 @@
      "q": 24,
      "a": 23,
      "erros": 1,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "PORT.4262.118188",
+     "meta": 4,
+     "assunto": "Resolução de questões favoritas",
+     "q": 22,
+     "a": 19,
+     "erros": 3,
      "motivo_predominante": null
     }
    ]
@@ -307,34 +316,6 @@
    ]
   },
   {
-   "nome": "Direito Penal",
-   "erros": 4,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": [
-    {
-     "codigo": "DPEN.4327.118299",
-     "meta": 2,
-     "assunto": "Princípios do Direito Penal. Aplicação da Lei Penal.",
-     "q": 20,
-     "a": 19,
-     "erros": 1,
-     "motivo_predominante": null
-    },
-    {
-     "codigo": "DPEN.4327.118300",
-     "meta": 3,
-     "assunto": "Teoria do Crime - Fato típico e Iter Criminis.",
-     "q": 20,
-     "a": 17,
-     "erros": 3,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
    "nome": "Auditoria Privada",
    "erros": 3,
    "com_motivo": 0,
@@ -352,24 +333,6 @@
      "motivo_predominante": null
     }
    ]
-  },
-  {
-   "nome": "Raciocínio Lógico",
-   "erros": 0,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": []
-  },
-  {
-   "nome": "Matemática Financeira",
-   "erros": 0,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": []
   },
   {
    "nome": "Direito Administrativo",
@@ -398,6 +361,52 @@
      "motivo_predominante": null
     }
    ]
+  },
+  {
+   "nome": "Direito Penal",
+   "erros": 4,
+   "com_motivo": 0,
+   "cobertura_pct": null,
+   "motivo_predominante": null,
+   "motivo_predominante_pct": null,
+   "atividades": [
+    {
+     "codigo": "DPEN.4327.118299",
+     "meta": 2,
+     "assunto": "Princípios do Direito Penal. Aplicação da Lei Penal.",
+     "q": 20,
+     "a": 19,
+     "erros": 1,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DPEN.4327.118300",
+     "meta": 3,
+     "assunto": "Teoria do Crime - Fato típico e Iter Criminis.",
+     "q": 20,
+     "a": 17,
+     "erros": 3,
+     "motivo_predominante": null
+    }
+   ]
+  },
+  {
+   "nome": "Matemática Financeira",
+   "erros": 0,
+   "com_motivo": null,
+   "cobertura_pct": null,
+   "motivo_predominante": null,
+   "motivo_predominante_pct": null,
+   "atividades": []
+  },
+  {
+   "nome": "Raciocínio Lógico",
+   "erros": 0,
+   "com_motivo": null,
+   "cobertura_pct": null,
+   "motivo_predominante": null,
+   "motivo_predominante_pct": null,
+   "atividades": []
   }
  ],
  "evolucao_motivos": null

@@ -1,7 +1,21 @@
-# desempenho — lido em 2026-12-07T15:07Z
-Desempenho Acumulado — Consolidar a base
-Desempenho atingido 88,1%; Horas estudadas 87h 20m; Questões resolvidas 625; Média diária 3h 27m
-Total: 625 questões, 551 acertos, 88,1%, atividades 1h12m, reforços 1h, aprofundamentos 30m, tempo total 87h20m
-Por disciplina (questões/acertos/desempenho): Auditoria Privada 25/22/88,0%; Contabilidade Geral e Avançada 97/79/81,4%; Direito Administrativo 60/55/91,6%; Direito Civil 66/57/86,3%; Direito Constitucional 74/68/91,8%; Direito Empresarial 25/24/96,0%; Direito Penal 40/36/90,0%; Direito Tributário 74/65/87,8%; Português 85/75/88,2%; Tecnologia da Informação 79/70/88,6%; Matemática Financeira e Raciocínio Lógico sem registros.
-Tempo médio por dia da semana: Dom 2h57m, Seg 2h40m, Ter 2h50m, Qua 4h20m, Qui 5h, Sex 3h53m, Sáb 4h30m
-Sistemática de revisão: revisou 14,2%; não revisou 85,7%. Conferência: a cada questão 60,7%; só ao final 39,2%.
+# desempenho — lido em 2026-12-09T00:32Z
+Desempenho Acumulado — Consolidar a base, todas as disciplinas
+Desempenho atingido 88,0% | Horas estudadas 94h 50m | Questões resolvidas 647 | Média diária hora/estudo 3h 33m
+Disciplina | Questões | Acertos | Desempenho | Atividades(tempo) | Reforços | Aprofundamentos | Tempo total
+Auditoria Privada | 25 | 22 | 88,0% | 1h17m | - | - | 12h50m
+Contabilidade Geral e Avançada | 97 | 79 | 81,4% | 1h18m | - | - | 23h30m
+Direito Administrativo | 60 | 55 | 91,6% | 50m | - | - | 2h30m
+Direito Civil | 66 | 57 | 86,3% | 1h | - | - | 3h
+Direito Constitucional | 74 | 68 | 91,8% | 1h10m | - | - | 3h30m
+Direito Empresarial (Comercial) | 25 | 24 | 96,0% | 1h | - | - | 1h
+Direito Penal | 40 | 36 | 90,0% | 1h | - | - | 2h
+Direito Tributário | 74 | 65 | 87,8% | 1h10m | 1h | - | 4h30m
+Matemática Financeira | sem dados
+Português | 107 | 94 | 87,8% | 1h18m | 1h30m | - | 8h
+Raciocínio Lógico | - | - | - | 57m | - | - | 8h30m
+Tecnologia da Informação | 79 | 70 | 88,6% | 1h25m | - | 30m | 25h30m
+Total | 647 | 570 | 88,0% | 1h14m | 1h15m | 30m | 94h50m
+Tempo médio por dia da semana: Dom 2h57m | Seg 3h50m | Ter 3h08m | Qua 4h20m | Qui 5h | Sex 3h53m | Sáb 4h30m
+Distribuição de questões por disciplina: TINFO 26,8% | CTBGA 24,7% | AUD 13,5% | RLOG 8,9% | PORT 8,4% | DTRIB 4,7% | DCON 3,6% | DCIV 3,1% | DADM 2,6% | DPEN 2,1% | DEMP 1,0%
+Sistemática de revisão: Revisou 17,2% | Não revisou 82,7% | Não informado 0,0%
+Sistemática de conferência: A cada questão 62,0% | Só ao final 37,9% | Não informado 0,0%

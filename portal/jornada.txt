@@ -1,4 +1,4 @@
-# jornada — lido em 2026-12-07T15:07Z
-Jornada — Planejamento: Consolidar a base
-Metas 1ª a 4ª de 4; atividades por meta (eixo 20-22): valores exibidos 20, 22, 20, 22; marcadores de antecipação -1 e adiamento +1 como exibidos (leitura do gráfico incerta)
-Metas 1ª a 4ª de 4; quantidade de atividades por meta: 20, 22, 20(+1 antecipação), 22 (valores como exibidos: 20 21 22 / -1 / 20 / +1 / 20 22 22)
+# jornada — lido em 2026-12-09T00:32Z
+Jornada — planejamento Consolidar a base
+Dezembro de 2026: 7 dias de estudo no mês | Melhor sequência 5 dias seguidos | Média 2,8 atividades por dia | Tempo de estudo mensal 30h00min
+Progresso por meta: metas 1ª a 42ª de 42; atividades por meta 20, 22, 22, 20 (variação: -1, +1 antecipação/atraso/adiamento conforme gráfico)
