@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-09T07:11:46Z",
+ "gerado_em": "2026-12-10T07:11:42Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 22,
-  "atividades_concluidas": 13,
-  "atividades_pendentes": 9,
+  "atividades_concluidas": 16,
+  "atividades_pendentes": 6,
   "atividades_ignoradas": 0,
-  "questoes": 122,
-  "acertos": 108,
-  "minutos": 1140
+  "questoes": 142,
+  "acertos": 126,
+  "minutos": 1440
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-03T06:40:36.1566667",
    "data_conclusao": null,
    "atividades_totais": 22,
-   "atividades_concluidas": 13,
+   "atividades_concluidas": 16,
    "atividades_ignoradas": 0,
-   "questoes": 122,
-   "acertos": 108,
-   "minutos": 1140,
+   "questoes": 142,
+   "acertos": 126,
+   "minutos": 1440,
    "atividades": [
     {
      "aid": 73429,
@@ -201,10 +201,10 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 20,
+     "a": 18,
+     "min": 90,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -233,10 +233,10 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -297,10 +297,10 @@
      "tipo": "Revisão",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 90,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -1163,8 +1163,8 @@
    "q": 107,
    "a": 94,
    "pct": 87.85,
-   "media": 86.75,
-   "mediana": 87,
+   "media": 86.78,
+   "mediana": 86.9,
    "decil": 6,
    "tendencia": "estavel"
   },
@@ -1175,7 +1175,7 @@
    "q": 66,
    "a": 57,
    "pct": 86.36,
-   "media": 82.81,
+   "media": 82.89,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1187,7 +1187,7 @@
    "q": 25,
    "a": 22,
    "pct": 88,
-   "media": 84.05,
+   "media": 84.01,
    "mediana": 84,
    "decil": 7,
    "tendencia": null
@@ -1211,7 +1211,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.28,
+   "media": 84.3,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1235,7 +1235,7 @@
    "q": 74,
    "a": 68,
    "pct": 91.89,
-   "media": 85.17,
+   "media": 85.18,
    "mediana": 86.6,
    "decil": 8,
    "tendencia": null
@@ -1247,7 +1247,7 @@
    "q": 60,
    "a": 55,
    "pct": 91.66,
-   "media": 84.53,
+   "media": 84.57,
    "mediana": 86.6,
    "decil": 9,
    "tendencia": null
@@ -1259,7 +1259,7 @@
    "q": 79,
    "a": 70,
    "pct": 88.6,
-   "media": 79.95,
+   "media": 79.94,
    "mediana": 79.7,
    "decil": 9,
    "tendencia": "estavel"
@@ -1268,21 +1268,21 @@
    "sigla": "DEMP",
    "disciplina": "Direito Empresarial (Comercial)",
    "peso": 0,
-   "q": 25,
-   "a": 24,
-   "pct": 96,
-   "media": 83.59,
-   "mediana": 84,
+   "q": 45,
+   "a": 42,
+   "pct": 93.33,
+   "media": 79.45,
+   "mediana": 80,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 5690,
+  "total_min": 5990,
   "por_tipo": {
-   "Teoria": 2480,
-   "Questões": 1920,
-   "Revisão": 450,
+   "Teoria": 2600,
+   "Questões": 2010,
+   "Revisão": 540,
    "Mapeamento": 420,
    "Teste": 180
   },
@@ -1290,12 +1290,12 @@
   "aprofundamentos_min": 90,
   "disciplinas": [
    {
-    "sigla": "TINFO",
-    "min": 1530
+    "sigla": "CTBGA",
+    "min": 1620
    },
    {
-    "sigla": "CTBGA",
-    "min": 1410
+    "sigla": "TINFO",
+    "min": 1530
    },
    {
     "sigla": "AUD",
@@ -1326,12 +1326,12 @@
     "min": 150
    },
    {
-    "sigla": "DPEN",
-    "min": 120
+    "sigla": "DEMP",
+    "min": 150
    },
    {
-    "sigla": "DEMP",
-    "min": 60
+    "sigla": "DPEN",
+    "min": 120
    },
    {
     "sigla": "MATFI",
@@ -1340,15 +1340,15 @@
   ]
  },
  "ritmo": {
-  "meu_ritmo": null,
-  "meus_dias_por_meta": null,
-  "mediana_dias_por_meta": null,
+  "meu_ritmo": "no_ritmo",
+  "meus_dias_por_meta": 7,
+  "mediana_dias_por_meta": 10.5,
   "dias_atraso": 0,
-  "decil_progresso": null,
-  "meus_min_por_meta": null,
-  "mediana_min_por_meta": null,
-  "minhas_q_por_meta": null,
-  "mediana_q_por_meta": null
+  "decil_progresso": 3,
+  "meus_min_por_meta": 1466,
+  "mediana_min_por_meta": 920,
+  "minhas_q_por_meta": 175,
+  "mediana_q_por_meta": 260
  },
  "fracos": [
   {
@@ -1366,7 +1366,7 @@
    "q": 20,
    "a": 16,
    "pct": 80,
-   "media": 86.2,
+   "media": 86.3,
    "link": null
   },
   {
@@ -1384,7 +1384,7 @@
    "q": 24,
    "a": 20,
    "pct": 83.3,
-   "media": 83.4,
+   "media": 83.5,
    "link": null
   },
   {
@@ -1397,5 +1397,9 @@
    "link": null
   }
  ],
- "dificeis_turma": []
+ "dificeis_turma": [
+  "TINFO",
+  "CTBGA",
+  "PORT"
+ ]
 }
