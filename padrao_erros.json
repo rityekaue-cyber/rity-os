@@ -1,12 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-09T15:07:07Z",
+ "gerado_em": "2026-12-10T15:06:41Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 77,
+  "erros": 83,
   "com_motivo": 23,
-  "cobertura_pct": 29.9,
+  "cobertura_pct": 27.7,
   "motivo_predominante": "Desconhecimento",
   "motivo_predominante_pct": 52.2
  },
@@ -40,9 +40,9 @@
  "disciplinas": [
   {
    "nome": "Direito Tributário",
-   "erros": 9,
+   "erros": 13,
    "com_motivo": 8,
-   "cobertura_pct": 88.9,
+   "cobertura_pct": 61.5,
    "motivo_predominante": "Confusão conceitual",
    "motivo_predominante_pct": 50.0,
    "atividades": [
@@ -71,6 +71,15 @@
      "q": 24,
      "a": 23,
      "erros": 1,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DTRIB.4306.118442",
+     "meta": 4,
+     "assunto": "Legislação Tributária",
+     "q": 22,
+     "a": 18,
+     "erros": 4,
      "motivo_predominante": null
     }
    ]
@@ -108,43 +117,6 @@
      "q": 25,
      "a": 24,
      "erros": 1,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
-   "nome": "Direito Civil",
-   "erros": 9,
-   "com_motivo": 4,
-   "cobertura_pct": 44.4,
-   "motivo_predominante": "Desconhecimento",
-   "motivo_predominante_pct": 25.0,
-   "atividades": [
-    {
-     "codigo": "DCIV.4273.118483",
-     "meta": 1,
-     "assunto": "LINDB - Lei de Introdução às Normas do Direito Brasileiro",
-     "q": 25,
-     "a": 21,
-     "erros": 4,
-     "motivo_predominante": "Desconhecimento"
-    },
-    {
-     "codigo": "DCIV.4273.118490",
-     "meta": 2,
-     "assunto": "Pessoas Naturais",
-     "q": 16,
-     "a": 14,
-     "erros": 2,
-     "motivo_predominante": null
-    },
-    {
-     "codigo": "DCIV.4273.118496",
-     "meta": 4,
-     "assunto": "Pessoas Jurídicas e Domicílio",
-     "q": 25,
-     "a": 22,
-     "erros": 3,
      "motivo_predominante": null
     }
    ]
@@ -192,6 +164,43 @@
      "a": 18,
      "erros": 2,
      "motivo_predominante": "Desconhecimento"
+    }
+   ]
+  },
+  {
+   "nome": "Direito Civil",
+   "erros": 9,
+   "com_motivo": 4,
+   "cobertura_pct": 44.4,
+   "motivo_predominante": "Desconhecimento",
+   "motivo_predominante_pct": 25.0,
+   "atividades": [
+    {
+     "codigo": "DCIV.4273.118483",
+     "meta": 1,
+     "assunto": "LINDB - Lei de Introdução às Normas do Direito Brasileiro",
+     "q": 25,
+     "a": 21,
+     "erros": 4,
+     "motivo_predominante": "Desconhecimento"
+    },
+    {
+     "codigo": "DCIV.4273.118490",
+     "meta": 2,
+     "assunto": "Pessoas Naturais",
+     "q": 16,
+     "a": 14,
+     "erros": 2,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DCIV.4273.118496",
+     "meta": 4,
+     "assunto": "Pessoas Jurídicas e Domicílio",
+     "q": 25,
+     "a": 22,
+     "erros": 3,
+     "motivo_predominante": null
     }
    ]
   },
@@ -252,9 +261,9 @@
   },
   {
    "nome": "Direito Empresarial (Comercial)",
-   "erros": 1,
+   "erros": 3,
    "com_motivo": 1,
-   "cobertura_pct": 100.0,
+   "cobertura_pct": 33.3,
    "motivo_predominante": "Confusão conceitual",
    "motivo_predominante_pct": 100.0,
    "atividades": [
@@ -266,6 +275,15 @@
      "a": 24,
      "erros": 1,
      "motivo_predominante": "Confusão conceitual"
+    },
+    {
+     "codigo": "DEMP.4281.118402",
+     "meta": 4,
+     "assunto": "Institutos Complementares",
+     "q": 20,
+     "a": 18,
+     "erros": 2,
+     "motivo_predominante": null
     }
    ]
   },
@@ -316,53 +334,6 @@
    ]
   },
   {
-   "nome": "Auditoria Privada",
-   "erros": 3,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": [
-    {
-     "codigo": "AUD.3709.106125",
-     "meta": 4,
-     "assunto": "NBC TA 200",
-     "q": 25,
-     "a": 22,
-     "erros": 3,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
-   "nome": "Direito Administrativo",
-   "erros": 5,
-   "com_motivo": 0,
-   "cobertura_pct": null,
-   "motivo_predominante": null,
-   "motivo_predominante_pct": null,
-   "atividades": [
-    {
-     "codigo": "DADM.4290.118193",
-     "meta": 2,
-     "assunto": "Organização Administrativa.",
-     "q": 20,
-     "a": 16,
-     "erros": 4,
-     "motivo_predominante": null
-    },
-    {
-     "codigo": "DADM.4290.118319",
-     "meta": 3,
-     "assunto": "Terceiro Setor e Parcerias.",
-     "q": 20,
-     "a": 19,
-     "erros": 1,
-     "motivo_predominante": null
-    }
-   ]
-  },
-  {
    "nome": "Direito Penal",
    "erros": 4,
    "com_motivo": 0,
@@ -391,13 +362,23 @@
    ]
   },
   {
-   "nome": "Matemática Financeira",
-   "erros": 0,
+   "nome": "Auditoria Privada",
+   "erros": 3,
    "com_motivo": 0,
    "cobertura_pct": null,
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
-   "atividades": []
+   "atividades": [
+    {
+     "codigo": "AUD.3709.106125",
+     "meta": 4,
+     "assunto": "NBC TA 200",
+     "q": 25,
+     "a": 22,
+     "erros": 3,
+     "motivo_predominante": null
+    }
+   ]
   },
   {
    "nome": "Raciocínio Lógico",
@@ -407,6 +388,43 @@
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
    "atividades": []
+  },
+  {
+   "nome": "Matemática Financeira",
+   "erros": 0,
+   "com_motivo": 0,
+   "cobertura_pct": null,
+   "motivo_predominante": null,
+   "motivo_predominante_pct": null,
+   "atividades": []
+  },
+  {
+   "nome": "Direito Administrativo",
+   "erros": 5,
+   "com_motivo": 0,
+   "cobertura_pct": null,
+   "motivo_predominante": null,
+   "motivo_predominante_pct": null,
+   "atividades": [
+    {
+     "codigo": "DADM.4290.118193",
+     "meta": 2,
+     "assunto": "Organização Administrativa.",
+     "q": 20,
+     "a": 16,
+     "erros": 4,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DADM.4290.118319",
+     "meta": 3,
+     "assunto": "Terceiro Setor e Parcerias.",
+     "q": 20,
+     "a": 19,
+     "erros": 1,
+     "motivo_predominante": null
+    }
+   ]
   }
  ],
  "evolucao_motivos": null

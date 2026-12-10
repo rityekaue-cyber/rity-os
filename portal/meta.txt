@@ -1,16 +1,5 @@
-# meta — lido em 2026-12-09T15:07:07Z (trecho parcial)
-4ª Meta — Consolidar a base • Início em 03 de dezembro
-14 / 22 atividades | 8 pendentes | 2 reforços | 0 aprofundamentos | 10 disciplinas
-Desempenho atingido 88,5% | Horas estudadas 21h | Questões resolvidas 122 | Média diária 3h 22m
-5ª Meta prevista para 10 de dezembro (bloqueada)
-Sequência de estudos: 3 dias consecutivos
-Atividades 22 | Reforços 3 | Aprofundamentos 0
-1 Contabilidade Geral e Avançada | Teste | Teste 00-02 | 01h00 | 84,0% | CTBGA.2551.73429
-2 Tecnologia da Informação | Teoria | [TI I] Modelagem Lógica (parte 3) | 02h00 | TINFO.3857.109369
-3 Auditoria Privada | Questões | NBC TA 200 | 01h00 | 88,0% | AUD.3709.106125
-4 Tecnologia da Informação | Mapeamento | [TI I] Mapeamento Aula 04 | 01h00 | TINFO.3857.109371
-5 Contabilidade Geral e Avançada | Teoria | CPC 00: aspectos introdutórios... | 01h30 | CTBGA.2551.73065
-6 Raciocínio Lógico | Teoria | Construção da Tabela-Verdade. Tautologia, Contradição e Contingência | 01h00 | RLOG.3723.106249
-7 Tecnologia da Informação | Revisão | [TI I] Revisão Aula 04 | 01h00 | TINFO.3857.109370
-8 Auditoria Privada | Teoria | Auditoria Interna. | 02h00 | AUD.3709.106233
-(demais linhas truncadas na leitura)
+# Meta — lido em 2026-12-10T15:06Z
+Sequência de estudos
+4 dias
+De estudo consecutivos
+S T Q Q S S D

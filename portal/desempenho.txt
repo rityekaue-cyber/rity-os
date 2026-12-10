@@ -1,17 +1,24 @@
-# desempenho — lido em 2026-12-09T15:07:07Z (trecho parcial)
-Desempenho Acumulado — Consolidar a base
-Desempenho atingido 88,0% | Horas estudadas 96h 50m | Questões resolvidas 647 | Média diária 3h 33m
-Disciplinas (questões/acertos/desempenho/tempo total), ordem alfabética, valores na ordem da tabela:
-Auditoria Privada 25/22/88,0% 12h50m
-Contabilidade Geral e Avançada 97/79/81,4% 25h30m
-Direito Administrativo 60/55/91,6% 2h30m
-Direito Civil 66/57/86,3% 3h
-Direito Constitucional 74/68/91,8% 3h30m
-Direito Empresarial (Comercial) 25/24/96,0% 1h
-Direito Penal 40/36/90,0% 2h
-Direito Tributário 74/65/87,8% 4h30m
-Matemática Financeira sem registro
-Português 107/94/87,8% 8h
-Raciocínio Lógico sem questões, 8h30m (57m atividades)
-Tecnologia da Informação 79/70/88,6% 25h30m
-Total 647/570/88,0% 96h50m
+# Desempenho — lido em 2026-12-10T15:06Z
+Desempenho Acumulado — planejamento Consolidar a base (todas as disciplinas, metas 1 a 4)
+Desempenho atingido 87,9% | Horas estudadas 101h 50m | Questões resolvidas 689 | Média diária hora/estudo 3h 36m
+
+Disciplina | Questões | Acertos | Desempenho | Tempo total
+Auditoria Privada | 25 | 22 | 88,0% | 12h50m
+Contabilidade Geral e Avançada | 97 | 79 | 81,4% | 27h
+Direito Administrativo | 60 | 55 | 91,6% | 2h30m
+Direito Civil | 66 | 57 | 86,3% | 3h
+Direito Constitucional | 74 | 68 | 91,8% | 3h30m
+Direito Empresarial (Comercial) | 45 | 42 | 93,3% | 2h30m
+Direito Penal | 40 | 36 | 90,0% | 2h
+Direito Tributário | 96 | 83 | 86,4% | 6h30m
+Matemática Financeira | - | - | - | -
+Português | 107 | 94 | 87,8% | 8h
+Raciocínio Lógico | - | - | - | 8h30m
+Tecnologia da Informação | 79 | 70 | 88,6% | 25h30m
+Total | 689 | 606 | 87,9% | 101h50m
+(Colunas Atividades/Reforços/Aprofundamentos: a leitura em texto veio sem alinhamento por disciplina; totais: atividades 1h15m, reforços 1h15m, aprofundamentos 30m.)
+
+Tempo médio por dia da semana: Dom 2h57m | Seg 3h50m | Ter 3h08m | Qua 4h30m | Qui 4h24m | Sex 3h53m | Sáb 4h30m
+Distribuição (questões resolvidas): CTBGA 26,5% | TINFO 25,0% | AUD 12,6% | RLOG 8,3% | PORT 7,8% | DTRIB 6,3% | DCON 3,4% | DCIV 2,9% | DADM 2,4% | DEMP 2,4% | DPEN 1,9%
+Sistemática de revisão: Revisou 19,3% | Não revisou 80,6% | Não informado 0,0%
+Sistemática de conferência: A cada questão 64,5% | Só ao final 35,4% | Não informado 0,0%
