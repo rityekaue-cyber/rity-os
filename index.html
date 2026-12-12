@@ -7694,7 +7694,7 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
             <b style={{fontFamily:mono,fontSize:14,color:(ok||er||pu)?vc:'#60a5fa',width:30,flexShrink:0}}>Q{String(i+1).padStart(2,'0')}</b>
             <select value={r.mat} onChange={x=>campo(i,'mat',x.target.value)} style={{...selSt,flex:1,minWidth:0,padding:'8px 4px'}}>
               <option value="" style={optSt}>matéria…</option>
-              {EDITAL_MATS.map(m=><option key={m} value={m} style={optSt}>{m}</option>)}
+              {CE_MATS.map(m=><option key={m} value={m} style={optSt}>{m}</option>)}
             </select>
             <button onClick={()=>marcar(i,'ok')} style={{...btnRes(ok,vc),background:ok?vc:'transparent',opacity:er||pu?.35:1}}>✅</button>
             <button onClick={()=>marcar(i,'erro')} style={{...btnRes(er,'#f87171'),background:er?'#f87171':'transparent',opacity:ok||pu?.35:1}}>❌</button>
@@ -7771,6 +7771,8 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
 
 // ═══ CADERNOS DE ERROS 2.0 · 30/11 — aba própria: tratar no dia, reincidência, fechamento semanal, bateria, gargalos no ciclo ═══
 const CE_LIMITE_ATIVOS=30;
+// Matérias do Caderno de erros = as do edital + as duas que ela estuda por fora do planejamento atual (Financeiro e Previdenciário)
+const CE_MATS=[...EDITAL_MATS,...['Dir. Financeiro / AFO','Dir. Previdenciário'].filter(m=>!EDITAL_MATS.includes(m))];
 // Tentativa de revisão de um item do caderno (mesma regra do Erros do TEC: ≥80% acerta; 2 acertos em dias diferentes = dominado; erro volta amanhã)
 function registrarTentativaCad(id,d,onAddHoras){
   const hj=getDK();let alvo=null;
@@ -7804,8 +7806,8 @@ const cePedeCard=t=>t.causa==='nao_sabia'||t.causa==='pegadinha'||(t.reinc||0)>=
 const ceTratadoOk=t=>!!t.tratado||(!!(t.trat&&t.trat.coment)&&!!String(t.regra||'').trim()&&(!cePedeCard(t)||!!(t.trat&&t.trat.card)));
 const ceSemTratar=()=>ceItens().filter(t=>!t.dominado&&!ceTratadoOk(t));
 const ceVencidos=()=>{const h=getDK();return ceItens().filter(t=>statusProxItem(t,h).venc);};
-const ceAtivosTotal=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&EDITAL_MATS.includes(t.mat)).length;
-const ceAtivosCad=()=>ceItens().filter(t=>!t.dominado&&EDITAL_MATS.includes(t.mat)).length;
+const ceAtivosTotal=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&CE_MATS.includes(t.mat)).length;
+const ceAtivosCad=()=>ceItens().filter(t=>!t.dominado&&CE_MATS.includes(t.mat)).length;
 const ceAtivosAntigos=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&t.origem!=='caderno_erros'&&EDITAL_MATS.includes(t.mat)).length;
 const ceMesmoAssunto=(a,b)=>{if(!a||!b||a.mat!==b.mat)return false;const ka=chaveAssunto(a.mat,limpaAssunto(a.assunto)),kb=chaveAssunto(b.mat,limpaAssunto(b.assunto));return !!ka&&!!kb&&(ka===kb||assuntosParecidos(ka,kb));};
 const ceVezTxt=n=>n>=2?`🔁 ${n}ª vez`:'';
@@ -7815,7 +7817,7 @@ function gargalosCE(){
   const out=[];const seen=new Set();
   const push=(mat,assunto,motivo)=>{if(!mat||!assunto)return;const k=chaveAssunto(mat,limpaAssunto(assunto))||mat;for(const s of seen){if(s===k||assuntosParecidos(s,k))return;}seen.add(k);out.push({mat,assunto:limpaAssunto(assunto)||assunto,motivo});};
   try{const pr=lsGet('ce_prioridade',null);if(pr&&pr.semana===semanaChave())push(pr.mat,pr.assunto,'prioridade da semana');}catch(e){}
-  const abertos=lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&EDITAL_MATS.includes(t.mat));
+  const abertos=lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&CE_MATS.includes(t.mat));
   abertos.filter(t=>(t.reinc||0)>=2).sort((a,b)=>(b.reinc||0)-(a.reinc||0)).forEach(t=>push(t.mat,t.assunto,`erro reincidente (${t.reinc}ª vez)`));
   try{calcAssuntosFracos().lista.forEach(x=>push(x.mat,x.assunto,`${x.pctRef}% nas questões`));}catch(e){}
   const g={};abertos.forEach(t=>{const k=chaveAssunto(t.mat,limpaAssunto(t.assunto));if(!k)return;(g[k]=g[k]||{mat:t.mat,assunto:t.assunto,n:0}).n++;});
@@ -7999,7 +8001,7 @@ function cePhase(t,hoje){
 function CEFila({onIrRevisao}){
   const mono="'DM Mono',monospace";const hoje=getDK();
   const[f,setF]=useState('abertos');const[aberto,setAberto]=useState(null);
-  const todos=ceItens().filter(t=>EDITAL_MATS.includes(t.mat)).map(t=>({t,p:cePhase(t,hoje)}));
+  const todos=ceItens().filter(t=>CE_MATS.includes(t.mat)).map(t=>({t,p:cePhase(t,hoje)}));
   const cont={abertos:todos.filter(x=>!x.t.dominado).length,tratar:todos.filter(x=>x.p.tratar).length,ag:todos.filter(x=>x.p.k==='ag').length,hoje:todos.filter(x=>x.p.k==='hoje').length,dom:todos.filter(x=>x.t.dominado).length};
   let lista=todos.filter(x=>f==='abertos'?!x.t.dominado:f==='tratar'?x.p.tratar:f==='dom'?!!x.t.dominado:x.p.k===f);
   lista=lista.sort((a,b)=>f==='dom'?String(b.t.dominadoEm||'').localeCompare(String(a.t.dominadoEm||'')):((a.p.k==='hoje'?0:1)-(b.p.k==='hoje'?0:1))||(a.p.ord-b.p.ord)||((b.t.reinc||0)-(a.t.reinc||0)));
@@ -8042,7 +8044,7 @@ function TabCadernos({onAddHoras,onSetTab}){
   const setSub=x=>{setSubS(x);try{sessionStorage.setItem('cad_sub',x);}catch(e){}};
   const ativos=ceAtivosCad();const antigos=ceAtivosAntigos();const sem=semanaChave();const pr=lsGet('ce_prioridade',null);
   const nTratar=ceSemTratar().length,nRef=ceVencidos().length;
-  const nFila=ceItens().filter(t=>!t.dominado&&EDITAL_MATS.includes(t.mat)).length;
+  const nFila=ceItens().filter(t=>!t.dominado&&CE_MATS.includes(t.mat)).length;
   const irRevisao=()=>{try{sessionStorage.setItem('rev_aba_ini','caderno');}catch(e){}onSetTab&&onSetTab('revisao');};
   const mud=()=>setV(x=>x+1);
   const NAV=[
