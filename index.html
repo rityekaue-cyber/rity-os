@@ -1312,6 +1312,31 @@ const PROVA_TOTAL=PROVA.qG*PROVA.pG+PROVA.qE*PROVA.pE;
 // Lista de matérias reais do edital, excluindo a chave '_meta' (metadados da prova).
 // Usar SEMPRE isto (e não Object.keys(EDITAL) direto) ao iterar matérias.
 const EDITAL_MATS=Object.keys(EDITAL).filter(k=>k!=='_meta');
+// Matérias estudadas por fora da prova do SEFAZ-RS: aparecem nos formulários de registro (questões, Anki, caderno de erros...),
+// mas ficam fora das contas da prova (nível, peso, ranking, decisão), que usam só EDITAL_MATS.
+const MATS_EXTRA=['Dir. Previdenciário'];
+// Assuntos sugeridos (padrão, editáveis na hora de registrar) das matérias extras
+const TOPICOS_EXTRA={
+  'Dir. Previdenciário':[
+    'Seguridade Social: conceito, organização e princípios (arts. 194 e 195 da CF)',
+    'Custeio da Seguridade Social: contribuições sociais e fontes de financiamento',
+    'RGPS: segurados obrigatórios e facultativo',
+    'RGPS: dependentes, filiação e inscrição',
+    'Carência, qualidade de segurado e período de graça',
+    'Salário de contribuição e salário de benefício',
+    'Aposentadorias do RGPS (idade, tempo de contribuição, especial, incapacidade permanente)',
+    'Auxílio por incapacidade temporária, salário-maternidade, salário-família e auxílio-acidente',
+    'Pensão por morte e auxílio-reclusão',
+    'Acidente do trabalho e doenças ocupacionais',
+    'Contagem recíproca e justificação administrativa',
+    'Reforma da Previdência (EC 103/2019) e regras de transição',
+    'RPPS: normas gerais (art. 40 da CF e Lei 9.717/1998)',
+    'Previdência complementar (LC 108/2001 e LC 109/2001)',
+    'Assistência social (LOAS) e saúde (arts. 196 a 200 da CF)',
+    'Lei 8.213/1991: plano de benefícios',
+    'Lei 8.212/1991: plano de custeio',
+    'Prescrição, decadência e processo administrativo previdenciário',
+  ]};
 
 // ═══ MOTOR REVISÃO 2.0 — cada sub-aba com critério próprio ═══════════════
 // Heurística por padrão — funciona em QUALQUER título (EDITAL ou Guruja), já que os dois
@@ -3436,7 +3461,7 @@ Cole este texto no Claude.ai para análise completa.
 const MATS_GLOBAL=()=>CICLO.map(s=>s.mat).filter((v,i,a)=>a.indexOf(v)===i);
 function MatBtn({value,onChange,placeholder}){
   // Todas as matérias do edital + qualquer extra que esteja no ciclo da semana
-  const mats=[...new Set([...EDITAL_MATS,...MATS_GLOBAL()])];
+  const mats=[...new Set([...EDITAL_MATS,...MATS_EXTRA,...MATS_GLOBAL()])];
   const isPreset=mats.includes(value);
   return(
     <div>
@@ -5531,6 +5556,8 @@ APENAS JSON sem markdown: {"diagnostico":"2 frases","plano":[{"mat":"nome","hora
     setPlanSalvo(true);setTimeout(()=>setPlanSalvo(false),2500);
   };
   const MATS=CICLO.map(c=>c.mat).filter((v,i,a)=>a.indexOf(v)===i);
+  // Registro Expresso: matérias do ciclo primeiro, depois todas as do edital e as extras (estudo por fora da prova)
+  const MATS_REG=[...new Set([...MATS,...EDITAL_MATS,...MATS_EXTRA])];
 
   // Motor tempo morto
   const tempoMorto=useMemo(()=>{
@@ -5818,27 +5845,27 @@ APENAS JSON sem markdown: {"prioridades":[{"mat":"nome","taxa":85.0,"relevancia"
           <div style={{marginBottom:10}}>
             <div style={{fontSize:13,color:'#c2ccd8',marginBottom:5}}>MATÉRIA ESTUDADA</div>
             <div style={{display:'flex',flexWrap:'wrap',gap:5,marginBottom:6}}>
-              {MATS.slice(0,8).map(m=><button key={m} onClick={()=>setRForm(f=>({...f,materia:m}))} style={{padding:'5px 9px',borderRadius:7,border:`1px solid ${rForm.materia===m?'#60a5fa':'rgba(148,163,184,.28)'}`,background:rForm.materia===m?'rgba(96,165,250,.18)':'rgba(255,255,255,.02)',color:rForm.materia===m?'#60a5fa':'#aab6c8',fontSize:13,cursor:'pointer'}}>{m}</button>)}
+              {MATS_REG.map(m=><button key={m} onClick={()=>setRForm(f=>({...f,materia:m}))} style={{padding:'5px 9px',borderRadius:7,border:`1px solid ${rForm.materia===m?'#60a5fa':'rgba(148,163,184,.28)'}`,background:rForm.materia===m?'rgba(96,165,250,.18)':'rgba(255,255,255,.02)',color:rForm.materia===m?'#60a5fa':'#aab6c8',fontSize:13,cursor:'pointer'}}>{m}</button>)}
             </div>
-            <input value={MATS.includes(rForm.materia)?'':rForm.materia} onChange={e=>setRForm(f=>({...f,materia:e.target.value}))} placeholder="Ou digitar outra matéria..." style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1px solid rgba(96,165,250,.15)',background:'rgba(96,165,250,.03)',color:'#f1f5f9',fontSize:15,outline:'none',boxSizing:'border-box'}}/>
+            <input value={MATS_REG.includes(rForm.materia)?'':rForm.materia} onChange={e=>setRForm(f=>({...f,materia:e.target.value}))} placeholder="Ou digitar outra matéria..." style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1px solid rgba(96,165,250,.15)',background:'rgba(96,165,250,.03)',color:'#f1f5f9',fontSize:15,outline:'none',boxSizing:'border-box'}}/>
           </div>
 
           {/* Assunto */}
           <div style={{marginBottom:10}}>
             <div style={{fontSize:13,color:'#c2ccd8',marginBottom:5}}>📖 ASSUNTO ESTUDADO</div>
             {/* Atalhos do edital para a matéria selecionada */}
-            {EDITAL[rForm.materia]&&(
+            {(EDITAL[rForm.materia]||TOPICOS_EXTRA[rForm.materia])&&(
               <div style={{display:'flex',flexWrap:'wrap',gap:4,marginBottom:6}}>
-                {EDITAL[rForm.materia].top.slice(0,5).map((item,i)=>(
+                {(EDITAL[rForm.materia]?EDITAL[rForm.materia].top:TOPICOS_EXTRA[rForm.materia].map(t=>({t}))).slice(0,8).map((item,i)=>(
                   <button key={i} onClick={()=>setRForm(f=>({...f,assunto:item.t}))}
                     style={{padding:'3px 8px',borderRadius:6,border:`1px solid ${rForm.assunto===item.t?'#60a5fa':'rgba(96,165,250,.2)'}`,background:rForm.assunto===item.t?'rgba(96,165,250,.18)':'transparent',color:rForm.assunto===item.t?'#60a5fa':'#aab6c8',fontSize:13,cursor:'pointer'}}>
                     {item.t.length>28?item.t.slice(0,26)+'…':item.t}
-                    <span style={{color:'#fbbf24',fontFamily:"'DM Mono',monospace",marginLeft:3}}>{item.p}%</span>
+                    {item.p!=null&&<span style={{color:'#fbbf24',fontFamily:"'DM Mono',monospace",marginLeft:3}}>{item.p}%</span>}
                   </button>
                 ))}
               </div>
             )}
-            <input value={rForm.assunto||''} onChange={e=>setRForm(f=>({...f,assunto:e.target.value}))} placeholder="ex: NBC TA 700, Contratos em geral, art. 37 caput..." style={{width:'100%',padding:'9px 11px',borderRadius:8,border:'1px solid rgba(96,165,250,.2)',background:'rgba(96,165,250,.04)',color:'#f1f5f9',fontSize:15,outline:'none',boxSizing:'border-box'}}/>
+            <AssuntoInput mat={rForm.materia} value={rForm.assunto||''} onChange={v=>setRForm(f=>({...f,assunto:v}))} placeholder="ex: NBC TA 700, Contratos em geral, art. 37 caput..." style={{width:'100%',padding:'9px 11px',borderRadius:8,border:'1px solid rgba(96,165,250,.2)',background:'rgba(96,165,250,.04)',color:'#f1f5f9',fontSize:15,outline:'none',boxSizing:'border-box'}}/>
           </div>
 
           {/* Tempo + Questões + Acertei + % — grid 2×2 */}
@@ -7024,7 +7051,9 @@ function assuntosSugeridos(mat){
   try{const sn=snapGuruja();((sn&&sn.fracos)||[]).forEach(f=>{if(matDaSigla(f.sigla,f.disciplina)===mat)add(f.titulo);});}catch(e){}
   lsGet('historico_diario',[]).slice(-250).reverse().forEach(r=>{if(r&&r.materia===mat)add(r.assunto);});
   try{PLANO_RAW.forEach(l=>{if(l[1]===mat)add(l[2]);});}catch(e){}
-  return [...m.keys()].slice(0,40);
+  try{((EDITAL[mat]&&EDITAL[mat].top)||[]).forEach(x=>add(x.t));}catch(e){}
+  try{(TOPICOS_EXTRA[mat]||[]).forEach(add);}catch(e){}
+  return [...m.keys()].slice(0,60);
 }
 function AssuntoInput({mat,value,onChange,placeholder,style}){
   const id='dl_'+String(mat||'x').replace(/\W/g,'');
@@ -7771,8 +7800,8 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
 
 // ═══ CADERNOS DE ERROS 2.0 · 30/11 — aba própria: tratar no dia, reincidência, fechamento semanal, bateria, gargalos no ciclo ═══
 const CE_LIMITE_ATIVOS=30;
-// Matérias do Caderno de erros = as do edital + as duas que ela estuda por fora do planejamento atual (Financeiro e Previdenciário)
-const CE_MATS=[...EDITAL_MATS,...['Dir. Financeiro / AFO','Dir. Previdenciário'].filter(m=>!EDITAL_MATS.includes(m))];
+// Matérias do Caderno de erros = as do edital + as extras (estudo por fora da prova)
+const CE_MATS=[...EDITAL_MATS,...MATS_EXTRA];
 // Tentativa de revisão de um item do caderno (mesma regra do Erros do TEC: ≥80% acerta; 2 acertos em dias diferentes = dominado; erro volta amanhã)
 function registrarTentativaCad(id,d,onAddHoras){
   const hj=getDK();let alvo=null;
