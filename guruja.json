@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-11T07:12:06Z",
+ "gerado_em": "2026-12-12T07:11:44Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 20,
-  "atividades_concluidas": 2,
-  "atividades_pendentes": 18,
+  "atividades_concluidas": 5,
+  "atividades_pendentes": 15,
   "atividades_ignoradas": 0,
-  "questoes": 25,
-  "acertos": 24,
-  "minutos": 120
+  "questoes": 70,
+  "acertos": 66,
+  "minutos": 300
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-10T16:01:57.4333333",
    "data_conclusao": null,
    "atividades_totais": 20,
-   "atividades_concluidas": 2,
+   "atividades_concluidas": 5,
    "atividades_ignoradas": 0,
-   "questoes": 25,
-   "acertos": 24,
-   "minutos": 120,
+   "questoes": 70,
+   "acertos": 66,
+   "minutos": 300,
    "atividades": [
     {
      "aid": 109373,
@@ -41,10 +41,10 @@
      "tipo": "Revisão",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -217,10 +217,10 @@
      "tipo": "Teste",
      "rel": 3,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 24,
+     "a": 23,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -249,10 +249,10 @@
      "tipo": "Questões",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 21,
+     "a": 19,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -387,11 +387,11 @@
    "data_inicio": "2026-12-03T06:40:36.1566667",
    "data_conclusao": "2026-12-10T16:01:57.3666667",
    "atividades_totais": 22,
-   "atividades_concluidas": 19,
-   "atividades_ignoradas": 3,
-   "questoes": 164,
-   "acertos": 144,
-   "minutos": 1710,
+   "atividades_concluidas": 20,
+   "atividades_ignoradas": 2,
+   "questoes": 188,
+   "acertos": 162,
+   "minutos": 1830,
    "atividades": [
     {
      "aid": 73429,
@@ -546,11 +546,11 @@
      "tipo": "Questões",
      "rel": 5,
      "prio": null,
-     "q": 0,
-     "a": 0,
-     "min": 0,
-     "concluida": false,
-     "ignorada": true,
+     "q": 24,
+     "a": 18,
+     "min": 120,
+     "concluida": true,
+     "ignorada": false,
      "link": null
     },
     {
@@ -1177,7 +1177,7 @@
    "q": 107,
    "a": 94,
    "pct": 87.85,
-   "media": 86.86,
+   "media": 86.85,
    "mediana": 86.9,
    "decil": 6,
    "tendencia": "estavel"
@@ -1189,7 +1189,7 @@
    "q": 66,
    "a": 57,
    "pct": 86.36,
-   "media": 82.85,
+   "media": 82.82,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1201,10 +1201,22 @@
    "q": 50,
    "a": 46,
    "pct": 92,
-   "media": 87.09,
+   "media": 87.14,
    "mediana": 88,
    "decil": 8,
    "tendencia": null
+  },
+  {
+   "sigla": "TINFO",
+   "disciplina": "Tecnologia da Informação",
+   "peso": 0,
+   "q": 103,
+   "a": 88,
+   "pct": 85.43,
+   "media": 80.18,
+   "mediana": 79.6,
+   "decil": 8,
+   "tendencia": "piorando"
   },
   {
    "sigla": "CTBGA",
@@ -1225,7 +1237,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.36,
+   "media": 84.13,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1237,46 +1249,34 @@
    "q": 96,
    "a": 83,
    "pct": 86.45,
-   "media": 80.12,
+   "media": 80.07,
    "mediana": 81.2,
    "decil": 8,
    "tendencia": "melhorando"
   },
   {
-   "sigla": "DCON",
-   "disciplina": "Direito Constitucional",
-   "peso": 0,
-   "q": 74,
-   "a": 68,
-   "pct": 91.89,
-   "media": 85.18,
-   "mediana": 86.6,
-   "decil": 8,
-   "tendencia": null
-  },
-  {
    "sigla": "DADM",
    "disciplina": "Direito Administrativo",
    "peso": 0,
-   "q": 60,
-   "a": 55,
-   "pct": 91.66,
-   "media": 84.62,
-   "mediana": 86.6,
-   "decil": 9,
-   "tendencia": null
-  },
-  {
-   "sigla": "TINFO",
-   "disciplina": "Tecnologia da Informação",
-   "peso": 0,
-   "q": 79,
-   "a": 70,
-   "pct": 88.6,
-   "media": 79.92,
-   "mediana": 79.7,
+   "q": 81,
+   "a": 74,
+   "pct": 91.35,
+   "media": 84.41,
+   "mediana": 85.7,
    "decil": 9,
    "tendencia": "estavel"
+  },
+  {
+   "sigla": "DCON",
+   "disciplina": "Direito Constitucional",
+   "peso": 0,
+   "q": 98,
+   "a": 91,
+   "pct": 92.85,
+   "media": 85.47,
+   "mediana": 86.6,
+   "decil": 9,
+   "tendencia": "melhorando"
   },
   {
    "sigla": "DEMP",
@@ -1285,31 +1285,31 @@
    "q": 45,
    "a": 42,
    "pct": 93.33,
-   "media": 79.5,
+   "media": 79.54,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 6380,
+  "total_min": 6680,
   "por_tipo": {
    "Teoria": 2690,
-   "Questões": 2190,
+   "Questões": 2370,
+   "Revisão": 600,
    "Mapeamento": 540,
-   "Revisão": 540,
-   "Teste": 180
+   "Teste": 240
   },
   "reforcos_min": 150,
   "aprofundamentos_min": 90,
   "disciplinas": [
    {
-    "sigla": "CTBGA",
-    "min": 1680
+    "sigla": "TINFO",
+    "min": 1710
    },
    {
-    "sigla": "TINFO",
-    "min": 1530
+    "sigla": "CTBGA",
+    "min": 1680
    },
    {
     "sigla": "AUD",
@@ -1329,15 +1329,15 @@
    },
    {
     "sigla": "DCON",
+    "min": 270
+   },
+   {
+    "sigla": "DADM",
     "min": 210
    },
    {
     "sigla": "DCIV",
     "min": 180
-   },
-   {
-    "sigla": "DADM",
-    "min": 150
    },
    {
     "sigla": "DEMP",
@@ -1354,24 +1354,33 @@
   ]
  },
  "ritmo": {
-  "meu_ritmo": null,
-  "meus_dias_por_meta": null,
-  "mediana_dias_por_meta": null,
+  "meu_ritmo": "no_ritmo",
+  "meus_dias_por_meta": 7,
+  "mediana_dias_por_meta": 10.5,
   "dias_atraso": 0,
-  "decil_progresso": null,
-  "meus_min_por_meta": null,
-  "mediana_min_por_meta": null,
-  "minhas_q_por_meta": null,
-  "mediana_q_por_meta": null
+  "decil_progresso": 4,
+  "meus_min_por_meta": 1535,
+  "mediana_min_por_meta": 920,
+  "minhas_q_por_meta": 178,
+  "mediana_q_por_meta": 260
  },
  "fracos": [
+  {
+   "titulo": "[TI I] Modelagem Lógica",
+   "sigla": "TINFO",
+   "q": 24,
+   "a": 18,
+   "pct": 75,
+   "media": 81,
+   "link": null
+  },
   {
    "titulo": "Limitações Constitucionais ao Poder de Tributar",
    "sigla": "DTRIB",
    "q": 25,
    "a": 19,
    "pct": 76,
-   "media": 81,
+   "media": 80.9,
    "link": null
   },
   {
@@ -1411,5 +1420,9 @@
    "link": null
   }
  ],
- "dificeis_turma": []
+ "dificeis_turma": [
+  "TINFO",
+  "CTBGA",
+  "PORT"
+ ]
 }
