@@ -1,12 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-11T20:13:38Z",
+ "gerado_em": "2026-12-12T15:08:05Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 91,
+  "erros": 93,
   "com_motivo": 23,
-  "cobertura_pct": 25.3,
+  "cobertura_pct": 24.7,
   "motivo_predominante": "Desconhecimento",
   "motivo_predominante_pct": 52.2
  },
@@ -381,7 +381,7 @@
   },
   {
    "nome": "Direito Administrativo",
-   "erros": 5,
+   "erros": 7,
    "com_motivo": 0,
    "cobertura_pct": null,
    "motivo_predominante": null,
@@ -403,6 +403,15 @@
      "q": 20,
      "a": 19,
      "erros": 1,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "DADM.4290.118345",
+     "meta": 5,
+     "assunto": "Poderes da Administração.",
+     "q": 21,
+     "a": 19,
+     "erros": 2,
      "motivo_predominante": null
     }
    ]

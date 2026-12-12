@@ -1,3 +1,5 @@
-# jornada — lido em 2026-12-11T20:13:38Z
-Dezembro de 2026: 10 dias de estudo no mês; melhor sequência 5 dias; média 3 atividades/dia; tempo mensal 44h30min
-Metas 1ª a 42ª de 42; atividades por meta: 20, 21, 22, 20, 22 (média 20); ajustes: -1, +1
+# jornada — lido em 2026-12-12T15:08:05Z
+Planejamento: Consolidar a base
+Dezembro de 2026: 11 dias de estudo no mês; melhor sequência 6 dias seguidos; média 3 atividades por dia; tempo de estudo mensal 48h00min
+Progresso por meta: metas 1ª a 42ª de 42
+Quantidade de atividades por meta (metas 1 a 5), rótulos do gráfico: 20, -1, 20, +1, 20, 22, 22, 20
