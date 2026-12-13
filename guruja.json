@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-12T07:11:44Z",
+ "gerado_em": "2026-12-13T07:11:48Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 20,
-  "atividades_concluidas": 5,
-  "atividades_pendentes": 15,
+  "atividades_concluidas": 8,
+  "atividades_pendentes": 12,
   "atividades_ignoradas": 0,
-  "questoes": 70,
-  "acertos": 66,
-  "minutos": 300
+  "questoes": 94,
+  "acertos": 87,
+  "minutos": 570
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-10T16:01:57.4333333",
    "data_conclusao": null,
    "atividades_totais": 20,
-   "atividades_concluidas": 5,
+   "atividades_concluidas": 8,
    "atividades_ignoradas": 0,
-   "questoes": 70,
-   "acertos": 66,
-   "minutos": 300,
+   "questoes": 94,
+   "acertos": 87,
+   "minutos": 570,
    "atividades": [
     {
      "aid": 109373,
@@ -89,10 +89,10 @@
      "tipo": "Teoria",
      "rel": 3,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 90,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -105,10 +105,10 @@
      "tipo": "Teste",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 24,
+     "a": 21,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -153,10 +153,10 @@
      "tipo": "Mapeamento",
      "rel": 3,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -1201,7 +1201,7 @@
    "q": 50,
    "a": 46,
    "pct": 92,
-   "media": 87.14,
+   "media": 87.11,
    "mediana": 88,
    "decil": 8,
    "tendencia": null
@@ -1210,13 +1210,13 @@
    "sigla": "TINFO",
    "disciplina": "Tecnologia da Informação",
    "peso": 0,
-   "q": 103,
-   "a": 88,
-   "pct": 85.43,
-   "media": 80.18,
+   "q": 127,
+   "a": 109,
+   "pct": 85.82,
+   "media": 80.15,
    "mediana": 79.6,
    "decil": 8,
-   "tendencia": "piorando"
+   "tendencia": "estavel"
   },
   {
    "sigla": "CTBGA",
@@ -1249,7 +1249,7 @@
    "q": 96,
    "a": 83,
    "pct": 86.45,
-   "media": 80.07,
+   "media": 80.04,
    "mediana": 81.2,
    "decil": 8,
    "tendencia": "melhorando"
@@ -1261,8 +1261,8 @@
    "q": 81,
    "a": 74,
    "pct": 91.35,
-   "media": 84.41,
-   "mediana": 85.7,
+   "media": 84.43,
+   "mediana": 86.3,
    "decil": 9,
    "tendencia": "estavel"
   },
@@ -1273,7 +1273,7 @@
    "q": 98,
    "a": 91,
    "pct": 92.85,
-   "media": 85.47,
+   "media": 85.52,
    "mediana": 86.6,
    "decil": 9,
    "tendencia": "melhorando"
@@ -1292,24 +1292,24 @@
   }
  ],
  "tempo": {
-  "total_min": 6680,
+  "total_min": 6950,
   "por_tipo": {
-   "Teoria": 2690,
+   "Teoria": 2780,
    "Questões": 2370,
+   "Mapeamento": 600,
    "Revisão": 600,
-   "Mapeamento": 540,
-   "Teste": 240
+   "Teste": 360
   },
   "reforcos_min": 150,
   "aprofundamentos_min": 90,
   "disciplinas": [
    {
-    "sigla": "TINFO",
-    "min": 1710
+    "sigla": "CTBGA",
+    "min": 1830
    },
    {
-    "sigla": "CTBGA",
-    "min": 1680
+    "sigla": "TINFO",
+    "min": 1830
    },
    {
     "sigla": "AUD",
