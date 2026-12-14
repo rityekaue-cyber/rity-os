@@ -1,12 +1,12 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-12T15:08:05Z",
+ "gerado_em": "2026-12-14T10:20:39Z",
  "origem": "chrome meio-dia",
  "planejamento_id": 105325,
  "total": {
-  "erros": 93,
+  "erros": 96,
   "com_motivo": 23,
-  "cobertura_pct": 24.7,
+  "cobertura_pct": 24.0,
   "motivo_predominante": "Desconhecimento",
   "motivo_predominante_pct": 52.2
  },
@@ -169,9 +169,9 @@
   },
   {
    "nome": "Tecnologia da Informação",
-   "erros": 15,
+   "erros": 18,
    "com_motivo": 4,
-   "cobertura_pct": 26.7,
+   "cobertura_pct": 22.2,
    "motivo_predominante": "Desconhecimento",
    "motivo_predominante_pct": 100.0,
    "atividades": [
@@ -218,6 +218,15 @@
      "q": 24,
      "a": 18,
      "erros": 6,
+     "motivo_predominante": null
+    },
+    {
+     "codigo": "TINFO.3857.110760",
+     "meta": 5,
+     "assunto": "[TI I] Teste Aulas 02 e 03",
+     "q": 24,
+     "a": 21,
+     "erros": 3,
      "motivo_predominante": null
     }
    ]
@@ -447,7 +456,7 @@
   {
    "nome": "Matemática Financeira",
    "erros": 0,
-   "com_motivo": null,
+   "com_motivo": 0,
    "cobertura_pct": null,
    "motivo_predominante": null,
    "motivo_predominante_pct": null,
@@ -456,7 +465,7 @@
   {
    "nome": "Raciocínio Lógico",
    "erros": 0,
-   "com_motivo": null,
+   "com_motivo": 0,
    "cobertura_pct": null,
    "motivo_predominante": null,
    "motivo_predominante_pct": null,

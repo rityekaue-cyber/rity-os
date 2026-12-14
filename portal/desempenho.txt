@@ -1,23 +1,23 @@
-# desempenho — lido em 2026-12-12T15:08:05Z
-Desempenho acumulado (Consolidar a base): atingido 88,1%; horas estudadas 112h 50m; questões resolvidas 783 (acertos 690); média diária 3h 43m
+# desempenho — lido em 2026-12-14T10:20:39Z
+Desempenho acumulado (Consolidar a base): atingido 88,1%; horas estudadas 115h 50m; questões resolvidas 807; média diária 3h 36m
 
-Disciplina | Questões | Acertos | Desempenho | Atividades | Reforços | Aprofundamentos | Tempo total
+Disciplina|Questões|Acertos|Desempenho|Atividades|Reforços|Aprofundamentos|Tempo total
 (linhas pareadas na ordem em que a tabela lista as disciplinas)
-Auditoria Privada | 50 | 46 | 92,0% | 1h15m | - | - | 16h20m
-Contabilidade Geral e Avançada | 97 | 79 | 81,4% | 1h20m | - | - | 29h30m
-Direito Administrativo | 81 | 74 | 91,3% | 53m | - | - | 3h30m
-Direito Civil | 66 | 57 | 86,3% | 1h | - | - | 3h
-Direito Constitucional | 98 | 91 | 92,8% | 1h08m | - | - | 4h30m
-Direito Empresarial | 45 | 42 | 93,3% | 1h15m | - | - | 2h30m
-Direito Penal | 40 | 36 | 90,0% | 1h | - | - | 2h
-Direito Tributário | 96 | 83 | 86,4% | 1h23m | 1h | - | 6h30m
-Matemática Financeira | - | - | - | - | - | - | -
-Português | 107 | 94 | 87,8% | 1h18m | 1h30m | - | 8h
-Raciocínio Lógico | - | - | - | 57m | - | - | 8h30m
-Tecnologia da Informação | 103 | 88 | 85,4% | 1h25m | - | 30m | 28h30m
-Total | 783 | 690 | 88,1% | 1h15m | 1h15m | 30m | 112h50m
+Auditoria Privada|50|46|92,0%|1h15m|-|-|16h20m
+Contabilidade Geral e Avançada|97|79|81,4%|1h20m|-|-|30h30m
+Direito Administrativo|81|74|91,3%|53m|-|-|3h30m
+Direito Civil|66|57|86,3%|1h|-|-|3h
+Direito Constitucional|98|91|92,8%|1h08m|-|-|4h30m
+Direito Empresarial (Comercial)|45|42|93,3%|1h15m|-|-|2h30m
+Direito Penal|40|36|90,0%|1h|-|-|2h
+Direito Tributário|96|83|86,4%|1h23m|1h|-|6h30m
+Matemática Financeira|-|-|-|-|-|-|-
+Português|107|94|87,8%|1h18m|1h30m|-|8h
+Raciocínio Lógico|-|-|-|57m|-|-|8h30m
+Tecnologia da Informação|127|109|85,8%|1h27m|-|30m|30h30m
+Total|807|711|88,1%|1h15m|1h15m|30m|115h50m
 
-Tempo médio por dia da semana: Dom 2h57m, Seg 3h50m, Ter 3h08m, Qua 4h30m, Qui 5h18m, Sex 4h06m, Sáb 3h45m
-Distribuição (gráfico): CTBGA 26,1%, TINFO 25,2%, AUD 14,4%, RLOG 7,5%, PORT 7,0%, DTRIB 5,7%, DCON 3,9%, DADM 3,1%, DCIV 2,6%, DEMP 2,2%
-Sistemática de revisão: revisou 28,5%, não revisou 71,4%, não informado 0,0%
-Sistemática de conferência: a cada questão 68,5%, só ao final 31,4%, não informado 0,0%
+Tempo médio por dia da semana: Dom 2h57m, Seg 3h50m, Ter 3h08m, Qua 4h30m, Qui 5h18m, Sex 4h06m, Sáb 4h30m
+Distribuição (rótulos lidos): CTBGA 26,3%, TINFO 26,3%, AUD 14,1%, RLOG 7,3%, PORT 6,9%, DTRIB 5,6%, DCON 3,8%, DADM 3,0%, DCIV 2,5%, DEMP 2,1%
+Sistemática de revisão: revisou 30,5%; não revisou 69,4%; não informado 0,0%
+Sistemática de conferência: a cada questão 69,4%; só ao final 30,5%; não informado 0,0%

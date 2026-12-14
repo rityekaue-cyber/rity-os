@@ -1,27 +1,27 @@
-# meta — lido em 2026-12-12T15:08:05Z
-5ª Meta - Consolidar a base (início 10/12): 6 / 20 atividades; 14 pendentes | 2 reforços | 0 aprofundamentos | 10 disciplinas
-Desempenho atingido 94,2%; horas estudadas 6h 30m; questões resolvidas 70; média diária hora/estudo 3h 32m
-Sequência de estudos: 6 dias consecutivos
+# meta — lido em 2026-12-14T10:20:39Z
+5ª Meta - Consolidar a base (início 10/12): 8 / 20 atividades; 12 pendentes | 2 reforços | 0 aprofundamentos | 10 disciplinas
+Desempenho atingido 92,5%; horas estudadas 9h 30m; questões resolvidas 94; média diária hora/estudo 2h 36m
+Sequência de estudos: 0 dias consecutivos
 6ª Meta: prevista 17/12, bloqueada
 
-Status | Disciplina | Tipo | Título | Relevância | Tempo | Desempenho | Código
-Concluída | TINFO | Revisão | [TI I] Revisão Aula 02 e 03 | 4/5 | 01h00 | | TINFO.3857.109373
-Pendente | CTBGA | Questões | CPC 00 | 5/5 | 00h00 | | CTBGA.2551.73431
-Concluída | AUD | Mapeamento | Mapeamento Aula 01 | 3/5 | 01h00 | | AUD.3709.106539
-Concluída | CTBGA | Teoria | Atos e fatos contábeis | 3/5 | 01h30 | | CTBGA.2551.73070
-Pendente | TINFO | Teste | [TI I] Teste Aulas 02 e 03 | 5/5 | 00h00 | | TINFO.3857.110760
-Pendente | RLOG | Revisão | Revisão Aula 00 (Parte II) | 5/5 | 00h00 | | RLOG.3723.106246
-Concluída | AUD | Questões | Auditoria Interna | 5/5 | 01h00 | 96,0% | AUD.3709.106637
-Pendente | CTBGA | Mapeamento | Mapeamento Aula 03 | 3/5 | 00h00 | | CTBGA.2551.73071
-Pendente | TINFO | Teoria | [TI I] Normalização (conceitos, 1FN e 2FN) | 4/5 | 00h00 | | TINFO.3857.109374
-Pendente | DPEN | Questões | Teoria do crime - Ilicitude e Culpabilidade. | 5/5 | 00h00 | | DPEN.4327.118322
-Pendente | MATFI | Revisão | Juros Compostos [Revisão Teórica] | 5/5 | 00h00 | | MATFI.4525.127485
-Concluída | DCON | Teste | Resolução de questões favoritas | 3/5 | 01h00 | 95,8% | DCON.4299.118389
-Pendente | TINFO | Teoria | [TI I] Normalização (3FN, Boyce-Codd e Axiomas) | 4/5 | 00h00 | | TINFO.3857.109375
-Concluída | DADM | Questões | Poderes da Administração. | 5/5 | 01h00 | 90,4% | DADM.4290.118345
-Pendente | DTRIB | Questões | Obrigação Tributária pt I | 5/5 | 00h00 | | DTRIB.4306.118443
-Pendente | PORT | Questões | Sintaxe | 4/5 | 00h00 | | PORT.4262.118210
-Pendente | TINFO | Mapeamento | [TI I] Mapeamento Aula 05 | 4/5 | 00h00 | | TINFO.3857.109377
-Pendente | RLOG | Mapeamento | Mapeamento Aula 00 | 5/5 | 00h00 | | RLOG.3723.106253
-Pendente | AUD | Revisão | Revisão Aulas 00 e 01 | 4/5 | 00h00 | | AUD.3709.106643
-Pendente | CTBGA | Questões | Atos e fatos contábeis | 4/5 | 00h00 | | CTBGA.2551.73433
+#|Disciplina|Tipo|Título|Tempo|Desempenho|Código
+1|Tecnologia da Informação|Revisão|[TI I] Revisão Aula 02 e 03|01h 00m|-|TINFO.3857.109373
+2|Contabilidade Geral e Avançada|Questões|CPC 00|00h 00m|-|CTBGA.2551.73431
+3|Auditoria Privada|Mapeamento|Mapeamento Aula 01|01h 00m|-|AUD.3709.106539
+4|Contabilidade Geral e Avançada|Teoria|Atos e fatos contábeis|01h 30m|-|CTBGA.2551.73070
+5|Tecnologia da Informação|Teste|[TI I] Teste Aulas 02 e 03|02h 00m|87,5%|TINFO.3857.110760
+6|Raciocínio Lógico|Revisão|Revisão Aula 00 (Parte II)|00h 00m|-|RLOG.3723.106246
+7|Auditoria Privada|Questões|Auditoria Interna|01h 00m|96,0%|AUD.3709.106637
+8|Contabilidade Geral e Avançada|Mapeamento|Mapeamento Aula 03|01h 00m|-|CTBGA.2551.73071
+9|Tecnologia da Informação|Teoria|[TI I] Normalização (conceitos, 1FN e 2FN)|00h 00m|-|TINFO.3857.109374
+10|Direito Penal|Questões|Teoria do crime - Ilicitude e Culpabilidade.|00h 00m|-|DPEN.4327.118322
+11|Matemática Financeira|Revisão|Juros Compostos [Revisão Teórica]|00h 00m|-|MATFI.4525.127485
+12|Direito Constitucional|Teste|Resolução de questões favoritas|01h 00m|95,8%|DCON.4299.118389
+13|Tecnologia da Informação|Teoria|[TI I] Normalização (3FN, Boyce-Codd e Axiomas)|00h 00m|-|TINFO.3857.109375
+14|Direito Administrativo|Questões|Poderes da Administração.|01h 00m|90,4%|DADM.4290.118345
+15|Direito Tributário|Questões|Obrigação Tributária pt I|00h 00m|-|DTRIB.4306.118443
+16|Português|Questões|Sintaxe|00h 00m|-|PORT.4262.118210
+17|Tecnologia da Informação|Mapeamento|[TI I] Mapeamento Aula 05|00h 00m|-|TINFO.3857.109377
+18|Raciocínio Lógico|Mapeamento|Mapeamento Aula 00|00h 00m|-|RLOG.3723.106253
+19|Auditoria Privada|Revisão|Revisão Aulas 00 e 01|00h 00m|-|AUD.3709.106643
+20|Contabilidade Geral e Avançada|Questões|Atos e fatos contábeis|00h 00m|-|CTBGA.2551.73433
