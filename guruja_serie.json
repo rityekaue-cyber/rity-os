@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-13T07:11:48Z",
+  "gerado_em": "2026-12-14T07:11:25Z",
   "mat": {
    "PORT": {
     "q": 107,
@@ -713,6 +713,11 @@
     "Mapeamento": 60,
     "Teste": 120
    }
+  },
+  "2026-12-13": {
+   "atividades": 0,
+   "mat": {},
+   "tipo": {}
   }
  }
 }

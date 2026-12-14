@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-13T07:11:48Z",
+ "gerado_em": "2026-12-14T07:11:25Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -1177,7 +1177,7 @@
    "q": 107,
    "a": 94,
    "pct": 87.85,
-   "media": 86.85,
+   "media": 86.76,
    "mediana": 86.9,
    "decil": 6,
    "tendencia": "estavel"
@@ -1189,7 +1189,7 @@
    "q": 66,
    "a": 57,
    "pct": 86.36,
-   "media": 82.82,
+   "media": 82.86,
    "mediana": 84,
    "decil": 6,
    "tendencia": null
@@ -1201,7 +1201,7 @@
    "q": 50,
    "a": 46,
    "pct": 92,
-   "media": 87.11,
+   "media": 87.09,
    "mediana": 88,
    "decil": 8,
    "tendencia": null
@@ -1213,7 +1213,7 @@
    "q": 127,
    "a": 109,
    "pct": 85.82,
-   "media": 80.15,
+   "media": 80.17,
    "mediana": 79.6,
    "decil": 8,
    "tendencia": "estavel"
@@ -1225,7 +1225,7 @@
    "q": 97,
    "a": 79,
    "pct": 81.44,
-   "media": 76.08,
+   "media": 76.09,
    "mediana": 77,
    "decil": 8,
    "tendencia": "estavel"
@@ -1237,7 +1237,7 @@
    "q": 40,
    "a": 36,
    "pct": 90,
-   "media": 84.13,
+   "media": 84.19,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1249,7 +1249,7 @@
    "q": 96,
    "a": 83,
    "pct": 86.45,
-   "media": 80.04,
+   "media": 80.05,
    "mediana": 81.2,
    "decil": 8,
    "tendencia": "melhorando"
@@ -1261,7 +1261,7 @@
    "q": 81,
    "a": 74,
    "pct": 91.35,
-   "media": 84.43,
+   "media": 84.45,
    "mediana": 86.3,
    "decil": 9,
    "tendencia": "estavel"
@@ -1273,7 +1273,7 @@
    "q": 98,
    "a": 91,
    "pct": 92.85,
-   "media": 85.52,
+   "media": 85.49,
    "mediana": 86.6,
    "decil": 9,
    "tendencia": "melhorando"
@@ -1285,7 +1285,7 @@
    "q": 45,
    "a": 42,
    "pct": 93.33,
-   "media": 79.54,
+   "media": 79.55,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
@@ -1356,7 +1356,7 @@
  "ritmo": {
   "meu_ritmo": "no_ritmo",
   "meus_dias_por_meta": 7,
-  "mediana_dias_por_meta": 10.5,
+  "mediana_dias_por_meta": 10.6,
   "dias_atraso": 0,
   "decil_progresso": 4,
   "meus_min_por_meta": 1535,
@@ -1389,7 +1389,7 @@
    "q": 20,
    "a": 16,
    "pct": 80,
-   "media": 86.5,
+   "media": 86.4,
    "link": null
   },
   {
@@ -1398,7 +1398,7 @@
    "q": 18,
    "a": 15,
    "pct": 83.3,
-   "media": 83.9,
+   "media": 83.7,
    "link": null
   },
   {
@@ -1416,13 +1416,13 @@
    "q": 22,
    "a": 19,
    "pct": 86.3,
-   "media": 90.9,
+   "media": 90.6,
    "link": null
   }
  ],
  "dificeis_turma": [
+  "Economia e Finanças Públicas",
   "TINFO",
-  "CTBGA",
-  "PORT"
+  "CTBGA"
  ]
 }
