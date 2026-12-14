@@ -260,7 +260,7 @@ const REGRAS_PLANO=[
   {ic:'⏱',t:'Rotina do dia: 1h de TI + 2h de Contabilidade + 1h de revisão das outras matérias',d:'São até 5h por dia (o Anki profundo das 05h, 30 min, fica fora; o que sobrar até 5h é folga). O dia tem sempre esta ordem: TI primeiro, depois Contabilidade, e a hora de revisão por último.'},
   {ic:'🧱',t:'Ordem de pré-requisitos',d:'Contabilidade vem antes de Auditoria (a Auditoria só entra a partir de segunda 16/11, depois da base contábil). Direito Tributário vem antes de Legislação Tributária Estadual.'},
   {ic:'🧪',t:'Os minutos são estimativa minha',d:'O Guruja não informa quanto tempo leva cada atividade. As linhas "Questões FCC" marcadas como rotina do mentor não são do Guruja: elas completam a carga de Contabilidade e de TI e são as primeiras a cortar se o dia apertar.'},
-  {ic:'📓',t:'Caderno do TEC em cada tarefa',d:'Cada atividade com caderno no TEC ganha o botão 📓 que abre o caderno direto (o link vem do Guruja, lido pelas rotinas das 04h10 e do meio-dia).'},
+  {ic:'📓',t:'Caderno do TEC em cada tarefa',d:'Cada atividade com caderno no TEC ganha o botão 📓 que abre o caderno direto (o link vem do Guruja, lido pela rotina das 04h10).'},
   {ic:'📡',t:'Dados do Guruja: o app se atualiza sozinho',d:'O robô lê o Guruja de madrugada e grava o arquivo; o app o relê ao abrir, ao voltar para a aba e a cada 10 minutos, e marca o que você já fez lá. O Guruja ainda não tem edital vinculado: pesos e nota 40/40/10/10 são provisórios, e os níveis por matéria usam o Guruja onde já há questões e estimativa nas demais.'},
 ];
 const CAP_DIA_PADRAO=240, TOL_DIA=15;
@@ -8221,7 +8221,7 @@ function ReforcosCiclo({onRapido,ver,onAddHoras}){
           <div style={{fontSize:14,color:'#e8edf5',fontFamily:mono,fontWeight:800}}>{feitos.length}/{(lista||[]).length}</div>
         </div>
         <div style={{fontSize:13,color:'var(--text4)',lineHeight:1.5}}>
-          {quando?`Lido do Guruja em ${pad(quando.getDate())}/${pad(quando.getMonth()+1)} às ${pad(quando.getHours())}h${pad(quando.getMinutes())} (as rotinas das 04h10 e do meio-dia atualizam). `:'Ainda sem leitura do Guruja neste aparelho. '}
+          {quando?`Lido do Guruja em ${pad(quando.getDate())}/${pad(quando.getMonth()+1)} às ${pad(quando.getHours())}h${pad(quando.getMinutes())} (a rotina das 04h10 atualiza). `:'Ainda sem leitura do Guruja neste aparelho. '}
           O reforço aparece aqui quando o Guruja gera; ao concluir no portal, ele sai da lista na próxima leitura. Regra: 10 questões do tema quando for 5★ (o que errar vira Anki), 5 questões + 5 cards nos demais.
         </div>
       </div>
