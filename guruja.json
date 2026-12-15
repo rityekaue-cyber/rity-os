@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-14T07:11:25Z",
+ "gerado_em": "2026-12-15T07:11:47Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 20,
-  "atividades_concluidas": 8,
-  "atividades_pendentes": 12,
+  "atividades_concluidas": 10,
+  "atividades_pendentes": 10,
   "atividades_ignoradas": 0,
-  "questoes": 94,
-  "acertos": 87,
-  "minutos": 570
+  "questoes": 138,
+  "acertos": 127,
+  "minutos": 720
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-10T16:01:57.4333333",
    "data_conclusao": null,
    "atividades_totais": 20,
-   "atividades_concluidas": 8,
+   "atividades_concluidas": 10,
    "atividades_ignoradas": 0,
-   "questoes": 94,
-   "acertos": 87,
-   "minutos": 570,
+   "questoes": 138,
+   "acertos": 127,
+   "minutos": 720,
    "atividades": [
     {
      "aid": 109373,
@@ -185,10 +185,10 @@
      "tipo": "Questões",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 20,
+     "a": 17,
+     "min": 90,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -345,10 +345,10 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 24,
+     "a": 23,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     }
@@ -387,11 +387,11 @@
    "data_inicio": "2026-12-03T06:40:36.1566667",
    "data_conclusao": "2026-12-10T16:01:57.3666667",
    "atividades_totais": 22,
-   "atividades_concluidas": 20,
-   "atividades_ignoradas": 2,
-   "questoes": 188,
-   "acertos": 162,
-   "minutos": 1830,
+   "atividades_concluidas": 21,
+   "atividades_ignoradas": 1,
+   "questoes": 209,
+   "acertos": 178,
+   "minutos": 1950,
    "atividades": [
     {
      "aid": 73429,
@@ -738,11 +738,11 @@
      "tipo": "Questões",
      "rel": 5,
      "prio": null,
-     "q": 0,
-     "a": 0,
-     "min": 0,
-     "concluida": false,
-     "ignorada": true,
+     "q": 21,
+     "a": 16,
+     "min": 120,
+     "concluida": true,
+     "ignorada": false,
      "link": null
     }
    ],
@@ -1177,7 +1177,7 @@
    "q": 107,
    "a": 94,
    "pct": 87.85,
-   "media": 86.76,
+   "media": 86.69,
    "mediana": 86.9,
    "decil": 6,
    "tendencia": "estavel"
@@ -1210,34 +1210,22 @@
    "sigla": "TINFO",
    "disciplina": "Tecnologia da Informação",
    "peso": 0,
-   "q": 127,
-   "a": 109,
-   "pct": 85.82,
-   "media": 80.17,
+   "q": 148,
+   "a": 125,
+   "pct": 84.45,
+   "media": 79.89,
    "mediana": 79.6,
    "decil": 8,
-   "tendencia": "estavel"
-  },
-  {
-   "sigla": "CTBGA",
-   "disciplina": "Contabilidade Geral e Avançada",
-   "peso": 0,
-   "q": 97,
-   "a": 79,
-   "pct": 81.44,
-   "media": 76.09,
-   "mediana": 77,
-   "decil": 8,
-   "tendencia": "estavel"
+   "tendencia": "piorando"
   },
   {
    "sigla": "DPEN",
    "disciplina": "Direito Penal",
    "peso": 0,
-   "q": 40,
-   "a": 36,
-   "pct": 90,
-   "media": 84.19,
+   "q": 60,
+   "a": 53,
+   "pct": 88.33,
+   "media": 82.74,
    "mediana": 85,
    "decil": 8,
    "tendencia": null
@@ -1249,7 +1237,7 @@
    "q": 96,
    "a": 83,
    "pct": 86.45,
-   "media": 80.05,
+   "media": 80.03,
    "mediana": 81.2,
    "decil": 8,
    "tendencia": "melhorando"
@@ -1261,7 +1249,7 @@
    "q": 81,
    "a": 74,
    "pct": 91.35,
-   "media": 84.45,
+   "media": 84.44,
    "mediana": 86.3,
    "decil": 9,
    "tendencia": "estavel"
@@ -1273,8 +1261,20 @@
    "q": 98,
    "a": 91,
    "pct": 92.85,
-   "media": 85.49,
+   "media": 85.52,
    "mediana": 86.6,
+   "decil": 9,
+   "tendencia": "melhorando"
+  },
+  {
+   "sigla": "CTBGA",
+   "disciplina": "Contabilidade Geral e Avançada",
+   "peso": 0,
+   "q": 121,
+   "a": 102,
+   "pct": 84.29,
+   "media": 75.51,
+   "mediana": 76.3,
    "decil": 9,
    "tendencia": "melhorando"
   },
@@ -1285,17 +1285,17 @@
    "q": 45,
    "a": 42,
    "pct": 93.33,
-   "media": 79.55,
+   "media": 79.54,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 6950,
+  "total_min": 7220,
   "por_tipo": {
    "Teoria": 2780,
-   "Questões": 2370,
+   "Questões": 2640,
    "Mapeamento": 600,
    "Revisão": 600,
    "Teste": 360
@@ -1304,12 +1304,12 @@
   "aprofundamentos_min": 90,
   "disciplinas": [
    {
-    "sigla": "CTBGA",
-    "min": 1830
+    "sigla": "TINFO",
+    "min": 1950
    },
    {
-    "sigla": "TINFO",
-    "min": 1830
+    "sigla": "CTBGA",
+    "min": 1890
    },
    {
     "sigla": "AUD",
@@ -1336,16 +1336,16 @@
     "min": 210
    },
    {
+    "sigla": "DPEN",
+    "min": 210
+   },
+   {
     "sigla": "DCIV",
     "min": 180
    },
    {
     "sigla": "DEMP",
     "min": 150
-   },
-   {
-    "sigla": "DPEN",
-    "min": 120
    },
    {
     "sigla": "MATFI",
@@ -1358,11 +1358,11 @@
   "meus_dias_por_meta": 7,
   "mediana_dias_por_meta": 10.6,
   "dias_atraso": 0,
-  "decil_progresso": 4,
-  "meus_min_por_meta": 1535,
-  "mediana_min_por_meta": 920,
-  "minhas_q_por_meta": 178,
-  "mediana_q_por_meta": 260
+  "decil_progresso": 3,
+  "meus_min_por_meta": 1565,
+  "mediana_min_por_meta": 910,
+  "minhas_q_por_meta": 183,
+  "mediana_q_por_meta": 270
  },
  "fracos": [
   {
@@ -1371,7 +1371,7 @@
    "q": 24,
    "a": 18,
    "pct": 75,
-   "media": 81,
+   "media": 80.9,
    "link": null
   },
   {
@@ -1381,6 +1381,15 @@
    "a": 19,
    "pct": 76,
    "media": 80.9,
+   "link": null
+  },
+  {
+   "titulo": "[TI I] Modelagem Lógica",
+   "sigla": "TINFO",
+   "q": 21,
+   "a": 16,
+   "pct": 76.1,
+   "media": 78.2,
    "link": null
   },
   {
@@ -1407,7 +1416,7 @@
    "q": 24,
    "a": 20,
    "pct": 83.3,
-   "media": 83.7,
+   "media": 83.3,
    "link": null
   },
   {
@@ -1423,6 +1432,6 @@
  "dificeis_turma": [
   "Economia e Finanças Públicas",
   "TINFO",
-  "CTBGA"
+  "PORT"
  ]
 }

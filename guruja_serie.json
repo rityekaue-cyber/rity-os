@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-14T07:11:25Z",
+  "gerado_em": "2026-12-15T07:11:47Z",
   "mat": {
    "PORT": {
     "q": 107,
@@ -20,19 +20,14 @@
     "min": 980
    },
    "TINFO": {
-    "q": 127,
-    "a": 109,
-    "min": 1830
-   },
-   "CTBGA": {
-    "q": 97,
-    "a": 79,
-    "min": 1830
+    "q": 148,
+    "a": 125,
+    "min": 1950
    },
    "DPEN": {
-    "q": 40,
-    "a": 36,
-    "min": 120
+    "q": 60,
+    "a": 53,
+    "min": 210
    },
    "DTRIB": {
     "q": 96,
@@ -48,6 +43,11 @@
     "q": 98,
     "a": 91,
     "min": 270
+   },
+   "CTBGA": {
+    "q": 121,
+    "a": 102,
+    "min": 1890
    },
    "DEMP": {
     "q": 45,
@@ -67,14 +67,14 @@
   },
   "tipo": {
    "Teoria": 2780,
-   "Questões": 2370,
+   "Questões": 2640,
    "Mapeamento": 600,
    "Revisão": 600,
    "Teste": 360,
    "Reforços": 150,
    "Aprofundamentos": 90
   },
-  "atividades": 89
+  "atividades": 92
  },
  "dias": {
   "2026-11-12": {
@@ -718,6 +718,29 @@
    "atividades": 0,
    "mat": {},
    "tipo": {}
+  },
+  "2026-12-14": {
+   "atividades": 3,
+   "mat": {
+    "TINFO": {
+     "q": 21,
+     "a": 16,
+     "min": 120
+    },
+    "DPEN": {
+     "q": 20,
+     "a": 17,
+     "min": 90
+    },
+    "CTBGA": {
+     "q": 24,
+     "a": 23,
+     "min": 60
+    }
+   },
+   "tipo": {
+    "Questões": 270
+   }
   }
  }
 }
