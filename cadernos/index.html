@@ -28,9 +28,9 @@
   --border2:rgba(255,255,255,.22);
   --text:#f8fafc;
   --text2:#e2e8f0;
-  --text3:#c2ccd8;
-  --text4:#9fabbc;
-  --text5:#7e8ba0;
+  --text3:#d3dbe6;
+  --text4:#c9d2de;
+  --text5:#b9c5d5;
   --header-bg:#454f61;
   --header-border:rgba(255,255,255,.12);
   --input-bg:rgba(255,255,255,.10);
@@ -38,7 +38,7 @@
   --tab-active-bg:rgba(96,165,250,.24);
   --tab-active-border:#60a5fa;
   --tab-active-color:#a5d0fd;
-  --tab-inactive-color:#9fabbc;
+  --tab-inactive-color:#c9d2de;
   --scrollbar-bg:#454f61;
   --scrollbar-thumb:#42536e;
 }
@@ -4951,6 +4951,58 @@ function ModalNuvem({fechar}){
   );
 }
 
+function CEMapaMaterias(){
+  const[aberto,setAberto]=useState(true);
+  const tr=new Set(ceSemTratar().map(t=>t.id));
+  const rf=new Set(ceVencidos().map(t=>t.id));
+  const itens=ceItens().filter(t=>!t.dominado&&(tr.has(t.id)||rf.has(t.id)));
+  const norm=s=>String(s||'(sem assunto)').replace(/^Assunto:\s*/i,'').trim();
+  const g={};
+  itens.forEach(t=>{
+    const m=t.mat||'(sem matéria)';const a=norm(t.assunto);
+    g[m]=g[m]||{};const x=g[m][a]=g[m][a]||{tr:0,rf:0,com:0,sem:0,links:new Set()};
+    if(tr.has(t.id))x.tr++;if(rf.has(t.id))x.rf++;
+    const lk=ceCodLink(t.cod);if(lk){x.com++;x.links.add(lk);}else x.sem++;
+  });
+  const soma=(o,k)=>Object.values(o).reduce((s,x)=>s+x[k],0);
+  const mats=Object.entries(g).map(([m,as])=>({m,as,tr:soma(as,'tr'),rf:soma(as,'rf'),com:soma(as,'com'),sem:soma(as,'sem')}))
+    .sort((a,b)=>(b.tr+b.rf)-(a.tr+a.rf)||a.m.localeCompare(b.m));
+  const T=mats.reduce((s,x)=>s+x.tr,0),R=mats.reduce((s,x)=>s+x.rf,0),C=mats.reduce((s,x)=>s+x.com,0),S=mats.reduce((s,x)=>s+x.sem,0);
+  const chip=(txt,cor,bg)=><span style={{display:'inline-block',padding:'4px 9px',borderRadius:999,background:bg,color:cor,fontSize:14,fontWeight:700,whiteSpace:'nowrap'}}>{txt}</span>;
+  return(
+    <div style={{padding:'12px 14px',borderRadius:12,background:'#1e2a42',border:'1px solid #5b6b8c',marginBottom:12}}>
+      <div onClick={()=>setAberto(!aberto)} style={{display:'flex',alignItems:'center',justifyContent:'space-between',cursor:'pointer',gap:8}}>
+        <div style={{fontSize:16,fontWeight:700,color:'#ffe27a'}}>📋 Por matéria e assunto</div>
+        <div style={{fontSize:14,color:'#d6deeb'}}>{aberto?'recolher ▲':'abrir ▼'}</div>
+      </div>
+      <div style={{display:'flex',gap:6,flexWrap:'wrap',margin:'8px 0 4px'}}>
+        {chip('🧰 '+T+' tratar','#ffb36b','#2b2217')}{chip('🔁 '+R+' refazer','#ff9a9a','#2d1b1f')}{chip('🔗 '+C+' com link','#8cc8ff','#14263d')}{chip('📌 '+S+' sem link','#ffe27a','#2b2813')}
+      </div>
+      {aberto&&mats.length===0&&<div style={{fontSize:15,color:'#7ee8b0',marginTop:6}}>✅ Nada para tratar nem refazer agora.</div>}
+      {aberto&&mats.map(x=>(
+        <div key={x.m} style={{marginTop:12,paddingTop:10,borderTop:'1px solid #3b4a68'}}>
+          <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:8,flexWrap:'wrap'}}>
+            <div style={{fontSize:17,fontWeight:700,color:'#f8fafc'}}>{x.m}</div>
+            <div style={{fontSize:14,color:'#d6deeb'}}>🧰 {x.tr} · 🔁 {x.rf} · 🔗 {x.com} · 📌 {x.sem}</div>
+          </div>
+          {Object.entries(x.as).sort((a,b)=>(b[1].tr+b[1].rf)-(a[1].tr+a[1].rf)||a[0].localeCompare(b[0])).map(([a,y])=>(
+            <div key={a} style={{marginTop:8,padding:'8px 10px',borderRadius:10,background:'#172033',border:'1px solid #3b4a68'}}>
+              <div style={{fontSize:15,fontWeight:700,color:'#f8fafc',lineHeight:1.35}}>{a}</div>
+              <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:6,alignItems:'center'}}>
+                {y.tr>0&&chip('🧰 tratar '+y.tr,'#ffb36b','#2b2217')}
+                {y.rf>0&&chip('🔁 refazer '+y.rf,'#ff9a9a','#2d1b1f')}
+                {y.com>0&&chip('🔗 com link '+y.com,'#8cc8ff','#14263d')}
+                {y.sem>0&&chip('📌 sem link '+y.sem,'#ffe27a','#2b2813')}
+                {[...y.links].map((u,i)=><a key={i} href={u} target="_blank" rel="noreferrer" style={{fontSize:14,fontWeight:700,color:'#8cc8ff'}}>abrir{y.links.size>1?' '+(i+1):''}</a>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const NAV_ICONS={
   anotar:'M4 20l4-1 11-11-3-3L5 16l-1 4z M14 6l3 3',
   tratar:'M9 11l2 2 4-4 M4 5h16v14H4z',
@@ -5068,7 +5120,7 @@ function App(){
         {sub==='anotar'&&<CadernosErros onAddHoras={addHoras} onMudou={mud} onIrTratar={()=>setSub('tratar')}/>}
         {sub==='tratar'&&(nTratar>0?<CETratar onMudou={mud}/>:vazio('Nada para tratar.','Todo erro novo aparece aqui logo depois que você grava uma sessão com erros na aba Anotar. Tratar é: ler o comentário, escrever a regra e, quando o erro pede, criar o card.'))}
         {sub==='refazer'&&<CERefazer onAddHoras={addHoras} onMudou={mud}/>}
-        {sub==='fila'&&<CEFila onIrRevisao={irRevisao}/>}
+        {sub==='fila'&&<><CEMapaMaterias/><CEFila onIrRevisao={irRevisao}/></>}
         {sub==='semana'&&<CEFechamento/>}
         {sub==='revisao'&&<TabRevisao onSetTab={()=>irRity()} onConcluir={concluir} onRapido={setRapido} rapidoVer={rapidoVer} totalBlocos={feitos.length} tmSugestao={tmSugestao} tmIA={tmIA} onSyncHistorico={syncHistorico} onAddHoras={addHoras} ankiSugestoes={motor.anki.materias||[]} nlmSugestao={motor.nlm.top||null}/>}
         <div style={{height:96}}/>
