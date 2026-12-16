@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-15T07:11:47Z",
+  "gerado_em": "2026-12-16T07:11:26Z",
   "mat": {
    "PORT": {
     "q": 107,
@@ -14,15 +14,15 @@
     "a": 57,
     "min": 180
    },
+   "TINFO": {
+    "q": 148,
+    "a": 125,
+    "min": 2070
+   },
    "AUD": {
     "q": 50,
     "a": 46,
     "min": 980
-   },
-   "TINFO": {
-    "q": 148,
-    "a": 125,
-    "min": 1950
    },
    "DPEN": {
     "q": 60,
@@ -30,9 +30,9 @@
     "min": 210
    },
    "DTRIB": {
-    "q": 96,
-    "a": 83,
-    "min": 390
+    "q": 121,
+    "a": 106,
+    "min": 450
    },
    "DADM": {
     "q": 81,
@@ -45,9 +45,9 @@
     "min": 270
    },
    "CTBGA": {
-    "q": 121,
-    "a": 102,
-    "min": 1890
+    "q": 148,
+    "a": 125,
+    "min": 2010
    },
    "DEMP": {
     "q": 45,
@@ -62,19 +62,19 @@
    "MATFI": {
     "q": 0,
     "a": 0,
-    "min": 0
+    "min": 45
    }
   },
   "tipo": {
-   "Teoria": 2780,
-   "Questões": 2640,
+   "Teoria": 2900,
+   "Questões": 2820,
    "Mapeamento": 600,
    "Revisão": 600,
    "Teste": 360,
    "Reforços": 150,
-   "Aprofundamentos": 90
+   "Aprofundamentos": 135
   },
-  "atividades": 92
+  "atividades": 95
  },
  "dias": {
   "2026-11-12": {
@@ -740,6 +740,36 @@
    },
    "tipo": {
     "Questões": 270
+   }
+  },
+  "2026-12-15": {
+   "atividades": 3,
+   "mat": {
+    "TINFO": {
+     "q": 0,
+     "a": 0,
+     "min": 120
+    },
+    "DTRIB": {
+     "q": 25,
+     "a": 23,
+     "min": 60
+    },
+    "CTBGA": {
+     "q": 27,
+     "a": 23,
+     "min": 120
+    },
+    "MATFI": {
+     "q": 0,
+     "a": 0,
+     "min": 45
+    }
+   },
+   "tipo": {
+    "Teoria": 120,
+    "Questões": 180,
+    "Aprofundamentos": 45
    }
   }
  }
