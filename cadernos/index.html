@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#454f61"/>
+<meta name="application-name" content="Cadernos de erros"/>
+<meta name="apple-mobile-web-app-title" content="Cadernos"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<link rel="manifest" href="data:application/json,{%22name%22:%22Cadernos%20de%20erros%22,%22short_name%22:%22Cadernos%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%233a4556%22,%22theme_color%22:%22%23454f61%22,%22orientation%22:%22portrait%22}"/>
+<!-- Ícone Apple (inline SVG como data URI) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050a14'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-size='300'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3Ctext x='50%25' y='88%25' dominant-baseline='middle' text-anchor='middle' font-size='64' font-family='monospace' fill='%23fbbf24' font-weight='bold'%3ECADERNOS%3C/text%3E%3C/svg%3E"/>
+<title>Cadernos de erros</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+/* ── TEMA — azul-acinzentado médio (opção 3: meio-termo entre claro e escuro) ── */
+:root{
+  --bg:#3a4556;
+  --bg2:#454f61;
+  --bg3:#323b4a;
+  --card:#454f61;
+  --card2:#515c70;
+  --border:rgba(255,255,255,.14);
+  --border2:rgba(255,255,255,.22);
+  --text:#f8fafc;
+  --text2:#e2e8f0;
+  --text3:#c2ccd8;
+  --text4:#9fabbc;
+  --text5:#7e8ba0;
+  --header-bg:#454f61;
+  --header-border:rgba(255,255,255,.12);
+  --input-bg:rgba(255,255,255,.10);
+  --input-border:rgba(255,255,255,.26);
+  --tab-active-bg:rgba(96,165,250,.24);
+  --tab-active-border:#60a5fa;
+  --tab-active-color:#a5d0fd;
+  --tab-inactive-color:#9fabbc;
+  --scrollbar-bg:#454f61;
+  --scrollbar-thumb:#42536e;
+}
+
+/* ── TEMA CLARO — bege + azul claro ── */
+body.light{
+  --bg:#f7f2e6;
+  --bg2:#ffffff;
+  --bg3:#efe6d3;
+  --card:#ffffff;
+  --card2:#faf6ec;
+  --border:#e0d5ba;
+  --border2:#cbb98f;
+  --text:#1e2a3d;
+  --text2:#34455c;
+  --text3:#5c7089;
+  --text4:#8091a6;
+  --text5:#a3b0c0;
+  --header-bg:#ffffff;
+  --header-border:#e0d5ba;
+  --input-bg:#faf6ec;
+  --input-border:#cbb98f;
+  --tab-active-bg:rgba(59,130,246,.12);
+  --tab-active-border:#3b82f6;
+  --tab-active-color:#2563eb;
+  --tab-inactive-color:#8091a6;
+  --scrollbar-bg:#efe6d3;
+  --scrollbar-thumb:#cbb98f;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overscroll-behavior:none;
+  font-size:15px;
+  line-height:1.5;
+  transition:background .2s, color .2s;
+}
+
+::-webkit-scrollbar{width:4px;background:var(--scrollbar-bg)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:4px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+button:active{transform:scale(.97)}
+button{transition:background .15s,border-color .15s,color .15s;}
+textarea,input{-webkit-appearance:none;transition:border-color .15s;}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+
+/* ── MODO CLARO: overrides globais ── */
+body.light{
+  color-scheme: light;
+}
+body.light input, body.light textarea{
+  background:var(--input-bg)!important;
+  border-color:var(--input-border)!important;
+  color:var(--text)!important;
+}
+body.light button{color:inherit;}
+
+/* Cards e containers no modo claro */
+body.light #root > div > div:nth-child(2){
+  background:var(--bg)!important;
+}
+/* Override específico para modo claro em cards genéricos */
+body.light [data-card]{
+  background:var(--card)!important;
+  border-color:var(--border)!important;
+  color:var(--text)!important;
+}
+/* Header text no modo claro */
+body.light [data-mono]{
+  color:var(--text3)!important;
+}
+</style>
+<style id="theme-overrides">
+/* ─── LIGHT MODE COMPREHENSIVE OVERRIDES — bege + azul claro ─── */
+body.light {
+  background: #f7f2e6 !important;
+}
+
+/* All white/dark card backgrounds */
+body.light div[style*="background:'#454f61'"],
+body.light div[style*='background:"#454f61"'],
+body.light div[style*="background: #454f61"] {
+  background: #ffffff !important;
+  border-color: #e0d5ba !important;
+}
+body.light div[style*="background:'#3a4556'"] {
+  background: #f7f2e6 !important;
+}
+body.light div[style*="background:'rgba(148,163,184,.22)'"],
+body.light div[style*="background:'rgba(148,163,184,.25)'"],
+body.light div[style*="background:'rgba(148,163,184,.28)'"] {
+  background: #efe6d3 !important;
+}
+
+/* Text colors */
+body.light div[style*="color:'#f1f5f9'"],
+body.light span[style*="color:'#f1f5f9'"] {
+  color: #1e2a3d !important;
+}
+body.light div[style*="color:'#b4c0d1'"],
+body.light span[style*="color:'#b4c0d1'"] {
+  color: #34455c !important;
+}
+body.light div[style*="color:'#c2ccd8'"],
+body.light span[style*="color:'#c2ccd8'"] {
+  color: #5c7089 !important;
+}
+body.light div[style*="color:'#aab6c6'"],
+body.light span[style*="color:'#aab6c6'"] {
+  color: #5c7089 !important;
+}
+body.light div[style*="color:'#9fabbc'"],
+body.light span[style*="color:'#9fabbc'"] {
+  color: #34455c !important;
+}
+body.light div[style*="color:'#e8edf5'"],
+body.light span[style*="color:'#e8edf5'"] {
+  color: #1e2a3d !important;
+}
+body.light div[style*="color:'#c8d8f8'"],
+body.light span[style*="color:'#c8d8f8'"] {
+  color: #2563eb !important;
+}
+body.light div[style*="color:'#b8c0d0'"],
+body.light span[style*="color:'#b8c0d0'"] {
+  color: #34455c !important;
+}
+
+/* Borders */
+body.light div[style*="border:'1px solid rgba(255,255,255,.08)'"] {
+  border-color: #e0d5ba !important;
+}
+body.light div[style*="border:'1px solid rgba(255,255,255,.1)'"] {
+  border-color: #cbb98f !important;
+}
+
+/* Inputs */
+body.light input, body.light textarea, body.light select {
+  background: #faf6ec !important;
+  border-color: #cbb98f !important;
+  color: #1e2a3d !important;
+}
+body.light button[style*="background:'rgba(148,163,184,.22)'"] {
+  background: #efe6d3 !important;
+  color: #34455c !important;
+}
+
+/* Brancos translúcidos (pensados pra clarear fundo escuro) viram escuros translúcidos em modo claro */
+body.light div[style*="background:'rgba(255,255,255,.02)'"],
+body.light div[style*="background:'rgba(255,255,255,.03)'"],
+body.light div[style*="background:'rgba(255,255,255,.04)'"],
+body.light div[style*="background:'rgba(255,255,255,.05)'"],
+body.light div[style*="background:'rgba(255,255,255,.06)'"],
+body.light div[style*="background:'rgba(255,255,255,.07)'"],
+body.light div[style*="background:'rgba(255,255,255,.08)'"] {
+  background: rgba(30,42,61,.035) !important;
+}
+body.light div[style*="border:'1px solid rgba(255,255,255,.02)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.03)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.04)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.05)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.06)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.07)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.08)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.1)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.12)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.14)'"],
+body.light div[style*="border:'1px solid rgba(255,255,255,.2)'"] {
+  border-color: #e0d5ba !important;
+}
+body.light div[style*="borderTop:'1px solid rgba(255,255,255,.04)'"],
+body.light div[style*="borderTop:'1px solid rgba(255,255,255,.08)'"],
+body.light div[style*="borderTop:'1px solid rgba(255,255,255,.1)'"],
+body.light div[style*="borderBottom:'1px solid rgba(255,255,255,.04)'"],
+body.light div[style*="borderBottom:'1px solid rgba(255,255,255,.08)'"],
+body.light div[style*="borderBottom:'1px solid rgba(255,255,255,.1)'"] {
+  border-color: #e0d5ba !important;
+}
+
+/* ─── FONT SIZE GLOBAL INCREASE ─── */
+/* Increase base readability */
+div, span, p, button, input, textarea, label {
+  letter-spacing: 0.01em;
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script>
+// Suprimir aviso Babel
+const _w=console.warn;console.warn=(...a)=>{if(String(a[0]||'').includes('Babel'))return;_w(...a);};
+</script>
+<script type="text/babel">
+const{useState,useEffect,useRef,useMemo,useCallback}=React;
+let _syncSt='idle';
+
+const pad=n=>String(n).padStart(2,'0');
+
+const getDK=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+
+const SUPA_URL_LS='__supa_url__';
+
+const SUPA_KEY_LS='__supa_key__';
+
+let _sc=null;
+
+let _syncCBs=[];
+
+const canon=v=>{if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';return JSON.stringify(v);};
+
+const canonRaw=raw=>{try{return canon(JSON.parse(raw));}catch(e){return String(raw);}};
+
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length;};
+
+const SYNC_KEYS=['feitos','feitos_dt','fora_feitos','ciclo_volta','cicloNum','horas','horas_dia','dias_trabalho','historico_diario','rev_anki','rev_nlm','rev_caderno','rev_1h30','rev_topicos','anki_meta','dif_base_materias','criticos_manuais','edital_status','guruja_data','plano_semanal','urgentes_ia','ia_hist','theme_mode','ciclo_versao','ciclo_extras','rev_profunda_hist','decisao_cfg','mit','semana_cfg','ia_ajustes','ia_combinados','ia_briefing','ia_fechamentos','ia_dia','alvo_nota','cad_rot','anki_filtro','anki_filtro_hist','lacunas_semana','edital_rs_saiu','rev_sessoes','anki_dias','cad_dias','rev_assuntos','anki_migr','ce_hist','ce_prioridade','ce_mats_extra'];
+
+const SYNC_VOLATEIS=new Set(['ultimo_acesso','ce_rascunho']);
+
+const SYNC_LAYOUT=new Set(['feitos','feitos_dt','ciclo_volta','horas_dia','dias_trabalho']);
+
+const _mkClient=()=>{const{url,key}=Sync.getCfg();return window.supabase.createClient(url,key);};
+
+const _setBase=(k,c)=>{try{localStorage.setItem('__base_'+k,hsh(c));}catch(e){}};
+
+const Sync={
+  onStatus(fn){_syncCBs.push(fn);},
+  _emit(s){_syncSt=s;_syncCBs.forEach(fn=>fn(s));},
+  _changed:[],
+  isOk(){return _sc!==null;},
+  isConfigured(){return !!(localStorage.getItem(SUPA_URL_LS)&&localStorage.getItem(SUPA_KEY_LS));},
+  getCfg(){return{url:localStorage.getItem(SUPA_URL_LS)||'',key:localStorage.getItem(SUPA_KEY_LS)||''};},
+  saveCfg(url,key){localStorage.setItem(SUPA_URL_LS,url.trim());localStorage.setItem(SUPA_KEY_LS,key.trim());},
+  async init(){
+    if(!this.isConfigured())return false;
+    if(typeof window.supabase==='undefined'){this._emit('offline');return false;}
+    try{
+      _sc=_mkClient();
+      this._emit('syncing');
+      const{data,error}=await _sc.from('rity_os').select('key,value,updated_at');
+      if(error)throw error;
+      const cloudMap={};
+      (data||[]).forEach(r=>{cloudMap[r.key]=r;});
+      // Versão do plano: se ESTE aparelho já migrou (ex.: v46) e a nuvem ainda está numa versão antiga, a nuvem não pode
+      // sobrescrever a migração. Nesse caso este aparelho manda o estado novo para a nuvem.
+      const vn=x=>{const m=String(x==null?'':x).match(/v(\d+)/);return m?+m[1]:0;};
+      const cloudVer=cloudMap['ciclo_versao']?vn(cloudMap['ciclo_versao'].value):0;
+      const localVer=vn(localStorage.getItem('ciclo_versao'));
+      const PROT=new Set(localVer>cloudVer?['ciclo_versao','feitos','feitos_dt','cicloNum','ciclo_volta','horas_dia']:[]);
+      this._layoutChanged=false;this._changed=[];
+      const setL=(k,v)=>{
+        const cur=localStorage.getItem(k);
+        if(cur!==null&&canonRaw(cur)===canon(v))return;      // mesmo conteúdo (só a ordem das chaves muda): não mexe
+        localStorage.setItem(k,JSON.stringify(v));this._changed.push(k);
+        if(SYNC_LAYOUT.has(k))this._layoutChanged=true;
+      };
+      // Mescla por chave, em 3 vias: compara com a base da última sincronização deste aparelho.
+      //  · só a nuvem mudou → traz · só este aparelho mudou → sobe · os dois mudaram → vale o mais recente
+      const aEnviar=[];
+      (data||[]).forEach(r=>{
+        if(PROT.has(r.key)||SYNC_VOLATEIS.has(r.key))return;
+        try{
+          const cl=canon(r.value);
+          const localRaw=localStorage.getItem(r.key);
+          if(localRaw===null){setL(r.key,r.value);_setBase(r.key,cl);return;}
+          const lo=canonRaw(localRaw);
+          if(lo===cl){_setBase(r.key,cl);return;}
+          const b=localStorage.getItem('__base_'+r.key);
+          const cloudTs=r.updated_at?new Date(r.updated_at).getTime():0;
+          const localTs=parseInt(localStorage.getItem('__ts_'+r.key)||'0');
+          let usaNuvem;
+          if(b===null)usaNuvem=true;               // este aparelho nunca sincronizou essa chave: a nuvem vence (como sempre foi)
+          else if(hsh(lo)===b)usaNuvem=true;       // aqui não mudou desde a última sincronização
+          else if(hsh(cl)===b)usaNuvem=false;      // só aqui mudou (ex.: edição offline): sobe
+          else usaNuvem=cloudTs>=localTs;          // mudou nos dois lados: vale o mais recente
+          if(usaNuvem){setL(r.key,r.value);_setBase(r.key,cl);}else aEnviar.push(r.key);
+        }catch(e){}
+      });
+      for(const k of PROT){
+        try{
+          const raw=localStorage.getItem(k);
+          const val=raw!==null?JSON.parse(raw):(k==='horas_dia'?{}:k==='ciclo_volta'?[]:undefined);
+          if(val!==undefined){await _sc.from('rity_os').upsert({key:k,value:val,updated_at:new Date().toISOString()},{onConflict:'key'});_setBase(k,canon(val));}
+        }catch(e){}
+      }
+      // Empurra o que a nuvem não tem e o que só este aparelho mudou
+      const cloudKeys=new Set((data||[]).map(r=>r.key));
+      for(const k of [...SYNC_KEYS.filter(k=>!cloudKeys.has(k)),...aEnviar]){
+        const v=localStorage.getItem(k);
+        if(v!==null){try{const val=JSON.parse(v);await _sc.from('rity_os').upsert({key:k,value:val,updated_at:new Date().toISOString()},{onConflict:'key'});_setBase(k,canon(val));}catch(e){}}
+      }
+      this._emit('ok');
+      return true;
+    }catch(e){console.warn('Sync:',e.message);_sc=null;this._emit('error');return false;}
+  },
+  push(k,v){
+    if(!_sc||SYNC_VOLATEIS.has(k))return;
+    _sc.from('rity_os').upsert({key:k,value:v,updated_at:new Date().toISOString()},{onConflict:'key'})
+      .then(({error})=>{if(!error){_setBase(k,canon(v));this._emit('ok');}else this._emit('error');})
+      .catch(()=>this._emit('error'));
+    this._emit('syncing');
+  },
+  // ── Diagnóstico e ferramentas manuais (aba ⚙️ → ☁️ Nuvem) ──
+  async compare(){
+    if(typeof window.supabase==='undefined')throw new Error('biblioteca do Supabase não carregou (sem internet?)');
+    const cli=_sc||_mkClient();
+    const{data,error}=await cli.from('rity_os').select('key,value,updated_at');
+    if(error)throw error;
+    const cm={};(data||[]).forEach(r=>{cm[r.key]=r;});
+    const keys=[...new Set([...Object.keys(cm),...SYNC_KEYS.filter(k=>localStorage.getItem(k)!==null)])].filter(k=>!SYNC_VOLATEIS.has(k)).sort();
+    return keys.map(k=>{
+      const lr=localStorage.getItem(k);const c=cm[k];
+      const st=lr===null?'só na nuvem':!c?'só aqui':(canonRaw(lr)===canon(c.value)?'igual':'diferente');
+      return{key:k,st,tam:lr?lr.length:0,tamNuvem:c?JSON.stringify(c.value).length:0,em:c&&c.updated_at};
+    });
+  },
+  async forcarEnvio(){
+    const cli=_sc||_mkClient();let n=0;
+    const{data}=await cli.from('rity_os').select('key');
+    const ks=new Set([...SYNC_KEYS,...(data||[]).map(r=>r.key)]);
+    for(const k of ks){
+      if(SYNC_VOLATEIS.has(k))continue;const v=localStorage.getItem(k);if(v===null)continue;
+      try{const val=JSON.parse(v);const{error}=await cli.from('rity_os').upsert({key:k,value:val,updated_at:new Date().toISOString()},{onConflict:'key'});if(!error){_setBase(k,canon(val));n++;}}catch(e){}
+    }
+    return n;
+  },
+  async forcarTrazer(){
+    const cli=_sc||_mkClient();
+    const{data,error}=await cli.from('rity_os').select('key,value');
+    if(error)throw error;let n=0;
+    (data||[]).forEach(r=>{if(SYNC_VOLATEIS.has(r.key))return;try{localStorage.setItem(r.key,JSON.stringify(r.value));_setBase(r.key,canon(r.value));n++;}catch(e){}});
+    return n;
+  }
+};
+
+const lsGet=(k,def=null)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):def;}catch{return def;}};
+
+const lsSet=(k,v)=>{
+  try{localStorage.setItem(k,JSON.stringify(v));localStorage.setItem('__ts_'+k,String(Date.now()));}catch{}
+  Sync.push(k,v); // sync em background, não bloqueia
+};
+
+const EDITAL={
+  // SEFAZ-RS — FCC — Auditor-Fiscal da Receita Estadual — PRÉ-EDITAL (sem data de prova).
+  // Matérias = os programas do planejamento "Consolidar a base" do Guruja (lidos pelo conector em 12/11/2026).
+  // Tópicos das matérias novas = árvore de assuntos de cada programa no Guruja. Distribuição de questões = provisória (edital de 2018, 260 questões).
+  // bloco 'especificos' = núcleo fiscal (Contabilidade, Auditoria, Dir. Tributário, Legislação Tributária Estadual) · 'gerais' = base.
+  '_meta':{concurso:'SEFAZ-RS',cargo:'Auditor-Fiscal da Receita Estadual (AFRE)',banca:'FCC',prova:'a definir',
+    nota:{tipo:'a definir',media:null,desvio:null,corte:null,gerais:{questoes:120,peso:1},especificos:{questoes:140,peso:1}}},
+
+  // ── NÚCLEO FISCAL ───────────────────────────────────────────────────────
+  'Contabilidade Geral':{bloco:'especificos',
+    top:[
+      {t:'Conceito, objeto, finalidade, técnicas contábeis e equação patrimonial',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Contabilidade básica: atos e fatos, escrituração, plano de contas, balancete, CPC 00',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Regimes contábeis e apuração do resultado',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Demonstrações contábeis (BP, DRE, DLPA, DFC, DVA, DRA, DMPL, consolidadas)',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Ativo: disponibilidades, contas a receber, investimentos, imobilizado, intangível, depreciação, impairment',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Passivo exigível: fornecedores, empréstimos, folha, tributos sobre o lucro, provisões',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Estoques e operações com mercadorias (PEPS, UEPS, média; ICMS, IPI, PIS/Cofins)',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Patrimônio líquido: capital, reservas, ações em tesouraria, ajuste de avaliação patrimonial',p:11.1,acerto:null,status:'diagnostico'},
+      {t:'Outros CPCs (12, 15, 02, 47, 46, 23)',p:11.1,acerto:null,status:'diagnostico'},
+    ]},
+  'Auditoria':{bloco:'especificos',
+    top:[
+      {t:'Objetivos gerais do auditor e NBC TA 200',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Normas profissionais: ética, independência e controle de qualidade',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Materialidade, relevância e risco',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Evidência, testes e procedimentos de auditoria',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Planejamento, documentação e papéis de trabalho',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Amostragem em auditoria',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Fraude e erro',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Controle interno da entidade auditada',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Estimativas, continuidade, eventos subsequentes e partes relacionadas',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Opinião do auditor: relatórios e pareceres',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Auditoria interna e perícia contábil',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Auditoria fiscal: SPED, EFD, NF-e e Ajustes SINIEF',p:8.3,acerto:null,status:'diagnostico'},
+    ]},
+  'Dir. Tributário':{bloco:'especificos',
+    top:[
+      {t:'Conceito, classificação, natureza jurídica e espécies de tributos',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Limitações ao poder de tributar: princípios e imunidades',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Competência tributária',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Legislação tributária (arts. 96 a 112 do CTN)',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Obrigação tributária (arts. 113 a 138 do CTN)',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Crédito tributário (arts. 139 a 193 do CTN)',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Administração tributária (arts. 194 a 208 do CTN)',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Impostos federais, estaduais e municipais',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Repartição constitucional de receitas tributárias',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Processo tributário e execução fiscal (Lei 6.830)',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Leis complementares: LC 24, LC 87 (Kandir), LC 123, LC 116 e LC 160',p:8.3,acerto:null,status:'diagnostico'},
+      {t:'Jurisprudência dos tribunais superiores',p:8.3,acerto:null,status:'diagnostico'},
+    ]},
+  'Legislação Tributária Estadual':{bloco:'especificos',
+    top:[
+      {t:'ICMS: fato gerador e hipóteses de não incidência',p:16.7,acerto:null,status:'diagnostico'},
+      {t:'ICMS: alíquotas, base de cálculo e valor a pagar',p:16.7,acerto:null,status:'diagnostico'},
+      {t:'ICMS: não cumulatividade (crédito, estorno, transferência)',p:16.7,acerto:null,status:'diagnostico'},
+      {t:'ICMS: sujeito passivo e local da operação',p:16.7,acerto:null,status:'diagnostico'},
+      {t:'ICMS: substituição tributária',p:16.7,acerto:null,status:'diagnostico'},
+      {t:'Legislação específica do RS (a definir pelo edital)',p:16.7,acerto:null,status:'diagnostico'},
+    ]},
+
+  // ── BASE ────────────────────────────────────────────────────────────────
+  'Tecnologia da Informação':{bloco:'gerais',
+    top:[
+      {t:'Conceitos iniciais de banco de dados e arquitetura ANSI/SPARC',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Projeto e modelagem de dados: MER, modelo relacional e normalização',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'SGBD: propriedades, transações (ACID), visões e triggers',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Linguagem SQL (DDL, DML, DQL, DCL, DTL e procedimentos)',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Bancos dimensionais: BI, Data Warehouse, OLAP, mineração de dados, Big Data',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Outros modelos: NoSQL, orientado a objetos, distribuídos',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Administração, segurança, otimização e recuperação de banco de dados',p:14.3,acerto:null,status:'diagnostico'},
+    ]},
+  'Português':{bloco:'gerais',
+    top:[
+      {t:'Interpretação Textual',p:28.0,acerto:64,status:'carro-chefe'},
+      {t:'Semântica, Tipos de Discurso e Tipologia/Gênero Textual',p:14.6,acerto:64,status:'carro-chefe'},
+      {t:'Ortografia e Formação/Estrutura das Palavras',p:5.6,acerto:64,status:'carro-chefe'},
+      {t:'Coesão e Coerência, Reescrita',p:4.9,acerto:72,status:'manutencao-plus'},
+      {t:'Verbo, Conjunção e Vozes Verbais',p:5.0,acerto:70,status:'manutencao-plus'},
+      {t:'Regência, Crase e Concordância',p:5.6,acerto:79,status:'manutencao'},
+      {t:'Sintaxe (frase, oração, período, termos)',p:7.1,acerto:80,status:'manutencao'},
+      {t:'Morfologia',p:14.6,acerto:83,status:'manutencao'},
+      {t:'Pontuação e Linguagem',p:5.4,acerto:85,status:'manutencao'},
+    ]},
+  'Raciocínio Lógico':{bloco:'gerais',
+    top:[
+      {t:'Proposições: definição, reconhecimento e princípios lógicos',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Operadores lógicos, tabela-verdade, tautologia e contradição',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Equivalências lógicas e negação de proposições',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Lógica de argumentação, diagramas lógicos e quantificadores',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Raciocínio crítico: falácias, indução e abdução',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Tópicos de Matemática: conjuntos, PA e PG, porcentagem, proporcionalidade, equações, matrizes',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Problemas lógicos: sequências, calendários, orientação, parentesco',p:14.3,acerto:null,status:'diagnostico'},
+    ]},
+  'Dir. Constitucional':{bloco:'gerais',
+    top:[
+      {t:'Organização do Estado (arts. 18-43 CF)',p:22.3,acerto:83,status:'manutencao'},
+      {t:'Organização dos Poderes (arts. 44-135 CF)',p:20.9,acerto:81,status:'manutencao'},
+      {t:'Tributação e Orçamento (arts. 145-169 CF)',p:14.7,acerto:83,status:'manutencao'},
+      {t:'Direitos e Garantias Fundamentais',p:14.2,acerto:83,status:'manutencao'},
+      {t:'Controle de Constitucionalidade',p:5.0,acerto:80,status:'manutencao'},
+      {t:'Intervenção Federal/Estadual',p:3.0,acerto:69,status:'ponto-fraco'},
+      {t:'Poder Judiciário',p:5.0,acerto:69,status:'ponto-fraco'},
+      {t:'Funções Essenciais (MP/Defensoria)',p:3.0,acerto:92,status:'manutencao'},
+    ]},
+  'Dir. Administrativo':{bloco:'gerais',
+    top:[
+      {t:'LGPD (Lei 13.709/18) e LAI (Lei 12.527/11)',p:5,acerto:null,status:'nivelamento'},
+      {t:'Regime Jurídico, Princípios, Poderes e Deveres',p:15,acerto:93,status:'manutencao'},
+      {t:'Licitações e Contratos (Lei 14.133/21)',p:15,acerto:85,status:'manutencao'},
+      {t:'Improbidade Administrativa (Lei 8.429/92)',p:10,acerto:85,status:'manutencao'},
+      {t:'Controle da Administração + Lei 12.846/13',p:10,acerto:100,status:'manutencao'},
+      {t:'Organização Administrativa',p:10,acerto:93,status:'manutencao'},
+      {t:'Atos Administrativos',p:8,acerto:89,status:'manutencao'},
+      {t:'Responsabilidade Civil do Estado',p:8,acerto:85,status:'manutencao'},
+      {t:'Serviços Públicos / Concessões / PPP',p:8,acerto:80,status:'manutencao'},
+      {t:'Terceiro Setor',p:5,acerto:81,status:'manutencao'},
+      {t:'Agentes Públicos / Servidores',p:5,acerto:83,status:'manutencao'},
+      {t:'Intervenção na Propriedade / Bens Públicos',p:4,acerto:75,status:'manutencao'},
+      {t:'Processo Administrativo (Lei 9.784/99)',p:2,acerto:89,status:'manutencao'},
+    ]},
+  'Dir. Civil':{bloco:'gerais',
+    top:[
+      {t:'Fatos e Negócios Jurídicos',p:9,acerto:89,status:'manutencao'},
+      {t:'LINDB',p:7,acerto:93,status:'manutencao'},
+      {t:'Pessoas Naturais e Jurídicas',p:7,acerto:89,status:'manutencao'},
+      {t:'Bens',p:5,acerto:92,status:'manutencao'},
+      {t:'Obrigações — Parte 1',p:6,acerto:70,status:'ponto-fraco'},
+      {t:'Obrigações — Parte 2',p:5,acerto:89,status:'manutencao'},
+      {t:'Contratos em Geral',p:6,acerto:69,status:'ponto-fraco'},
+      {t:'Espécies de Contratos Pt1',p:5,acerto:69,status:'ponto-fraco'},
+      {t:'Espécies de Contratos Pt2',p:5,acerto:72,status:'manutencao'},
+      {t:'Responsabilidade Civil',p:6,acerto:85,status:'manutencao'},
+      {t:'Direito das Coisas',p:5,acerto:77,status:'manutencao'},
+    ]},
+  'Dir. Penal':{bloco:'gerais',
+    top:[
+      {t:'Princípios da legalidade e da anterioridade',p:8,acerto:null,status:'nivelamento'},
+      {t:'Crimes contra a Fé Pública (falsidade de títulos e documental)',p:20,acerto:null,status:'nivelamento'},
+      {t:'Crimes contra a Administração Pública (arts. 312 a 337-A CP)',p:35,acerto:null,status:'nivelamento'},
+      {t:'Crimes contra as Finanças Públicas (arts. 359-A a 359-H CP)',p:12,acerto:null,status:'nivelamento'},
+      {t:'Lei 8.137/1990 — crimes contra a ordem tributária',p:15,acerto:null,status:'nivelamento'},
+      {t:'Lei 13.869/2019 — abuso de autoridade',p:10,acerto:null,status:'nivelamento'},
+    ]},
+  'Direito Empresarial (Comercial)':{bloco:'gerais',
+    top:[
+      {t:'Conceito, autonomia, fontes e princípios',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Empresário e estabelecimento (arts. 966 a 980 e 1.142 a 1.149 do CC)',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Institutos complementares: registro, nome empresarial, prepostos e escrituração',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Sociedades não personificadas e sociedade simples',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Sociedade limitada',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Sociedade anônima (Lei 6.404/1976)',p:14.3,acerto:null,status:'diagnostico'},
+      {t:'Operações societárias, coligadas e desconsideração da personalidade jurídica',p:14.3,acerto:null,status:'diagnostico'},
+    ]},
+
+};
+
+const EDITAL_MATS=Object.keys(EDITAL).filter(k=>k!=='_meta');
+
+const MATS_EXTRA=['Dir. Previdenciário'];
+
+const TOPICOS_EXTRA={
+  'Dir. Previdenciário':[
+    'Seguridade Social: conceito, organização e princípios (arts. 194 e 195 da CF)',
+    'Custeio da Seguridade Social: contribuições sociais e fontes de financiamento',
+    'RGPS: segurados obrigatórios e facultativo',
+    'RGPS: dependentes, filiação e inscrição',
+    'Carência, qualidade de segurado e período de graça',
+    'Salário de contribuição e salário de benefício',
+    'Aposentadorias do RGPS (idade, tempo de contribuição, especial, incapacidade permanente)',
+    'Auxílio por incapacidade temporária, salário-maternidade, salário-família e auxílio-acidente',
+    'Pensão por morte e auxílio-reclusão',
+    'Acidente do trabalho e doenças ocupacionais',
+    'Contagem recíproca e justificação administrativa',
+    'Reforma da Previdência (EC 103/2019) e regras de transição',
+    'RPPS: normas gerais (art. 40 da CF e Lei 9.717/1998)',
+    'Previdência complementar (LC 108/2001 e LC 109/2001)',
+    'Assistência social (LOAS) e saúde (arts. 196 a 200 da CF)',
+    'Lei 8.213/1991: plano de benefícios',
+    'Lei 8.212/1991: plano de custeio',
+    'Prescrição, decadência e processo administrativo previdenciário',
+  ]};
+
+const dkDeData=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+const dataDeDk=dk=>{const[a,b,c]=String(dk).split('-').map(Number);return new Date(a,(b||1)-1,c||1);};
+
+const somaDias=(dk,n)=>{const d=dataDeDk(dk);d.setDate(d.getDate()+n);return dkDeData(d);};
+
+const dkDe=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+const semanaChave=(d)=>{const x=new Date(d||Date.now());x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkDe(x);};
+
+const diaDK=(offset)=>{const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()+offset);return dkDe(x);};
+
+function matDaDisciplina(d){
+  const s=String(d||'');
+  const tabela=[[/Legisla[çc][ãa]o Tribut[áa]ria Estadual|ICMS/i,'Legislação Tributária Estadual'],[/Cont[áa]bil/i,'Contabilidade Geral'],[/Auditoria/i,'Auditoria'],[/Tribut/i,'Dir. Tributário'],
+    [/Inform[áa]tica|Tecnologia/i,'Tecnologia da Informação'],[/Portugu/i,'Português'],[/Racioc/i,'Raciocínio Lógico'],[/Constitu/i,'Dir. Constitucional'],[/Administrativ/i,'Dir. Administrativo'],
+    [/Civil/i,'Dir. Civil'],[/Penal/i,'Dir. Penal'],[/Empresar|Comercial/i,'Direito Empresarial (Comercial)'],[/Financeiro|AFO|Or[çc]ament/i,'Dir. Financeiro / AFO']];
+  for(const[re,m] of tabela)if(re.test(s))return m;
+  return s||'Outras';
+}
+
+function matDaSigla(sig,disc){return (typeof GURUJA_SIGLA_APP!=='undefined'&&GURUJA_SIGLA_APP[sig])||matDaDisciplina(disc);}
+
+const CAUSAS_ERRO=[
+  {id:'nao_sabia',ic:'📚',l:'Não sabia (conteúdo)',cor:'#f87171',rem:'voltar na teoria do ponto e criar card.'},
+  {id:'pegadinha',ic:'🔎',l:'Pegadinha / letra de lei',cor:'#fb923c',rem:'card de lei seca com a palavra exata (artigo, prazo, exceção).'},
+  {id:'interpretacao',ic:'🧠',l:'Interpretação do enunciado',cor:'#fbbf24',rem:'treinar a leitura do comando: sublinhar “exceto”, “incorreta”, “somente”.'},
+  {id:'desatencao',ic:'⚡',l:'Desatenção / chute',cor:'#60a5fa',rem:'ritmo e marcação: reler enunciado e alternativa antes de marcar.'}
+];
+
+const INTERVALOS_REV=[1,7,30];
+
+const parseDK=dk=>{const m=String(dk||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null;};
+
+const difDias=(a,b)=>{const x=parseDK(a),y=parseDK(b);if(!x||!y)return 0;return Math.round((y-x)/86400000);};
+
+const fmtDM=dk=>{const d=parseDK(dk);return d?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`:'';};
+
+const dkDoReg=r=>(r&&(r.dia||(r.dt?dkDe(new Date(r.dt)):'')))||'';
+
+function totalCausas(c){return c?CAUSAS_ERRO.reduce((s,x)=>s+(parseInt(c[x.id])||0),0):0;}
+
+function causaDominanteDe(c){if(!c||!totalCausas(c))return null;return CAUSAS_ERRO.map(x=>({id:x.id,n:parseInt(c[x.id])||0})).sort((a,b)=>b.n-a.n)[0].id;}
+
+function addSessao(s,onAddHoras){
+  const agora=Date.now(),dia=getDK();
+  const q=Math.max(0,parseInt(s.q)||0),a=Math.max(0,Math.min(q,parseInt(s.a)||0)),min=Math.max(0,parseInt(s.min)||0);
+  const id=s.id||`${dia}_rs_${s.area}_${agora}`;
+  const reg={id,dt:agora,dia,area:s.area,mat:s.mat||'',assunto:s.assunto||'',q,a,min,causas:s.causas||null,cards:parseInt(s.cards)||0,cardsErro:parseInt(s.cardsErro)||0,obs:s.obs||''};
+  lsSet('rev_sessoes',[...lsGet('rev_sessoes',[]),reg].slice(-500));
+  if(!s.semHist&&s.mat&&(q>0||min>0)){
+    lsSet('historico_diario',[...lsGet('historico_diario',[]),{id,materia:s.mat,assunto:s.assunto||`Revisão — ${s.area}`,tempo:String(min),questoes:q?String(q):'',acertei:q?String(a):'',dificuldade:0,obs:s.obs||`Registro rápido (${s.area})`,dia,dt:agora,origem:'rev_'+s.area}].sort((x,y)=>(x.dt||0)-(y.dt||0)));
+    if(min>0&&!s.semHoras){const e={mat:s.mat,min,dt:agora,rid:id};if(onAddHoras)onAddHoras(e);else lsSet('horas',[...lsGet('horas',[]),e]);}
+  }else if(min>0&&!s.semHoras){
+    const e={mat:s.rotuloHoras||s.mat||'Revisão',min,dt:agora};if(onAddHoras)onAddHoras(e);else lsSet('horas',[...lsGet('horas',[]),e]);
+  }
+  return reg;
+}
+
+function statusProxItem(t,hoje){
+  if(t.dominado&&t.reteste&&!t.retestado){const d=difDias(hoje,t.reteste);return d<=0?{txt:'🧪 reteste D+30 hoje',cor:'#60a5fa',venc:true}:{txt:`🧪 reteste em ${d}d`,cor:'#94a3b8',venc:false};}
+  if(!t.prox)return{txt:'sem agenda — faça uma tentativa',cor:'#94a3b8',venc:false};
+  const d=difDias(hoje,t.prox);
+  if(d<0)return{txt:`🔁 atrasado ${-d}d`,cor:'#f87171',venc:true};
+  if(d===0)return{txt:'🔁 volta hoje',cor:'#f87171',venc:true};
+  return{txt:`volta em ${d}d (${fmtDM(t.prox)})`,cor:'#94a3b8',venc:false};
+}
+
+function assuntosSugeridos(mat){
+  const m=new Map();
+  const add=t=>{t=String(t||'').trim();if(t&&t.length<110&&!/^Revisão —|^Caderno de erros/.test(t)&&!m.has(t))m.set(t,1);};
+  lsGet('rev_caderno',[]).forEach(t=>{if(t&&t.mat===mat)add(t.assunto);});
+  try{const sn=snapGuruja();((sn&&sn.fracos)||[]).forEach(f=>{if(matDaSigla(f.sigla,f.disciplina)===mat)add(f.titulo);});}catch(e){}
+  lsGet('historico_diario',[]).slice(-250).reverse().forEach(r=>{if(r&&r.materia===mat)add(r.assunto);});
+  try{PLANO_RAW.forEach(l=>{if(l[1]===mat)add(l[2]);});}catch(e){}
+  try{((EDITAL[mat]&&EDITAL[mat].top)||[]).forEach(x=>add(x.t));}catch(e){}
+  try{(TOPICOS_EXTRA[mat]||[]).forEach(add);}catch(e){}
+  return [...m.keys()].slice(0,60);
+}
+
+function AssuntoInput({mat,value,onChange,placeholder,style}){
+  const id='dl_'+String(mat||'x').replace(/\W/g,'');
+  const op=mat?assuntosSugeridos(mat):[];
+  return(<React.Fragment><input list={id} value={value||''} onChange={e=>onChange(e.target.value)} placeholder={placeholder||'assunto (ex: LRF arts. 15 a 24)'} style={style}/><datalist id={id}>{op.map(o=><option key={o} value={o}/>)}</datalist></React.Fragment>);
+}
+
+const limpaAssunto=a=>{const t=String(a||'').replace(/^Reforço( nº \d+)?\s*[—-]\s*/,'').replace(/\.\s*$/,'').trim();return /^Revisão —|^Caderno de erros/.test(t)?'':t;};
+
+const chaveAssunto=(mat,ass)=>{const n=String(ass||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();return n?`${mat}|${n}`:'';};
+
+function sessoesQuestoesTodas(){ // historico_diario + rev_sessoes, sem contar duas vezes; com a causa dos erros
+  const cs={};lsGet('rev_sessoes',[]).forEach(s=>{if(s&&s.causas)cs[s.id]=s.causas;});
+  const m=new Map();
+  lsGet('historico_diario',[]).forEach(r=>{
+    if(!r)return;const q=parseInt(r.questoes)||0;if(q<=0||r.origem==='guruja_simulado')return;
+    const id=r.id||('h'+(r.dt||Math.random()));
+    m.set(id,{id,dia:dkDoReg(r),dt:r.dt||0,mat:r.materia||'',assunto:r.assunto||'',q,a:Math.min(q,parseInt(r.acertei)||0),causas:cs[id]||null});
+  });
+  lsGet('rev_sessoes',[]).forEach(s=>{if(!s||!(s.q>0)||m.has(s.id))return;m.set(s.id,{id:s.id,dia:s.dia||'',dt:s.dt||0,mat:s.mat||'',assunto:s.assunto||'',q:s.q,a:Math.min(s.q,s.a||0),causas:s.causas||null});});
+  return [...m.values()];
+}
+
+function calcAssuntosFracos(){
+  const hoje=getDK();const fora=lsGet('rev_assuntos',{});const ini60=diaDK(-60),ini30=diaDK(-30);
+  const grupos=new Map();let semQ=0;
+  sessoesQuestoesTodas().forEach(s=>{
+    if(!s.mat||!s.dia||!EDITAL_MATS.includes(s.mat))return;
+    const ass=limpaAssunto(s.assunto);const k=chaveAssunto(s.mat,ass);
+    if(!k){if(s.dia>=ini30)semQ+=s.q;return;}
+    const g=grupos.get(k)||{k,mat:s.mat,assunto:ass,dt:0,sess:[]};
+    if((s.dt||0)>=g.dt){g.dt=s.dt||0;g.assunto=ass;}
+    g.sess.push(s);grupos.set(k,g);
+  });
+  const lista=[],dominados=[];let ocultos=0;
+  grupos.forEach(g=>{
+    const porDia={};g.sess.forEach(s=>{const o=porDia[s.dia]=porDia[s.dia]||{dk:s.dia,q:0,a:0};o.q+=s.q;o.a+=s.a;});
+    const dias=Object.values(porDia).sort((x,y)=>x.dk.localeCompare(y.dk));
+    const rec=dias.filter(d=>d.dk>=ini60);
+    const q=rec.reduce((t,d)=>t+d.q,0),a=rec.reduce((t,d)=>t+d.a,0);
+    const rod=dias.filter(d=>d.q>=5);
+    let seq=0,falhas=0,domEm=null,ruim=false;
+    rod.forEach(r=>{if(r.a/r.q>=0.8){seq++;falhas=0;if(seq>=2&&!domEm)domEm=r.dk;}else{seq=0;falhas++;domEm=null;ruim=true;}});
+    if(domEm){if(domEm>=ini30)dominados.push({k:g.k,mat:g.mat,assunto:g.assunto,domEm});return;}
+    if(q<5)return;
+    const pct=Math.round(a/q*100);
+    if(!(pct<80||ruim))return;
+    const ult=dias[dias.length-1].dk,ultRod=rod.length?rod[rod.length-1].dk:null;
+    if(fora[g.k]&&!(falhas>0&&ultRod&&ultRod>fora[g.k])){ocultos++;return;}
+    const ult2=rod.slice(-2);const q2=ult2.reduce((t,d)=>t+d.q,0),a2=ult2.reduce((t,d)=>t+d.a,0);
+    const pctRef=q2>0?Math.round(a2/q2*100):pct;
+    let prox;if(!ultRod)prox=somaDias(ult,1);else if(seq===0)prox=somaDias(ultRod,1);else prox=somaDias(ultRod,3);
+    const causas={};let ct=0;g.sess.forEach(s=>{if(s.causas&&s.dia>=ini60)CAUSAS_ERRO.forEach(c=>{const n=parseInt(s.causas[c.id])||0;if(n){causas[c.id]=(causas[c.id]||0)+n;ct+=n;}});});
+    const domId=ct>0?Object.entries(causas).sort((x,y)=>y[1]-x[1])[0][0]:null;
+    const diasSem=difDias(ult,hoje);const venc=prox<=hoje;
+    lista.push({k:g.k,mat:g.mat,assunto:g.assunto,q,a,pct,pctRef,ult,ultRod,diasSem,seq,falhas,rod:rod.length,causas,ct,dom:domId?CAUSAS_ERRO.find(c=>c.id===domId):null,prox,venc,guruja:false,
+      score:((100-pctRef)+Math.min(diasSem,14)*1.2+(falhas>=2?12:0)+(venc?18:0))*Math.min(1,0.6+0.4*q/20)});
+  });
+  try{const sn=snapGuruja();((sn&&sn.fracos)||[]).forEach(f=>{
+    try{
+      const pct=parseFloat(f.pct);if(!(pct<80)||!((f.q||0)>=5))return;
+      const mat=matDaSigla(f.sigla,f.disciplina);if(!mat||!EDITAL_MATS.includes(mat))return;
+      const ass=limpaAssunto(f.titulo);const k=chaveAssunto(mat,ass);if(!k||grupos.has(k)||fora[k])return;
+      for(const k2 of grupos.keys()){if(assuntosParecidos(k,k2))return;}
+      lista.push({k,mat,assunto:ass,q:f.q,a:f.a||0,pct:Math.round(pct),pctRef:Math.round(pct),ult:null,ultRod:null,diasSem:null,seq:0,falhas:0,rod:0,causas:{},ct:0,dom:null,prox:hoje,venc:true,guruja:true,
+        score:(100-pct)+7*1.2+18});
+    }catch(e){}
+  });}catch(e){}
+  lista.sort((x,y)=>y.score-x.score);
+  return{lista,dominados:dominados.sort((x,y)=>y.domEm.localeCompare(x.domEm)),semQ,ocultos};
+}
+
+const _STOP=new Set(['de','da','do','das','dos','ao','aos','a','o','as','os','e','em','no','na','nos','nas','para','por']);
+
+const _toks=k=>new Set(String(k.split('|')[1]||'').split(' ').filter(t=>t&&!_STOP.has(t)));
+
+function assuntosParecidos(k1,k2){ // mesma matéria e 70%+ das palavras em comum (ex.: “Limitações ao Poder de Tributar” × “Limitações Constitucionais ao Poder de Tributar”)
+  if(k1.split('|')[0]!==k2.split('|')[0])return false;
+  const a=_toks(k1),b=_toks(k2);if(!a.size||!b.size)return false;
+  let c=0;a.forEach(t=>{if(b.has(t))c++;});return c/Math.max(a.size,b.size)>=0.7;
+}
+
+const CE_LENTA=240;
+
+const CE_CERTEZA=[{id:'certeza',ic:'😎',l:'certeza'},{id:'duvida',ic:'🤔',l:'dúvida'},{id:'chute',ic:'🎲',l:'chute'}];
+
+const ceLinha=(mat='',assunto='')=>({id:Date.now()+Math.random(),mat,assunto,res:'',cert:'',causa:'',regra:'',cod:'',t:null});
+
+const ceNovo=()=>({rows:Array.from({length:10},()=>ceLinha()),ini:0,acum:0,rodando:false,marc:0});
+
+const ceFmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;const p=n=>String(n).padStart(2,'0');return h>0?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`;};
+
+const ceFragil=r=>r.res==='ok'&&(r.cert==='duvida'||r.cert==='chute');
+
+const ceVaiCaderno=r=>r.res==='erro'||ceFragil(r);
+
+const ceCodLink=c=>{const t=String(c||'').trim();return /^https?:\/\//i.test(t)?t:(/^[\w-]+\.[\w.-]+\/\S*/.test(t)?'https://'+t:'');};
+
+function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
+  const mono="'DM Mono',monospace";const hoje=getDK();
+  const[d,setD]=useState(()=>{const x=lsGet('ce_rascunho',null);return x&&Array.isArray(x.rows)&&x.rows.length?x:ceNovo();});
+  const[,setT]=useState(0);const[fechando,setFechando]=useState(false);const[ultimo,setUltimo]=useState(null);
+  const[rev,setRev]=useState(null);const[bizuMat,setBizuMat]=useState('');const[v,setV]=useState(0);
+  const mut=fn=>setD(p=>{const n=fn(p);try{lsSet('ce_rascunho',n);}catch(e){}return n;});
+  useEffect(()=>{if(!d.rodando)return;const h=setInterval(()=>setT(x=>x+1),1000);return()=>clearInterval(h);},[d.rodando]);
+  const elapsed=x=>Math.floor((x.acum+(x.rodando?Date.now()-x.ini:0))/1000);
+  const e=elapsed(d);
+  const iniciar=()=>mut(p=>({...p,rodando:true,ini:Date.now()}));
+  const pausar=()=>mut(p=>({...p,acum:p.acum+(Date.now()-p.ini),rodando:false}));
+  const marcar=(i,res)=>mut(p=>{
+    const rows=p.rows.map(r=>({...r}));const r=rows[i];const el=elapsed(p);let marc=p.marc||0;
+    r.fechada=false;
+    if(r.res===res){r.res='';r.t=null;r.cert='';r.causa='';}
+    else{if(r.res===''&&p.rodando&&res!=='pulei'){r.t=Math.max(0,el-marc);marc=el;}r.res=res;if(res!=='erro')r.causa='';if(res==='pulei'){r.cert='';r.regra='';r.cod='';}}
+    return{...p,rows,marc};
+  });
+  const campo=(i,c,val)=>mut(p=>{
+    const rows=p.rows.map(r=>({...r}));const ant=rows[i][c];rows[i][c]=val;
+    if(c==='mat'||c==='assunto')for(let j=i+1;j<rows.length;j++){const r=rows[j];if(r.res===''&&(r[c]===''||r[c]===ant))r[c]=val;}
+    return{...p,rows};
+  });
+  const concluir=i=>{
+    mut(p=>{const rows=p.rows.map(r=>({...r}));rows[i].fechada=true;if(i===rows.length-1){const u=rows[i];rows.push(ceLinha(u.mat||'',u.assunto||''));}return{...p,rows};});
+    setTimeout(()=>{try{const el=document.getElementById('ce-row-'+(i+1));if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'});}catch(x){}},120);
+  };
+  const reabrir=i=>mut(p=>({...p,rows:p.rows.map((r,j)=>j===i?{...r,fechada:false}:r)}));
+  const add=()=>mut(p=>{const u=p.rows[p.rows.length-1]||{};return{...p,rows:[...p.rows,ceLinha(u.mat||'',u.assunto||'')]};});
+  const rem=i=>mut(p=>p.rows.length<=1?p:{...p,rows:p.rows.filter((_,j)=>j!==i)});
+  const zerar=()=>{if(!window.confirm('Apagar esta sessão sem gravar? As marcações serão perdidas.'))return;const n=ceNovo();setD(n);lsSet('ce_rascunho',n);setFechando(false);};
+  const montarBateria=()=>{
+    let g=[];try{g=gargalosCE().slice(0,3);}catch(x){}
+    if(!g.length){window.alert('Ainda não há gargalos: registre sessões com assunto para o app saber onde você erra.');return;}
+    if(d.rows.some(r=>r.res)&&!window.confirm('A sessão atual tem questões marcadas. Trocar pela bateria dos gargalos? As marcações atuais serão perdidas.'))return;
+    const rows=[];g.forEach(x=>{for(let k=0;k<5;k++)rows.push(ceLinha(x.mat,x.assunto));});
+    const n={...ceNovo(),rows,bateria:g.map(x=>`${x.mat} · ${x.assunto}`)};setD(n);lsSet('ce_rascunho',n);
+  };
+  const resp=d.rows.filter(r=>r.res==='ok'||r.res==='erro');
+  const acertos=resp.filter(r=>r.res==='ok').length,erros=resp.filter(r=>r.res==='erro').length,frag=resp.filter(ceFragil).length;
+  const semMat=resp.filter(r=>!r.mat).length;
+  const semCausa=d.rows.filter(r=>r.res==='erro'&&!r.causa).length;
+  const lentas=d.rows.map((r,i)=>({...r,n:i+1})).filter(r=>r.t!=null&&r.t>=CE_LENTA);
+  const textoLentas=l=>{if(!l.length)return '';const mats=[...new Set(l.map(x=>x.mat||'sem matéria'))];return `${l.map(x=>'Q'+String(x.n).padStart(2,'0')).join(' e ')} ${l.length>1?'levaram':'levou'} mais de ${Math.round(CE_LENTA/60)} min${mats.length===1?` — ${l.length>1?'todas':'a questão'} de ${mats[0]}`:''}.`;};
+  const gravar=()=>{
+    if(!resp.length||semMat)return;
+    const minTot=Math.round(e/60);const grupos=new Map();
+    resp.forEach(r=>{const ass=limpaAssunto(r.assunto);const k=r.mat+'|'+ass;const g=grupos.get(k)||{mat:r.mat,assunto:ass,q:0,a:0,causas:{}};g.q++;if(r.res==='ok')g.a++;else if(r.causa)g.causas[r.causa]=(g.causas[r.causa]||0)+1;grupos.set(k,g);});
+    const base=Date.now();let gi=0;
+    grupos.forEach(g=>{gi++;addSessao({id:`ce_${base}_${gi}`,area:'questoes',mat:g.mat,assunto:g.assunto,q:g.q,a:g.a,min:minTot>0?Math.round(minTot*g.q/resp.length):0,causas:totalCausas(g.causas)>0?g.causas:null},onAddHoras);});
+    const itens=[];const abertosAntes=lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado);
+    d.rows.forEach((r,i)=>{
+      if(!ceVaiCaderno(r)||!r.mat)return;
+      const ass=limpaAssunto(r.assunto);const regra=String(r.regra||'').trim();
+      const novo0={mat:r.mat,assunto:ass};
+      const mesmaCausa=t=>!r.causa||!t.causa||t.causa===r.causa;
+      const prev=ceFragil(r)?0:[...abertosAntes,...itens].filter(t=>!t.fragil&&ceMesmoAssunto(t,novo0)&&mesmaCausa(t)).length;
+      itens.push({reinc:prev>0?prev+1:0,id:base+i+1,mat:r.mat,assunto:ass||regra.slice(0,60)||'(sem assunto)',regra,cod:String(r.cod||'').trim(),certeza:r.cert||'',fragil:ceFragil(r),feitas:1,acertei:0,pct:0,dificuldade:3,tentativas:1,dominado:false,dia:hoje,obs:regra,origem:'caderno_erros',causa:r.causa||null,seqOk:0,ultOk:null,prox:somaDias(hoje,1),
+        historico:[{data:hoje,questoes:1,acertos:0,dificuldade:3,causas:r.causa?{[r.causa]:1}:undefined}]});
+    });
+    if(itens.length)lsSet('rev_caderno',[...lsGet('rev_caderno',[]),...itens]);
+    try{const dm={...lsGet('cad_dias',{})};if(dm[hoje]!==false){dm[hoje]=true;lsSet('cad_dias',dm);}}catch(x){}
+    lsSet('ce_hist',[...lsGet('ce_hist',[]),{id:base,dia:hoje,dt:base,q:resp.length,a:acertos,seg:e,fragil:frag,itens:d.rows.map((r,i)=>({n:i+1,mat:r.mat,assunto:limpaAssunto(r.assunto),res:r.res,cert:r.cert,causa:r.causa,t:r.t})).filter(x=>x.res)}].slice(-40));
+    setUltimo({q:resp.length,a:acertos,erros,frag,cad:itens.length,seg:e,lentas:textoLentas(lentas),reinc:itens.filter(x=>x.reinc>=2).length});
+    const n=ceNovo();setD(n);lsSet('ce_rascunho',n);setFechando(false);setV(x=>x+1);
+    if(onMudou)onMudou();
+    setTimeout(()=>{try{const el=document.getElementById('ce-topo');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(x){}},150);
+  };
+  // revisão do que caiu no caderno
+  const todos=lsGet('rev_caderno',[]).filter(t=>t&&t.origem==='caderno_erros');
+  const devidos=todos.filter(t=>statusProxItem(t,hoje).venc).sort((a,b)=>(b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil)).slice(0,8);
+  const tentar=(t,ok)=>{if(onTentativa)onTentativa(t.id,{q:1,a:ok?1:0,min:0,causas:null,cardsErro:0});setRev(null);setV(x=>x+1);};
+  // bizu pré-prova
+  const comRegra=todos.filter(t=>t.regra);
+  const matsBizu=[...new Set(comRegra.map(t=>t.mat))];
+  const rep={};comRegra.forEach(t=>{const k=t.mat+'|'+t.assunto;rep[k]=(rep[k]||0)+1;});
+  const bizu=comRegra.filter(t=>!bizuMat||t.mat===bizuMat).sort((a,b)=>((b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil))||(rep[b.mat+'|'+b.assunto]-rep[a.mat+'|'+a.assunto]));
+  const hist=lsGet('ce_hist',[]).slice(-5).reverse();
+  const inp={width:'100%',padding:'8px 9px',borderRadius:7,border:'1px solid rgba(96,165,250,.25)',background:'rgba(96,165,250,.05)',color:'#f1f5f9',fontSize:14,outline:'none',boxSizing:'border-box'};
+  const selSt={...inp,background:'#1e293b',colorScheme:'dark'};const optSt={background:'#1e293b',color:'#f1f5f9'};
+  const btnRes=(ativo,cor)=>({width:42,height:38,borderRadius:8,border:`2px solid ${ativo?cor:'var(--border)'}`,background:ativo?`${cor}30`:'transparent',color:ativo?cor:'var(--text4)',fontSize:18,cursor:'pointer',flexShrink:0,padding:0});
+  return(
+    <div>
+      <div id="ce-topo" style={{padding:'12px 14px',borderRadius:12,background:'rgba(96,165,250,.07)',border:'2px solid rgba(96,165,250,.4)',marginBottom:12}}>
+        <div style={{fontSize:13,color:'#60a5fa',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:6}}>⏱ SESSÃO — resolva e anote questão por questão</div>
+        <div style={{display:'flex',alignItems:'center',gap:8}}>
+          <div style={{fontSize:34,fontWeight:900,fontFamily:mono,color:d.rodando?'#34d399':'var(--text)',lineHeight:1}}>{ceFmt(e)}</div>
+          <div style={{flex:1}}/>
+          {!d.rodando?<button onClick={iniciar} style={{padding:'11px 16px',borderRadius:9,border:'none',background:'#34d399',color:'#0f172a',fontSize:15,fontWeight:900,cursor:'pointer'}}>{e>0?'▶ Continuar':'▶ Iniciar'}</button>
+            :<button onClick={pausar} style={{padding:'11px 16px',borderRadius:9,border:'none',background:'#fbbf24',color:'#0f172a',fontSize:15,fontWeight:900,cursor:'pointer'}}>⏸ Pausar</button>}
+        </div>
+        {d.bateria&&<div style={{fontSize:13,color:'#fbbf24',marginTop:6,lineHeight:1.5}}>🎯 Bateria dos gargalos: {d.bateria.join(' | ')}. Filtre no TEC por esses assuntos e resolva questões <b>novas</b>, 5 de cada.</div>}
+        <button onClick={montarBateria} style={{marginTop:8,width:'100%',padding:'10px',borderRadius:9,border:'1px solid rgba(251,191,36,.6)',background:'rgba(251,191,36,.1)',color:'#fbbf24',fontSize:14,fontWeight:800,cursor:'pointer'}}>🎯 Montar bateria dos meus gargalos (5 questões novas de cada)</button>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginTop:6}}>Com o cronômetro rodando, cada ✅/❌ guarda o tempo daquela questão. Sem ele, a sessão funciona igual, só sem tempo. As marcações ficam salvas neste aparelho até você gravar. <span style={{opacity:.7}}>(versão 30/11 · linha concluída)</span></div>
+        <div style={{display:'flex',gap:10,fontSize:13,fontFamily:mono,marginTop:6,flexWrap:'wrap'}}>
+          <span style={{color:'#34d399'}}>✅ {acertos}</span><span style={{color:'#f87171'}}>❌ {erros}</span>
+          {frag>0&&<span style={{color:'#fbbf24'}}>🤔 {frag} frágil(eis)</span>}
+          <span style={{color:'var(--text4)'}}>{resp.length>0?`${Math.round(acertos/resp.length*100)}%`:'—'}</span>
+        </div>
+      </div>
+
+      {ultimo&&<div style={{padding:'11px 14px',borderRadius:12,background:'rgba(52,211,153,.08)',border:'1px solid rgba(52,211,153,.4)',marginBottom:12,fontSize:14,color:'#c2ccd8',lineHeight:1.5}}>
+        <b style={{color:'#34d399'}}>✅ Sessão gravada:</b> {ultimo.a}/{ultimo.q} ({Math.round(ultimo.a/ultimo.q*100)}%) em {ceFmt(ultimo.seg)}. {ultimo.cad>0?`${ultimo.cad} item(ns) foram para o caderno. Trate agora (🧰 Tratar); eles voltam amanhã em 🔁 Refazer.`:'Nenhum item novo no caderno.'}{ultimo.frag>0?` ${ultimo.frag} acerto(s) com dúvida/chute entraram como erro.`:''}{ultimo.reinc>0?` 🔁 ${ultimo.reinc} erro(s) reincidente(s).`:''}
+        {ultimo.lentas&&<div style={{marginTop:4,color:'#fbbf24'}}>⏱ {ultimo.lentas}</div>}
+        {ultimo.cad>0&&onIrTratar&&<button onClick={onIrTratar} style={{marginTop:8,display:'block',width:'100%',padding:'10px',borderRadius:9,border:'none',background:'#fb923c',color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>🧰 Tratar agora os {ultimo.cad} erro(s)</button>}
+        <button onClick={()=>setUltimo(null)} style={{marginTop:6,background:'none',border:'none',color:'var(--text4)',fontSize:12,cursor:'pointer',padding:0}}>fechar aviso</button>
+      </div>}
+
+      {d.rows.map((r,i)=>{
+        const ok=r.res==='ok',er=r.res==='erro',pu=r.res==='pulei';
+        const fr=ceFragil(r);const vc=ok?(fr?'#fbbf24':'#34d399'):er?'#f87171':'#94a3b8';const cor=(ok||er||pu)?vc:'var(--border)';
+        if(r.fechada&&(ok||er||pu)){
+          const sol=ok?(fr?'#ca8a04':'#15803d'):er?'#dc2626':'#475569';
+          const cz=CE_CERTEZA.find(c=>c.id===r.cert);const cs=er&&r.causa?CAUSAS_ERRO.find(c=>c.id===r.causa):null;
+          return(
+          <div key={r.id} id={'ce-row-'+i} onClick={()=>reabrir(i)} style={{padding:'10px 12px',borderRadius:10,background:sol,marginBottom:6,cursor:'pointer',color:'#fff'}}>
+            <div style={{display:'flex',alignItems:'center',gap:8}}>
+              <b style={{fontFamily:mono,fontSize:15}}>Q{String(i+1).padStart(2,'0')}</b>
+              <span style={{fontSize:18}}>{ok?'✅':er?'❌':'⏭'}</span>
+              <span style={{flex:1,minWidth:0,fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{r.mat}{r.assunto?` · ${r.assunto}`:''}</span>
+              {r.t!=null&&<span style={{fontSize:12,fontFamily:mono}}>{ceFmt(r.t)}</span>}
+            </div>
+            <div style={{fontSize:12,marginTop:2,opacity:.95}}>{ok?(fr?'acertei com '+(r.cert==='chute'?'chute':'dúvida')+' (entra no caderno)':'acertei'+(cz?' com certeza':'')):er?'errei'+(cs?` · ${cs.l}`:'')+(cz?` · ${cz.l}`:''):'pulei'} · toque para editar</div>
+          </div>);
+        }
+        return(
+        <div key={r.id} id={'ce-row-'+i} style={{padding:'9px 10px',borderRadius:10,border:`2px solid ${cor}`,borderLeft:`8px solid ${cor}`,background:ok?(fr?'rgba(251,191,36,.55)':'rgba(52,211,153,.50)'):er?'rgba(248,113,113,.55)':pu?'rgba(148,163,184,.35)':'rgba(255,255,255,.02)',marginBottom:6,opacity:pu?.8:1}}>
+          <div style={{display:'flex',alignItems:'center',gap:6}}>
+            <b style={{fontFamily:mono,fontSize:14,color:(ok||er||pu)?vc:'#60a5fa',width:30,flexShrink:0}}>Q{String(i+1).padStart(2,'0')}</b>
+            <select value={r.mat} onChange={x=>{if(x.target.value==='__nova__'){const n=ceNovaMateria();if(n)campo(i,'mat',n);}else campo(i,'mat',x.target.value);}} style={{...selSt,flex:1,minWidth:0,padding:'8px 4px'}}>
+              <option value="" style={optSt}>matéria…</option>
+              {CE_MATS.map(m=><option key={m} value={m} style={optSt}>{m}</option>)}
+              <option value="__nova__" style={optSt}>➕ Nova matéria…</option>
+            </select>
+            <button onClick={()=>marcar(i,'ok')} style={{...btnRes(ok,vc),background:ok?vc:'transparent',opacity:er||pu?.35:1}}>✅</button>
+            <button onClick={()=>marcar(i,'erro')} style={{...btnRes(er,'#f87171'),background:er?'#f87171':'transparent',opacity:ok||pu?.35:1}}>❌</button>
+            <button onClick={()=>marcar(i,'pulei')} style={{...btnRes(pu,'#94a3b8'),width:34,fontSize:14}}>⏭</button>
+          </div>
+          <div style={{display:'flex',gap:6,marginTop:5,alignItems:'center'}}>
+            <div style={{flex:1,minWidth:0}}><AssuntoInput mat={r.mat} value={r.assunto} onChange={x=>campo(i,'assunto',x)} placeholder="assunto (toque para sugestões)" style={inp}/></div>
+            {r.t!=null&&<span style={{fontSize:12,fontFamily:mono,color:r.t>=CE_LENTA?'#fbbf24':'var(--text4)',flexShrink:0}}>{r.t>=CE_LENTA?'⏱ ':''}{ceFmt(r.t)}</span>}
+            <button onClick={()=>rem(i)} aria-label="remover linha" style={{background:'none',border:'none',color:'var(--text4)',fontSize:16,cursor:'pointer',padding:'0 2px'}}>✕</button>
+          </div>
+          {(ok||er)&&<div style={{display:'flex',gap:5,marginTop:6,alignItems:'center',flexWrap:'wrap'}}>
+            <span style={{fontSize:12,color:'var(--text4)'}}>Com que certeza?</span>
+            {CE_CERTEZA.map(c=><button key={c.id} onClick={()=>campo(i,'cert',r.cert===c.id?'':c.id)} style={{padding:'5px 9px',borderRadius:7,fontSize:12,fontWeight:700,cursor:'pointer',border:`1px solid ${r.cert===c.id?'#fbbf24':'var(--border)'}`,background:r.cert===c.id?'rgba(251,191,36,.15)':'transparent',color:r.cert===c.id?'#fbbf24':'var(--text4)'}}>{c.ic} {c.l}</button>)}
+          </div>}
+          {er&&r.cert==='certeza'&&<div style={{fontSize:12,color:'#f87171',marginTop:4,lineHeight:1.4}}>🔴 Erro com certeza: você aprendeu errado. É o que mais precisa ser corrigido.</div>}
+          {ceFragil(r)&&<div style={{fontSize:12,color:'#fbbf24',marginTop:4,lineHeight:1.4}}>Acerto com {r.cert==='chute'?'chute':'dúvida'} não vale: ele entra no caderno como erro.</div>}
+          {er&&<div style={{display:'flex',gap:4,marginTop:6,flexWrap:'wrap'}}>
+            {CAUSAS_ERRO.map(c=><button key={c.id} onClick={()=>campo(i,'causa',r.causa===c.id?'':c.id)} style={{padding:'5px 8px',borderRadius:7,fontSize:12,fontWeight:700,cursor:'pointer',border:`1px solid ${r.causa===c.id?c.cor:'var(--border)'}`,background:r.causa===c.id?`${c.cor}22`:'transparent',color:r.causa===c.id?c.cor:'var(--text4)'}}>{c.ic} {c.l.split(' (')[0].split(' /')[0]}</button>)}
+          </div>}
+          {ceVaiCaderno(r)&&<div style={{marginTop:6}}>
+            <input value={r.regra} onChange={x=>campo(i,'regra',x.target.value)} placeholder="Regra para a próxima vez (curta: o que lembrar, artigo, exceção)" style={inp}/>
+            <input value={r.cod} onChange={x=>campo(i,'cod',x.target.value)} placeholder="Nº da questão no TEC ou link (para refazer depois)" style={{...inp,marginTop:5}}/>
+          </div>}
+          {(ok||er||pu)&&<button onClick={()=>concluir(i)} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'none',background:vc,color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>✔ Concluir Q{String(i+1).padStart(2,'0')} e ir para Q{String(i+2).padStart(2,'0')}</button>}
+        </div>);})}
+
+      <div style={{display:'flex',gap:6,marginBottom:12}}>
+        <button onClick={add} style={{flex:1,padding:'11px',borderRadius:9,border:'1px dashed rgba(96,165,250,.6)',background:'rgba(96,165,250,.07)',color:'#60a5fa',fontSize:14,fontWeight:800,cursor:'pointer'}}>+ questão (Q{String(d.rows.length+1).padStart(2,'0')})</button>
+        <button onClick={()=>setFechando(f=>!f)} disabled={!resp.length} style={{flex:1,padding:'11px',borderRadius:9,border:'none',background:resp.length?'#34d399':'rgba(148,163,184,.2)',color:resp.length?'#0f172a':'#aab6c8',fontSize:14,fontWeight:900,cursor:resp.length?'pointer':'default'}}>{fechando?'voltar':'✅ Fechar sessão'}</button>
+      </div>
+
+      {fechando&&<div style={{padding:'12px 14px',borderRadius:12,background:'rgba(52,211,153,.07)',border:'2px solid rgba(52,211,153,.4)',marginBottom:12}}>
+        <div style={{fontSize:13,color:'#34d399',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:6}}>FECHAMENTO DA SESSÃO</div>
+        <div style={{fontSize:14,color:'var(--text)',lineHeight:1.6}}>
+          {acertos}/{resp.length} ({Math.round(acertos/resp.length*100)}%){e>0?` em ${ceFmt(e)}`:' (sem cronômetro)'}.<br/>
+          {erros+frag>0?`${erros+frag} item(ns) vão para o caderno. Primeiro você trata (aba 🧰 Tratar). Amanhã eles voltam em 🔁 Refazer e, se você acertar, voltam de novo em 7 dias. Com 2 acertos em dias diferentes o erro sai do caderno (um reteste só em 30 dias confirma).`:'Nada vai para o caderno.'}
+        </div>
+        {semMat>0&&<div style={{fontSize:13,color:'#f87171',marginTop:6}}>⚠️ {semMat} questão(ões) respondida(s) sem matéria. Escolha a matéria antes de gravar.</div>}
+        {semCausa>0&&<div style={{fontSize:13,color:'#fb923c',marginTop:6,lineHeight:1.5}}>⚠️ {semCausa} erro(s) sem causa. Dá para gravar assim, mas sem a causa o ranking e o plano de ataque não sabem o que recomendar.</div>}
+        {lentas.length>0&&<div style={{fontSize:13,color:'#fbbf24',marginTop:6,lineHeight:1.5}}>⏱ {textoLentas(lentas)}</div>}
+        <button onClick={gravar} disabled={!!semMat} style={{width:'100%',marginTop:10,padding:'12px',borderRadius:9,border:'none',background:semMat?'rgba(148,163,184,.2)':'#34d399',color:semMat?'#aab6c8':'#0f172a',fontSize:15,fontWeight:900,cursor:semMat?'default':'pointer'}}>💾 Gravar sessão</button>
+      </div>}
+
+      <details style={{marginBottom:12}}>
+        <summary style={{cursor:'pointer',fontSize:14,fontWeight:800,color:'#a78bfa',padding:'8px 2px'}}>📚 Bizu pré-prova — só as regras ({comRegra.length})</summary>
+        <div style={{padding:'10px 12px',borderRadius:10,background:'rgba(167,139,250,.06)',border:'1px solid rgba(167,139,250,.3)'}}>
+          <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Para ler nos 15 dias finais, uns 20 minutos por dia. Só as regras que você escreveu, sem as questões. Vêm primeiro os erros com certeza e os assuntos que mais se repetem.</div>
+          <select value={bizuMat} onChange={x=>setBizuMat(x.target.value)} style={{...selSt,marginBottom:6}}>
+            <option value="" style={optSt}>todas as matérias</option>
+            {matsBizu.map(m=><option key={m} value={m} style={optSt}>{m}</option>)}
+          </select>
+          {bizu.length===0&&<div style={{fontSize:14,color:'var(--text4)'}}>Ainda não há regras. Escreva a “regra para a próxima vez” nos erros.</div>}
+          {bizu.slice(0,40).map(t=><div key={t.id} style={{padding:'6px 0',borderTop:'1px solid rgba(148,163,184,.12)'}}>
+            <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · {t.assunto}{rep[t.mat+'|'+t.assunto]>1?` · ${rep[t.mat+'|'+t.assunto]}× no caderno`:''}</div>
+            <div style={{fontSize:14,color:'var(--text)',lineHeight:1.5}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.regra}</div>
+          </div>)}
+        </div>
+      </details>
+
+      {hist.length>0&&<div style={{padding:'12px 14px',borderRadius:12,background:'rgba(255,255,255,.02)',border:'1px solid var(--border)',marginBottom:12}}>
+        <div style={{fontSize:13,color:'var(--text4)',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:6}}>🗂️ ÚLTIMAS SESSÕES</div>
+        {hist.map((h,i)=>{const ts=(h.itens||[]).filter(x=>x.t!=null);const med=ts.length?Math.round(ts.reduce((s,x)=>s+x.t,0)/ts.length):null;return(
+          <div key={h.id||i} style={{display:'flex',gap:8,fontSize:13,fontFamily:mono,color:'#c2ccd8',padding:'4px 0',borderTop:i?'1px solid rgba(148,163,184,.1)':'none'}}>
+            <span style={{width:40,color:'var(--text4)'}}>{h.dia===hoje?'hoje':fmtDM(h.dia)}</span>
+            <span style={{flex:1}}>{h.a}/{h.q} ({Math.round(h.a/h.q*100)}%)</span>
+            <span style={{color:'var(--text4)'}}>{h.seg>0?ceFmt(h.seg):'—'}{med!=null?` · ${ceFmt(med)}/q`:''}</span>
+          </div>);})}
+      </div>}
+
+      <button onClick={zerar} style={{width:'100%',padding:'9px',borderRadius:8,border:'1px solid var(--border)',background:'transparent',color:'var(--text4)',fontSize:13,cursor:'pointer'}}>🗑 Apagar esta sessão sem gravar</button>
+    </div>
+  );
+}
+
+const CE_MATS=[...EDITAL_MATS,...MATS_EXTRA];
+
+function registrarTentativaCad(id,d,onAddHoras){
+  const hj=getDK();let alvo=null;
+  const caderno=lsGet('rev_caderno',[]).map(t=>{
+    if(t.id!==id)return t;
+    alvo=t;
+    const q=d.q,a=d.a;const ok=q>0&&a/q>=0.8;
+    let seqOk=t.seqOk||0,prox=t.prox||somaDias(hj,1),dominado=!!t.dominado,reteste=t.reteste||null,retestado=!!t.retestado,dominadoEm=t.dominadoEm||null,ultOk=t.ultOk||null;
+    if(t.dominado&&t.reteste&&!t.retestado){
+      if(ok){retestado=true;}else{dominado=false;seqOk=0;prox=somaDias(hj,1);reteste=null;retestado=false;dominadoEm=null;}
+    }else if(ok){
+      if(ultOk!==hj){seqOk+=1;ultOk=hj;}
+      if(seqOk>=2){dominado=true;dominadoEm=hj;reteste=somaDias(hj,30);retestado=false;}
+      else prox=somaDias(hj,INTERVALOS_REV[Math.min(seqOk,INTERVALOS_REV.length-1)]);
+    }else{seqOk=0;prox=somaDias(hj,1);}
+    const feitas=(t.feitas||0)+q,ac=(t.acertei||0)+a;
+    const dom=causaDominanteDe(d.causas);
+    return{...t,feitas,acertei:ac,pct:feitas>0?Math.round(ac/feitas*100):null,tentativas:(t.tentativas||0)+1,seqOk,prox,dominado,reteste,retestado,dominadoEm,ultOk,causa:dom||t.causa||null,
+      historico:[...(t.historico||[]),{data:hj,questoes:q,acertos:a,dificuldade:t.dificuldade||3,ok,causas:totalCausas(d.causas)>0?d.causas:undefined}]};
+  });
+  lsSet('rev_caderno',caderno);
+  if(alvo){
+    addSessao({area:'questoes',mat:alvo.mat,assunto:alvo.assunto||alvo.obs||'',q:d.q,a:d.a,min:d.min,causas:totalCausas(d.causas)>0?d.causas:null,cardsErro:d.cardsErro,semHist:true,semHoras:true});
+    if(d.min>0&&onAddHoras)onAddHoras({mat:alvo.mat,min:d.min,dt:Date.now()});
+    try{const dm={...lsGet('cad_dias',{})};if(dm[hj]!==false){dm[hj]=true;lsSet('cad_dias',dm);}}catch(e){}
+  }
+  return caderno;
+}
+
+const ceItens=()=>lsGet('rev_caderno',[]).filter(t=>t&&t.origem==='caderno_erros');
+
+const cePedeCard=t=>t.causa==='nao_sabia'||t.causa==='pegadinha'||(t.reinc||0)>=2;
+
+const ceTratadoOk=t=>!!t.tratado||(!!(t.trat&&t.trat.coment)&&!!String(t.regra||'').trim()&&(!cePedeCard(t)||!!(t.trat&&t.trat.card)));
+
+const ceSemTratar=()=>ceItens().filter(t=>!t.dominado&&!ceTratadoOk(t));
+
+const ceVencidos=()=>{const h=getDK();return ceItens().filter(t=>statusProxItem(t,h).venc);};
+
+const ceAtivosTotal=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&CE_MATS.includes(t.mat)).length;
+
+const ceAtivosCad=()=>ceItens().filter(t=>!t.dominado&&CE_MATS.includes(t.mat)).length;
+
+const ceAtivosAntigos=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&t.origem!=='caderno_erros'&&EDITAL_MATS.includes(t.mat)).length;
+
+const ceMesmoAssunto=(a,b)=>{if(!a||!b||a.mat!==b.mat)return false;const ka=chaveAssunto(a.mat,limpaAssunto(a.assunto)),kb=chaveAssunto(b.mat,limpaAssunto(b.assunto));return !!ka&&!!kb&&(ka===kb||assuntosParecidos(ka,kb));};
+
+const ceVezTxt=n=>n>=2?`🔁 ${n}ª vez`:'';
+
+function ceBadgeApp(){try{return ceSemTratar().length+ceVencidos().length;}catch(e){return 0;}}
+
+function gargalosCE(){
+  const out=[];const seen=new Set();
+  const push=(mat,assunto,motivo)=>{if(!mat||!assunto)return;const k=chaveAssunto(mat,limpaAssunto(assunto))||mat;for(const s of seen){if(s===k||assuntosParecidos(s,k))return;}seen.add(k);out.push({mat,assunto:limpaAssunto(assunto)||assunto,motivo});};
+  try{const pr=lsGet('ce_prioridade',null);if(pr&&pr.semana===semanaChave())push(pr.mat,pr.assunto,'prioridade da semana');}catch(e){}
+  const abertos=lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&CE_MATS.includes(t.mat));
+  abertos.filter(t=>(t.reinc||0)>=2).sort((a,b)=>(b.reinc||0)-(a.reinc||0)).forEach(t=>push(t.mat,t.assunto,`erro reincidente (${t.reinc}ª vez)`));
+  try{calcAssuntosFracos().lista.forEach(x=>push(x.mat,x.assunto,`${x.pctRef}% nas questões`));}catch(e){}
+  const g={};abertos.forEach(t=>{const k=chaveAssunto(t.mat,limpaAssunto(t.assunto));if(!k)return;(g[k]=g[k]||{mat:t.mat,assunto:t.assunto,n:0}).n++;});
+  Object.values(g).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).forEach(x=>push(x.mat,x.assunto,`${x.n} erros abertos no caderno`));
+  return out;
+}
+
+function calcFechamentoCE(){
+  const ini=diaDK(-6),iniPrev=diaDK(-13);const it=ceItens();
+  const sem=it.filter(t=>(t.dia||'')>=ini),prev=it.filter(t=>(t.dia||'')>=iniPrev&&(t.dia||'')<ini);
+  const causas={};sem.forEach(t=>{const c=t.fragil?'fragil':(t.causa||'sem');causas[c]=(causas[c]||0)+1;});
+  const grupo=l=>{const g={};l.forEach(t=>{const k=chaveAssunto(t.mat,limpaAssunto(t.assunto))||t.mat;(g[k]=g[k]||{k,mat:t.mat,assunto:limpaAssunto(t.assunto)||'(sem assunto)',n:0,reinc:0}).n++;g[k].reinc=Math.max(g[k].reinc,t.reinc||0);});return g;};
+  const gs=grupo(sem),gp=grupo(prev);
+  const top=Object.values(gs).sort((a,b)=>(b.n-a.n)||(b.reinc-a.reinc)).slice(0,3);
+  const sumindo=Object.values(gp).filter(x=>!Object.keys(gs).some(k=>k===x.k||assuntosParecidos(k,x.k))).slice(0,3);
+  const hs=lsGet('ce_hist',[]);const sh=hs.filter(h=>(h.dia||'')>=ini),ph=hs.filter(h=>(h.dia||'')>=iniPrev&&(h.dia||'')<ini);
+  const pc=l=>{const q=l.reduce((s,h)=>s+(h.q||0),0),a=l.reduce((s,h)=>s+(h.a||0),0);return q?{q,pct:Math.round(a/q*100)}:null;};
+  return{nErros:sem.length,causas,top,sumindo,esta:pc(sh),anterior:pc(ph),sessoes:sh.length};
+}
+
+function CETratar({onMudou}){
+  const mono="'DM Mono',monospace";const[,setV]=useState(0);
+  const lista=ceSemTratar().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.dia||'').localeCompare(a.dia||'')));
+  const salva=(id,fn)=>{lsSet('rev_caderno',lsGet('rev_caderno',[]).map(t=>t.id===id?fn({...t}):t));setV(x=>x+1);onMudou&&onMudou();};
+  const tick=(t,campo)=>salva(t.id,x=>{const tr={...(x.trat||{})};tr[campo]=!tr[campo];x.trat=tr;
+    if(campo==='card'&&tr.card){try{addSessao({area:'card_erro',mat:x.mat,assunto:x.assunto,cardsErro:1,semHist:true,semHoras:true});}catch(e){}}
+    return x;});
+  const[regras,setRegras]=useState({});
+  if(!lista.length)return null;
+  const ck=(on,cor)=>({padding:'7px 10px',borderRadius:8,fontSize:13,fontWeight:800,cursor:'pointer',border:`2px solid ${on?cor:'var(--border)'}`,background:on?`${cor}33`:'transparent',color:on?cor:'var(--text4)'});
+  return(
+    <div id="ce-tratar" style={{padding:'12px 14px',borderRadius:12,background:'rgba(251,146,60,.08)',border:'2px solid rgba(251,146,60,.5)',marginBottom:12}}>
+      <div style={{fontSize:13,color:'#fb923c',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🧰 TRATAR OS ERROS · {lista.length} pendente(s)</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco: leia o comentário da questão, escreva a regra e, se o erro pede, crie o card no Anki Profundo. O item sai desta lista quando tudo estiver marcado, mas continua no caderno: amanhã ele volta em 🔁 Refazer.</div>
+      {lista.slice(0,12).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const tr=t.trat||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
+        const temRegra=!!String(t.regra||'').trim();
+        return(
+        <div key={t.id} style={{padding:'9px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
+          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · {t.dia===getDK()?'hoje':fmtDM(t.dia)}{t.fragil?' · acerto com dúvida/chute':''}</div>
+          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.assunto}{(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
+          {cs&&<div style={{fontSize:12,color:cs.cor,marginTop:1}}>{cs.ic} {cs.l} — {cs.rem}</div>}
+          {(t.reinc||0)>=3&&<div style={{fontSize:12,color:'#f87171',marginTop:2,lineHeight:1.4}}>3ª vez no mesmo ponto: antes de qualquer questão, volte na teoria deste assunto (lei seca ou aula) do começo.</div>}
+          {lk&&<a href={lk} target="_blank" rel="noreferrer" style={{fontSize:13,color:'#60a5fa'}}>🔗 abrir a questão para ler o comentário</a>}
+          {!lk&&t.cod&&<div style={{fontSize:13,color:'#c2ccd8',fontFamily:mono}}>📌 {t.cod}</div>}
+          {!temRegra&&<div style={{display:'flex',gap:6,marginTop:6}}>
+            <input value={regras[t.id]||''} onChange={e=>setRegras(r=>({...r,[t.id]:e.target.value}))} placeholder="Escreva a regra (o que lembrar, artigo, exceção)" style={{flex:1,minWidth:0,padding:'8px 9px',borderRadius:7,border:'1px solid rgba(251,146,60,.4)',background:'rgba(251,146,60,.06)',color:'#f1f5f9',fontSize:14,outline:'none'}}/>
+            <button onClick={()=>{const v=String(regras[t.id]||'').trim();if(v)salva(t.id,x=>({...x,regra:v,obs:x.obs||v}));}} style={{padding:'8px 11px',borderRadius:7,border:'none',background:'#fb923c',color:'#0f172a',fontSize:13,fontWeight:900,cursor:'pointer'}}>salvar</button>
+          </div>}
+          {temRegra&&<div style={{fontSize:13,color:'#c2ccd8',marginTop:4,lineHeight:1.4}}>✍️ {t.regra}</div>}
+          <div style={{display:'flex',gap:5,marginTop:6,flexWrap:'wrap'}}>
+            <button onClick={()=>tick(t,'coment')} style={ck(tr.coment,'#34d399')}>{tr.coment?'✓':'☐'} 📖 Li o comentário</button>
+            <span style={ck(temRegra,'#34d399')}>{temRegra?'✓':'☐'} ✍️ Regra</span>
+            {pede&&<button onClick={()=>tick(t,'card')} style={ck(tr.card,'#cc99ff')}>{tr.card?'✓':'☐'} 🃏 Criei o card (Profundo)</button>}
+            <button onClick={()=>salva(t.id,x=>({...x,tratado:true}))} style={{padding:'7px 8px',borderRadius:8,fontSize:12,cursor:'pointer',border:'none',background:'transparent',color:'var(--text4)'}}>pular</button>
+          </div>
+        </div>);})}
+      {lista.length>12&&<div style={{fontSize:12,color:'var(--text4)',paddingTop:6}}>+ {lista.length-12} pendente(s) abaixo destes.</div>}
+    </div>
+  );
+}
+
+function CERefazer({onAddHoras,onMudou}){
+  const mono="'DM Mono',monospace";const hoje=getDK();const[rev,setRev]=useState(null);const[,setV]=useState(0);
+  const devidos=ceVencidos().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil))).slice(0,10);
+  const tentar=(t,ok)=>{registrarTentativaCad(t.id,{q:1,a:ok?1:0,min:0,causas:null,cardsErro:0},onAddHoras);setRev(null);setV(x=>x+1);onMudou&&onMudou();};
+  return(
+    <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(248,113,113,.06)',border:'1px solid rgba(248,113,113,.35)',marginBottom:12}}>
+      <div style={{fontSize:13,color:'#f87171',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🔁 REFAZER HOJE · {ceVencidos().length}</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Erros que chegaram na data de voltar: amanhã e, se você acertar, de novo em 7 dias. 2 acertos (≥ 80%) em dias diferentes tiram o erro do caderno; um reteste em 30 dias confirma. Errou, volta amanhã e a contagem zera. Os reincidentes vêm primeiro. Refaça a questão sem olhar a sua regra e só então confira.{ceVencidos().length>10?` Mostrando os 10 mais urgentes de ${ceVencidos().length}.`:''}</div>
+      {devidos.length===0&&<div style={{fontSize:14,color:'#34d399'}}>✅ Nada vencido hoje.</div>}
+      {devidos.map(t=>{const lk=ceCodLink(t.cod);const aberto=rev===t.id;const st=statusProxItem(t,hoje);return(
+        <div key={t.id} style={{padding:'8px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
+          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · {st.txt}</div>
+          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.assunto}{(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
+          {t.cod&&<div style={{fontSize:13,marginTop:2}}>{lk?<a href={lk} target="_blank" rel="noreferrer" style={{color:'#60a5fa'}}>🔗 abrir a questão</a>:<span style={{color:'#c2ccd8',fontFamily:mono}}>📌 {t.cod}</span>}</div>}
+          {!aberto&&<button onClick={()=>setRev(t.id)} style={{marginTop:5,padding:'8px 12px',borderRadius:8,border:'1px solid rgba(96,165,250,.5)',background:'rgba(96,165,250,.1)',color:'#60a5fa',fontSize:13,fontWeight:800,cursor:'pointer'}}>👁 Já refiz — ver minha regra</button>}
+          {aberto&&<div style={{marginTop:6}}>
+            <div style={{padding:'8px 10px',borderRadius:8,background:'rgba(255,255,255,.04)',fontSize:14,color:'#c2ccd8',lineHeight:1.5}}>{t.regra||'(sem regra escrita)'}</div>
+            <div style={{display:'flex',gap:6,marginTop:6}}>
+              <button onClick={()=>tentar(t,true)} style={{flex:1,padding:'10px',borderRadius:8,border:'none',background:'#34d399',color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>✅ Acertei de novo</button>
+              <button onClick={()=>tentar(t,false)} style={{flex:1,padding:'10px',borderRadius:8,border:'none',background:'#f87171',color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>❌ Errei de novo</button>
+            </div>
+          </div>}
+        </div>);})}
+    </div>
+  );
+}
+
+function CEFechamento(){
+  const mono="'DM Mono',monospace";const[,setV]=useState(0);
+  const f=calcFechamentoCE();const sem=semanaChave();
+  const pr=lsGet('ce_prioridade',null);const prAtual=pr&&pr.semana===sem?pr:null;
+  let opcoes=f.top.map(x=>({mat:x.mat,assunto:x.assunto}));
+  if(opcoes.length<3){try{gargalosCE().forEach(g=>{if(opcoes.length<3&&!opcoes.some(o=>o.mat===g.mat&&o.assunto===g.assunto))opcoes.push({mat:g.mat,assunto:g.assunto});});}catch(e){}}
+  const escolher=o=>{lsSet('ce_prioridade',{semana:sem,mat:o.mat,assunto:o.assunto,em:getDK()});setV(x=>x+1);};
+  const ehDia=[3,5].includes(new Date().getDay());
+  const rot={fragil:{ic:'🤔',l:'Acerto com dúvida/chute',cor:'#fbbf24'},sem:{ic:'❔',l:'Sem causa marcada',cor:'#94a3b8'}};
+  const tot=Object.values(f.causas).reduce((s,n)=>s+n,0);
+  const lin=(t,c)=><div style={{fontSize:12,color:'#fb923c',fontFamily:mono,fontWeight:800,letterSpacing:'1px',margin:'10px 0 3px'}}>{t}{c?<span style={{color:'var(--text4)',fontWeight:400}}> {c}</span>:null}</div>;
+  return(
+    <div style={{padding:'12px 14px',borderRadius:12,background:ehDia?'rgba(96,165,250,.1)':'rgba(255,255,255,.02)',border:`${ehDia?2:1}px solid ${ehDia?'rgba(96,165,250,.5)':'var(--border)'}`,marginBottom:12}}>
+      <div style={{fontSize:13,color:'#60a5fa',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>📊 FECHAMENTO DA SEMANA — 15 MIN{ehDia?' · HOJE É DIA':''}</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5}}>Últimos 7 dias: {f.nErros} item(ns) no caderno · {f.sessoes} sessão(ões){f.esta?` · ${f.esta.pct}% de acerto`:''}{f.esta&&f.anterior?` (semana anterior ${f.anterior.pct}%)`:''}. Feito para quarta ou sexta, no tempo do caderno.</div>
+      {lin('1. QUE TIPO DE ERRO MAIS APARECE?')}
+      {tot===0&&<div style={{fontSize:13,color:'var(--text4)'}}>Sem erros nesta semana.</div>}
+      {Object.entries(f.causas).sort((a,b)=>b[1]-a[1]).map(([id,n])=>{const c=CAUSAS_ERRO.find(x=>x.id===id)||rot[id];return(
+        <div key={id} style={{display:'flex',alignItems:'center',gap:8,fontSize:13,padding:'2px 0'}}>
+          <span style={{flex:1,color:'var(--text)'}}>{c.ic} {c.l}</span>
+          <div style={{width:90,height:7,borderRadius:4,background:'rgba(148,163,184,.2)',overflow:'hidden'}}><div style={{height:'100%',width:`${Math.round(n/tot*100)}%`,background:c.cor}}/></div>
+          <b style={{fontFamily:mono,color:c.cor,width:40,textAlign:'right'}}>{Math.round(n/tot*100)}%</b>
+        </div>);})}
+      {tot>0&&(()=>{const d=Object.entries(f.causas).sort((a,b)=>b[1]-a[1])[0][0];const c=CAUSAS_ERRO.find(x=>x.id===d);return c?<div style={{fontSize:12,color:'#c2ccd8',marginTop:3,lineHeight:1.4}}>Remédio da semana: {c.rem}</div>:null;})()}
+      {lin('2. QUE ASSUNTOS MAIS GERAM ERRO?')}
+      {f.top.length===0&&<div style={{fontSize:13,color:'var(--text4)'}}>—</div>}
+      {f.top.map(x=><div key={x.k} style={{fontSize:13,color:'var(--text)',padding:'2px 0'}}>{x.mat} · {x.assunto} <b style={{fontFamily:mono,color:'#f87171'}}>{x.n}×</b>{x.reinc>=2?<span style={{color:'#f87171'}}> · {ceVezTxt(x.reinc)}</span>:''}</div>)}
+      {lin('3. O QUE ESTÁ SUMINDO?','(errou na semana anterior, não errou nesta)')}
+      {f.sumindo.length===0&&<div style={{fontSize:13,color:'var(--text4)'}}>Nada ainda: precisa de duas semanas de registro.</div>}
+      {f.sumindo.map(x=><div key={x.k} style={{fontSize:13,color:'#34d399',padding:'2px 0'}}>✅ {x.mat} · {x.assunto}</div>)}
+      {lin('4. PRIORIDADE DA SEMANA QUE VEM')}
+      {prAtual&&<div style={{fontSize:14,fontWeight:800,color:'#60a5fa',marginBottom:4}}>🎯 {prAtual.mat} · {prAtual.assunto}</div>}
+      <div style={{display:'flex',flexDirection:'column',gap:5}}>
+        {opcoes.map((o,i)=>{const on=prAtual&&prAtual.mat===o.mat&&prAtual.assunto===o.assunto;return(
+          <button key={i} onClick={()=>escolher(o)} style={{textAlign:'left',padding:'8px 10px',borderRadius:8,border:`1px solid ${on?'#60a5fa':'var(--border)'}`,background:on?'rgba(96,165,250,.15)':'transparent',color:on?'#60a5fa':'var(--text)',fontSize:13,fontWeight:700,cursor:'pointer'}}>{on?'✓ ':''}{o.mat} · {o.assunto}</button>);})}
+        {opcoes.length===0&&<div style={{fontSize:13,color:'var(--text4)'}}>Registre sessões para o app sugerir.</div>}
+      </div>
+    </div>
+  );
+}
+
+function cePhase(t,hoje){
+  const falta=[];
+  if(!t.dominado&&!ceTratadoOk(t)){
+    if(!(t.trat&&t.trat.coment))falta.push('comentário');
+    if(!String(t.regra||'').trim())falta.push('regra');
+    if(cePedeCard(t)&&!(t.trat&&t.trat.card))falta.push('card');
+  }
+  const base={falta,tratar:falta.length>0};
+  if(t.dominado){
+    if(t.reteste&&!t.retestado){
+      const d=difDias(hoje,t.reteste);
+      if(d<=0)return{...base,k:'hoje',cor:'#60a5fa',txt:'🧪 reteste de 30 dias: hoje',ord:0};
+      return{...base,k:'dom',cor:'#34d399',txt:`✅ dominado${t.dominadoEm?` em ${fmtDM(t.dominadoEm)}`:''} · 🧪 reteste em ${d}d (${fmtDM(t.reteste)})`,ord:0};
+    }
+    return{...base,k:'dom',cor:'#34d399',txt:`✅ dominado${t.dominadoEm?` em ${fmtDM(t.dominadoEm)}`:''}${t.retestado?' · reteste ok':''}${t.semProva?' · sem prova':''}`,ord:0};
+  }
+  const st=statusProxItem(t,hoje);const ac=`${t.seqOk||0}/2 acertos`;
+  if(st.venc)return{...base,k:'hoje',cor:'#f87171',txt:`${st.txt} · ${ac}`,ord:0};
+  if(!t.prox)return{...base,k:'ag',cor:'#94a3b8',txt:'sem agenda — faça uma tentativa',ord:999999};
+  return{...base,k:'ag',cor:'#94a3b8',txt:`⏳ ${st.txt} · ${ac}`,ord:difDias(hoje,t.prox)};
+}
+
+function CEFila({onIrRevisao}){
+  const mono="'DM Mono',monospace";const hoje=getDK();
+  const[f,setF]=useState('abertos');const[aberto,setAberto]=useState(null);
+  const todos=ceItens().filter(t=>CE_MATS.includes(t.mat)).map(t=>({t,p:cePhase(t,hoje)}));
+  const cont={abertos:todos.filter(x=>!x.t.dominado).length,tratar:todos.filter(x=>x.p.tratar).length,ag:todos.filter(x=>x.p.k==='ag').length,hoje:todos.filter(x=>x.p.k==='hoje').length,dom:todos.filter(x=>x.t.dominado).length};
+  let lista=todos.filter(x=>f==='abertos'?!x.t.dominado:f==='tratar'?x.p.tratar:f==='dom'?!!x.t.dominado:x.p.k===f);
+  lista=lista.sort((a,b)=>f==='dom'?String(b.t.dominadoEm||'').localeCompare(String(a.t.dominadoEm||'')):((a.p.k==='hoje'?0:1)-(b.p.k==='hoje'?0:1))||(a.p.ord-b.p.ord)||((b.t.reinc||0)-(a.t.reinc||0)));
+  const FIL=[['abertos','Abertos'],['tratar','Sem tratar'],['ag','Aguardando'],['hoje','Hoje'],['dom','Dominados']];
+  const antigos=ceAtivosAntigos();const max=40;
+  return(
+    <div>
+      <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(255,255,255,.03)',border:'1px solid var(--border)',marginBottom:12}}>
+        <div style={{fontSize:13,color:'#60a5fa',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>📚 FILA — EM QUE ETAPA ESTÁ CADA ERRO</div>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:8}}>Aqui estão todos os erros que vieram dos Cadernos, não só os de hoje. Cada um mostra a etapa: o que falta tratar, quando volta e quantos acertos já tem (precisa de 2 em dias diferentes para sair).</div>
+        <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
+          {FIL.map(([id,l])=>{const on=f===id;return(
+            <button key={id} onClick={()=>setF(id)} style={{padding:'7px 10px',borderRadius:8,fontSize:13,fontWeight:800,cursor:'pointer',border:`1px solid ${on?'#60a5fa':'var(--border)'}`,background:on?'rgba(96,165,250,.18)':'transparent',color:on?'#60a5fa':'var(--text4)'}}>{l} <span style={{fontFamily:mono}}>{cont[id]}</span></button>);})}
+        </div>
+      </div>
+      {lista.length===0&&<div style={{padding:'12px 14px',borderRadius:12,border:'1px dashed var(--border)',fontSize:14,color:'var(--text4)',lineHeight:1.5,marginBottom:12}}>{todos.length===0?'Ainda não há erros dos Cadernos. Grave uma sessão com erros na aba ✍️ Anotar e eles aparecem aqui.':'Nenhum erro neste filtro.'}</div>}
+      {lista.slice(0,max).map(({t,p})=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const lk=ceCodLink(t.cod);const on=aberto===t.id;return(
+        <div key={t.id} onClick={()=>setAberto(on?null:t.id)} style={{padding:'10px 12px',borderRadius:10,border:'1px solid var(--border)',borderLeft:`5px solid ${p.cor}`,background:'rgba(255,255,255,.02)',marginBottom:6,cursor:'pointer'}}>
+          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · criado {t.dia===hoje?'hoje':fmtDM(t.dia)}{t.fragil?' · acerto com dúvida/chute':''}</div>
+          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.assunto}{(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
+          <div style={{fontSize:13,color:p.cor,marginTop:2,fontWeight:700}}>{p.txt}</div>
+          {p.tratar&&<div style={{fontSize:12,color:'#fb923c',marginTop:2}}>🧰 falta tratar: {p.falta.join(', ')}</div>}
+          {on&&<div style={{marginTop:6,paddingTop:6,borderTop:'1px solid rgba(148,163,184,.14)',fontSize:13,color:'#c2ccd8',lineHeight:1.5}} onClick={e=>e.stopPropagation()}>
+            {cs&&<div style={{color:cs.cor}}>{cs.ic} {cs.l} — {cs.rem}</div>}
+            <div>✍️ {String(t.regra||'').trim()||'(sem regra escrita)'}</div>
+            {t.cod&&<div style={{marginTop:2}}>{lk?<a href={lk} target="_blank" rel="noreferrer" style={{color:'#60a5fa'}}>🔗 abrir a questão</a>:<span style={{fontFamily:mono}}>📌 {t.cod}</span>}</div>}
+            <div style={{fontSize:12,color:'var(--text4)',marginTop:2}}>{t.tentativas||1} tentativa(s) · {t.acertei||0} acerto(s) nas revisões</div>
+          </div>}
+        </div>);})}
+      {lista.length>max&&<div style={{fontSize:12,color:'var(--text4)',padding:'2px 2px 8px'}}>+ {lista.length-max} abaixo destes.</div>}
+      {antigos>0&&<div onClick={onIrRevisao} style={{padding:'10px 13px',borderRadius:10,border:'1px solid rgba(167,139,250,.4)',background:'rgba(167,139,250,.07)',fontSize:13,color:'#c2ccd8',lineHeight:1.5,cursor:'pointer',marginTop:4}}>📕 Há mais <b>{antigos}</b> erro(s) antigos que vêm da aba <b>Erros do TEC</b> (Revisão). Eles não entram nesta fila nem na conta de 30. Toque para ver.</div>}
+    </div>
+  );
+}
+
+const GURUJA_SIGLA_APP={DPREV:'Dir. Previdenciário',DCON:'Dir. Constitucional',DADM:'Dir. Administrativo',DCIV:'Dir. Civil',DPEN:'Dir. Penal',AFO:'Dir. Financeiro / AFO',PORT:'Português',TINFO:'Tecnologia da Informação',LTE:'Legislação Tributária Estadual',DEMP:'Direito Empresarial (Comercial)',ETICA:'Ética Pública',GEO:'Conhecimentos Regionais de SC',RETRI:'Reforma Tributária',CTBGA:'Contabilidade Geral',AUD:'Auditoria',DTRIB:'Dir. Tributário',RLOG:'Raciocínio Lógico'};
+// ── Pontos que no RITY OS vêm do Guruja/plano: aqui ficam vazios (o caderno não depende deles) ──
+const snapGuruja=()=>null;
+const PLANO_RAW=[];
+const CE_LIMITE_ATIVOS=30;
+// ── Matérias criadas por você neste app (sincroniza com a nuvem e vale também no RITY OS) ──
+try{(lsGet('ce_mats_extra',[])||[]).forEach(m=>{if(m&&!CE_MATS.includes(m))CE_MATS.push(m);});}catch(e){}
+function ceNovaMateria(){
+  let n=window.prompt('Nome da nova matéria (ex.: Direito Eleitoral, Informática…)');
+  n=(n||'').trim().replace(/\s+/g,' ').slice(0,60);
+  if(!n)return '';
+  const ja=CE_MATS.find(m=>m.toLowerCase()===n.toLowerCase());
+  if(ja)return ja;
+  CE_MATS.push(n);
+  try{const ex=lsGet('ce_mats_extra',[])||[];if(!ex.includes(n))lsSet('ce_mats_extra',[...ex,n]);}catch(e){}
+  return n;
+}
+
+class ErrorBoundary extends React.Component{
+  constructor(p){super(p);this.state={crashed:false,msg:''};}
+  static getDerivedStateFromError(e){return{crashed:true,msg:String(e)};}
+  render(){
+    if(this.state.crashed)return(
+      <div style={{position:'fixed',inset:0,background:'#3a4556',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:24,gap:16,textAlign:'center'}}>
+        <div style={{fontSize:40}}>⚠️</div>
+        <div style={{fontFamily:"'DM Serif Display',serif",color:'#fbbf24',fontSize:21}}>Algo deu errado</div>
+        <div style={{fontSize:14,color:'#b4c0d1',maxWidth:320,lineHeight:1.8,fontFamily:"'DM Mono',monospace"}}>{this.state.msg}</div>
+        <button onClick={()=>window.location.reload()} style={{padding:'12px 28px',borderRadius:10,border:'none',background:'#fbbf24',color:'#050a14',fontSize:15,fontWeight:800,cursor:'pointer'}}>🔄 Recarregar</button>
+      </div>
+    );
+    return this.props.children;
+  }
+}
+
+// ─── Nuvem (mesma configuração do RITY OS) ───
+function ModalNuvem({fechar}){
+  const mono="'DM Mono',monospace";
+  const[url,setUrl]=useState(()=>{try{return localStorage.getItem(SUPA_URL_LS)||'';}catch(e){return '';}});
+  const[key,setKey]=useState(()=>{try{return localStorage.getItem(SUPA_KEY_LS)||'';}catch(e){return '';}});
+  const[load,setLoad]=useState(false);const[msg,setMsg]=useState('');
+  const inp={width:'100%',padding:'10px 11px',borderRadius:8,border:'1px solid var(--border2)',background:'var(--card2)',color:'var(--text)',fontSize:14,fontFamily:mono,marginBottom:8,boxSizing:'border-box'};
+  return(
+    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,.7)',zIndex:200,display:'flex',alignItems:'flex-end',justifyContent:'center'}} onClick={fechar}>
+      <div onClick={e=>e.stopPropagation()} style={{width:'100%',maxWidth:520,maxHeight:'88vh',overflowY:'auto',background:'var(--bg2)',borderRadius:'16px 16px 0 0',padding:'16px 16px 24px',borderTop:'1px solid var(--border2)'}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+          <div style={{fontSize:16,fontWeight:900,color:'#60a5fa',fontFamily:mono}}>☁️ NUVEM</div>
+          <button onClick={fechar} style={{border:'none',background:'transparent',color:'var(--text4)',fontSize:22,cursor:'pointer'}}>✕</button>
+        </div>
+        <div style={{fontSize:14,color:'var(--text4)',lineHeight:1.65,marginBottom:12}}>
+          Este app usa <b style={{color:'var(--text)'}}>os mesmos dados do RITY OS</b>. No aparelho em que você já usa o RITY OS, isto já vem conectado. Em um aparelho novo, cole aqui o mesmo endereço e a mesma chave que estão em ⚙️ do RITY OS.
+        </div>
+        <div style={{fontSize:13,color:Sync.isConfigured()?'#34d399':'#fbbf24',fontFamily:mono,marginBottom:10}}>{Sync.isConfigured()?'✅ Conectado à nuvem':'⚠️ Sem nuvem neste aparelho — os erros ficam só aqui'}</div>
+        <input value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://xxxx.supabase.co" style={inp}/>
+        <input value={key} onChange={e=>setKey(e.target.value)} placeholder="sb_publishable_… ou eyJhbGci…" style={inp}/>
+        <button disabled={load||!url.trim()||!key.trim()} onClick={async()=>{
+          setLoad(true);Sync.saveCfg(url,key);const ok=await Sync.init();setLoad(false);
+          if(ok&&Sync._changed&&Sync._changed.length){window.location.reload();return;}
+          setMsg(ok?'✅ Conectado! Dados em dia.':'❌ Não conectou. Confira o endereço e a chave.');
+        }} style={{width:'100%',padding:'12px',borderRadius:9,border:'none',background:url.trim()&&key.trim()?'#60a5fa':'rgba(148,163,184,.22)',color:'#0f172a',fontSize:15,fontWeight:800,cursor:'pointer'}}>{load?'⏳ Conectando…':'☁️ Salvar e conectar'}</button>
+        {Sync.isConfigured()&&<button disabled={load} onClick={async()=>{setLoad(true);const ok=await Sync.init();setLoad(false);if(ok&&Sync._changed&&Sync._changed.length){window.location.reload();}else setMsg(ok?'✅ Já estava tudo igual.':'❌ Não consegui falar com a nuvem.');}} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'1px solid var(--border2)',background:'transparent',color:'var(--text)',fontSize:14,fontWeight:700,cursor:'pointer'}}>🔄 Buscar agora o que mudou</button>}
+        {msg&&<div style={{marginTop:10,fontSize:14,color:'var(--text)',lineHeight:1.5}}>{msg}</div>}
+      </div>
+    </div>
+  );
+}
+
+// ─── APP ───
+function App(){
+  const SUBS=['anotar','tratar','refazer','fila','semana'];
+  const mono="'DM Mono',monospace";
+  const[,setV]=useState(0);const mud=()=>setV(x=>x+1);
+  const[sub,setSubS]=useState(()=>{try{const x=sessionStorage.getItem('cad_sub');return SUBS.includes(x)?x:'anotar';}catch(e){return 'anotar';}});
+  const setSub=x=>{setSubS(x);try{sessionStorage.setItem('cad_sub',x);}catch(e){}window.scrollTo&&0;};
+  const[syncSt,setSyncSt]=useState('idle');const[nuvem,setNuvem]=useState(false);
+  const[darkMode,setDarkMode]=useState(()=>{try{return localStorage.getItem('theme_mode')!=='light';}catch(e){return true;}});
+  useEffect(()=>{
+    if(darkMode){document.body.classList.remove('light');document.body.classList.add('dark');}
+    else{document.body.classList.remove('dark');document.body.classList.add('light');}
+    try{lsSet('theme_mode',darkMode?'dark':'light');}catch(e){}
+  },[darkMode]);
+  const addHoras=e=>{try{lsSet('horas',[...lsGet('horas',[]),e]);}catch(x){}};
+  useEffect(()=>{
+    Sync.onStatus(s=>setSyncSt(s));
+    const aplicar=ok=>{
+      if(!ok)return;
+      try{if(Sync._changed&&Sync._changed.length){const u=parseInt(sessionStorage.getItem('cad_rl')||'0');if(Date.now()-u>20000){sessionStorage.setItem('cad_rl',String(Date.now()));window.location.reload();return;}}}catch(e){}
+      mud();
+    };
+    if(Sync.isConfigured()){Sync.init().then(aplicar);}
+    try{let ult=Date.now();document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState!=='visible'||!Sync.isConfigured())return;
+      if(Date.now()-ult<45000)return;ult=Date.now();Sync.init().then(aplicar);
+    });}catch(e){}
+  },[]);
+  const ativos=ceAtivosCad();const antigos=ceAtivosAntigos();const sem=semanaChave();const pr=lsGet('ce_prioridade',null);
+  const nTratar=ceSemTratar().length,nRef=ceVencidos().length;
+  const nFila=ceItens().filter(t=>!t.dominado&&CE_MATS.includes(t.mat)).length;
+  const NAV=[
+    {id:'anotar',e:'✍️',l:'Anotar',n:0,cor:'#60a5fa'},
+    {id:'tratar',e:'🧰',l:'Tratar',n:nTratar,cor:'#fb923c'},
+    {id:'refazer',e:'🔁',l:'Refazer',n:nRef,cor:'#f87171'},
+    {id:'fila',e:'📚',l:'Fila',n:nFila,cor:'#94a3b8'},
+    {id:'semana',e:'📊',l:'Semana',n:0,cor:'#60a5fa'},
+  ];
+  const vazio=(t,msg)=><div style={{padding:'14px',borderRadius:12,border:'1px dashed var(--border)',fontSize:14,color:'var(--text4)',lineHeight:1.6,marginBottom:12}}><b style={{color:'#34d399'}}>✅ {t}</b><br/>{msg}</div>;
+  const irRitys=()=>{window.location.href='../';};
+  const bot=(onClick,txt,tit)=><button onClick={onClick} title={tit} style={{width:32,height:32,borderRadius:'50%',border:'1px solid var(--border2)',background:'var(--card2)',color:'var(--text3)',fontSize:16,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}}>{txt}</button>;
+  return(
+    <div style={{display:'flex',flexDirection:'column',height:'100dvh',background:'var(--bg)'}}>
+      <div style={{padding:'10px 14px 8px',background:'var(--header-bg)',borderBottom:'1px solid var(--header-border)',flexShrink:0}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div style={{display:'flex',alignItems:'center',gap:8}}>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:19,color:'#fbbf24',letterSpacing:'1px',fontWeight:700}}>CADERNOS</div>
+            <div title={syncSt==='ok'?'Sincronizado':syncSt==='syncing'?'Sincronizando':syncSt==='error'?'Erro na nuvem':Sync.isConfigured()?'Nuvem conectada':'Sem nuvem'} style={{width:8,height:8,borderRadius:'50%',background:syncSt==='ok'?'#34d399':syncSt==='syncing'?'#fbbf24':syncSt==='error'?'#f87171':'#aab6c8'}}/>
+          </div>
+          <div style={{display:'flex',gap:8}}>
+            {bot(irRitys,'⚖️','Abrir o RITY OS')}
+            {bot(()=>setDarkMode(v=>!v),darkMode?'☀️':'🌙','Tema')}
+            {bot(()=>setNuvem(true),'☁️','Nuvem')}
+          </div>
+        </div>
+        <div style={{display:'flex',gap:12,fontSize:13,fontFamily:mono,marginTop:6,flexWrap:'wrap'}}>
+          <span style={{color:ativos>CE_LIMITE_ATIVOS?'#f87171':'var(--text)'}}>📦 {ativos}/{CE_LIMITE_ATIVOS} abertos</span>
+          <span onClick={()=>setSub('tratar')} style={{color:'#fb923c',cursor:'pointer'}}>🧰 {nTratar} sem tratar</span>
+          <span onClick={()=>setSub('refazer')} style={{color:'#f87171',cursor:'pointer'}}>🔁 {nRef} p/ refazer</span>
+        </div>
+      </div>
+      <div style={{flex:1,overflowY:'auto',padding:'14px 14px 0',background:'var(--bg)'}}>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.6,marginBottom:10}}>
+          <b style={{color:'#c2ccd8'}}>Caminho de um erro:</b> ✍️ anotar → 🧰 tratar (no mesmo dia) → 🔁 refazer amanhã → 🔁 refazer em 7 dias → ✅ sai do caderno com 2 acertos em dias diferentes → 🧪 reteste em 30 dias. Errou em qualquer refazer: volta amanhã.
+        </div>
+        {ativos>CE_LIMITE_ATIVOS&&<div style={{fontSize:13,color:'#f87171',marginBottom:10,lineHeight:1.5}}>⚠️ O caderno passou de {CE_LIMITE_ATIVOS} erros abertos. Pare de alimentar e limpe: refaça os vencidos antes de uma bateria nova. Um caderno que não cabe numa revisão por semana deixa de funcionar.</div>}
+        {antigos>0&&<div style={{fontSize:12,color:'var(--text4)',marginBottom:10}}>Fora desta conta: {antigos} erro(s) antigos de “Erros do TEC” no RITY OS.</div>}
+        {pr&&pr.semana===sem&&<div style={{fontSize:14,color:'#60a5fa',fontWeight:800,marginBottom:10}}>🎯 Prioridade da semana: {pr.mat} · {pr.assunto}</div>}
+        {sub==='anotar'&&<CadernosErros onAddHoras={addHoras} onMudou={mud} onIrTratar={()=>setSub('tratar')}/>}
+        {sub==='tratar'&&(nTratar>0?<CETratar onMudou={mud}/>:vazio('Nada para tratar.','Todo erro novo aparece aqui logo depois que você grava uma sessão com erros na aba ✍️ Anotar. Tratar é: ler o comentário, escrever a regra e, quando o erro pede, criar o card.'))}
+        {sub==='refazer'&&<CERefazer onAddHoras={addHoras} onMudou={mud}/>}
+        {sub==='fila'&&<CEFila onIrRevisao={irRitys}/>}
+        {sub==='semana'&&<CEFechamento/>}
+        <div style={{height:90}}/>
+      </div>
+      <div style={{position:'fixed',bottom:0,left:0,right:0,background:'var(--header-bg)',borderTop:'1px solid var(--header-border)',display:'flex',zIndex:50,paddingBottom:'env(safe-area-inset-bottom)'}}>
+        {NAV.map(x=>{const on=sub===x.id;return(
+          <button key={x.id} onClick={()=>setSub(x.id)} style={{flex:1,padding:'9px 2px 7px',border:'none',background:'transparent',cursor:'pointer',display:'flex',flexDirection:'column',alignItems:'center',gap:2,position:'relative'}}>
+            {x.n>0&&<div style={{position:'absolute',top:3,right:'10%',minWidth:17,height:17,borderRadius:9,background:x.cor,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,color:'#0f172a',fontWeight:900,fontFamily:mono,padding:'0 3px'}}>{x.n}</div>}
+            <span style={{fontSize:on?21:18,transition:'font-size .15s'}}>{x.e}</span>
+            <span style={{fontSize:13,fontFamily:mono,fontWeight:on?800:400,color:on?x.cor:'#aab6c8'}}>{x.l}</span>
+            {on&&<div style={{position:'absolute',top:0,left:'10%',right:'10%',height:2,borderRadius:1,background:x.cor}}/>}
+          </button>);})}
+      </div>
+      {nuvem&&<ModalNuvem fechar={()=>setNuvem(false)}/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <ErrorBoundary><App/></ErrorBoundary>
+);
+</script>
+</body>
+</html>
