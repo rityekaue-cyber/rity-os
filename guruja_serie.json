@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-16T07:11:26Z",
+  "gerado_em": "2026-12-17T07:11:47Z",
   "mat": {
    "PORT": {
     "q": 107,
@@ -17,12 +17,12 @@
    "TINFO": {
     "q": 148,
     "a": 125,
-    "min": 2070
+    "min": 2370
    },
    "AUD": {
     "q": 50,
     "a": 46,
-    "min": 980
+    "min": 1070
    },
    "DPEN": {
     "q": 60,
@@ -57,7 +57,7 @@
    "RLOG": {
     "q": 0,
     "a": 0,
-    "min": 510
+    "min": 570
    },
    "MATFI": {
     "q": 0,
@@ -66,15 +66,15 @@
    }
   },
   "tipo": {
-   "Teoria": 2900,
+   "Teoria": 3020,
    "Questões": 2820,
-   "Mapeamento": 600,
-   "Revisão": 600,
+   "Mapeamento": 780,
+   "Revisão": 690,
    "Teste": 360,
    "Reforços": 150,
-   "Aprofundamentos": 135
+   "Aprofundamentos": 195
   },
-  "atividades": 95
+  "atividades": 99
  },
  "dias": {
   "2026-11-12": {
@@ -770,6 +770,32 @@
     "Teoria": 120,
     "Questões": 180,
     "Aprofundamentos": 45
+   }
+  },
+  "2026-12-16": {
+   "atividades": 4,
+   "mat": {
+    "TINFO": {
+     "q": 0,
+     "a": 0,
+     "min": 300
+    },
+    "AUD": {
+     "q": 0,
+     "a": 0,
+     "min": 90
+    },
+    "RLOG": {
+     "q": 0,
+     "a": 0,
+     "min": 60
+    }
+   },
+   "tipo": {
+    "Teoria": 120,
+    "Mapeamento": 180,
+    "Revisão": 90,
+    "Aprofundamentos": 60
    }
   }
  }
