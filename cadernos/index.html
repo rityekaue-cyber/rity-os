@@ -4921,6 +4921,78 @@ class ErrorBoundary extends React.Component{
   }
 }
 
+// ── Backup em arquivo: dados do Cadernos e do RITY OS (nunca as chaves da nuvem nem a da IA) ──
+const BKP_EXTRAS=['ce_rascunho','rev_manual','rev_discursiva','rev_urgentes','rev_sem_items','banco_tarefas','eventos_semana','ia_decisoes_historico','historico_ausencias','meta_horas_sem','guruja_assuntos','passiva_dia'];
+const bkpPermitida=k=>SYNC_KEYS.includes(k)||BKP_EXTRAS.includes(k)||k.startsWith('anki_feito_');
+const bkpNumErros=raw=>{try{return JSON.parse(raw).filter(t=>t&&t.origem==='caderno_erros').length;}catch(e){return 0;}};
+function baixarBackup(prefixo){
+  const dados={};Object.keys(localStorage).filter(bkpPermitida).forEach(k=>{dados[k]=localStorage.getItem(k);});
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const nome=`${prefixo}-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}h${p(d.getMinutes())}.json`;
+  const url=URL.createObjectURL(new Blob([JSON.stringify({app:'cadernos-backup',v:1,em:d.toISOString(),dados})],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  return{nome,erros:bkpNumErros(dados.rev_caderno)};
+}
+function lerBackup(texto){
+  let b=null;try{b=JSON.parse(texto);}catch(e){}
+  if(!b||b.app!=='cadernos-backup'||!b.dados)throw new Error('este arquivo não é um backup do Cadernos.');
+  const itens=Object.entries(b.dados).filter(([k,v])=>bkpPermitida(k)&&typeof v==='string');
+  if(!itens.length)throw new Error('o backup está vazio.');
+  const cad=itens.find(([k])=>k==='rev_caderno');
+  if(cad){let l=null;try{l=JSON.parse(cad[1]);}catch(e){}if(!Array.isArray(l))throw new Error('a lista de erros do arquivo está corrompida.');}
+  return{em:Date.parse(b.em)||0,itens};
+}
+async function restaurarBackup({em,itens}){
+  const ts=String(Sync.isConfigured()?Date.now():em);
+  for(const[k,v]of itens){
+    localStorage.setItem(k,v);
+    localStorage.setItem('__ts_'+k,ts);
+    localStorage.setItem('__base_'+k,'backup'); // na próxima sincronização vale o mais recente entre este dado e o da nuvem
+  }
+  if(!Sync.isOk())return;
+  for(const[k,v]of itens){
+    if(!SYNC_KEYS.includes(k))continue;
+    try{const val=JSON.parse(v);const{error}=await _sc.from('rity_os').upsert({key:k,value:val,updated_at:new Date().toISOString()},{onConflict:'key'});if(!error)_setBase(k,canon(val));}catch(e){}
+  }
+}
+
+function BackupArquivo(){
+  const[msg,setMsg]=useState('');const[ocupado,setOcupado]=useState(false);
+  const bt={width:'100%',padding:'14px',borderRadius:12,fontSize:17,fontWeight:700,cursor:'pointer',marginBottom:10};
+  const exportar=()=>{
+    try{const r=baixarBackup('cadernos-backup');setMsg(`Arquivo ${r.nome} baixado, com ${r.erros} erro(s) do caderno. Ele fica na pasta Downloads.`);}
+    catch(e){setMsg('Não consegui exportar: '+e.message);}
+  };
+  const importar=async ev=>{
+    const campo=ev.target,arq=campo.files&&campo.files[0];if(!arq)return;
+    try{
+      const b=lerBackup(await arq.text());
+      const cad=b.itens.find(([k])=>k==='rev_caderno');
+      const quando=b.em?new Date(b.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'data desconhecida';
+      if(!window.confirm(`Importar o backup de ${quando}?\n\nErros do caderno no arquivo: ${cad?bkpNumErros(cad[1]):0}\nErros do caderno aqui: ${bkpNumErros(localStorage.getItem('rev_caderno'))}\n\nOs dados do Cadernos e do RITY OS neste navegador serão substituídos pelos do arquivo. Antes, o app baixa uma cópia do que está aqui. Feche o RITY OS se estiver aberto em outra aba.`))return;
+      setOcupado(true);
+      baixarBackup('antes-de-importar');
+      await restaurarBackup(b);
+      window.alert('Backup importado. O app vai recarregar.');
+      window.location.reload();
+    }catch(e){setMsg('Não importei: '+e.message);setOcupado(false);}
+    finally{campo.value='';}
+  };
+  return(
+    <div style={{marginTop:18,paddingTop:14,borderTop:'1px solid #5b6b8c'}}>
+      <div style={{fontSize:18,fontWeight:700,color:'#ffe27a',marginBottom:6}}>Backup em arquivo</div>
+      <div style={{fontSize:15,color:'#d6deeb',lineHeight:1.6,marginBottom:12}}>Exportar baixa um arquivo com os dados do Cadernos e do RITY OS deste navegador. Importar troca os dados daqui pelos do arquivo. As chaves da nuvem e da IA não entram no arquivo.</div>
+      <button onClick={exportar} disabled={ocupado} style={{...bt,border:'none',background:'#7ee8b0',color:'#0b1220'}}>⬇️ Exportar backup</button>
+      <label style={{...bt,display:'block',textAlign:'center',border:'1.5px solid #8cc8ff',background:'#1e2a42',color:'#f8fafc'}}>
+        {ocupado?'Importando…':'⬆️ Importar backup'}
+        <input type="file" accept=".json,application/json" onChange={importar} disabled={ocupado} style={{position:'absolute',width:1,height:1,opacity:0}}/>
+      </label>
+      {msg&&<div role="status" style={{fontSize:16,color:'#f8fafc',lineHeight:1.5}}>{msg}</div>}
+    </div>
+  );
+}
+
 function ModalNuvem({fechar}){
   const[url,setUrl]=useState(()=>{try{return localStorage.getItem(SUPA_URL_LS)||'';}catch(e){return '';}});
   const[key,setKey]=useState(()=>{try{return localStorage.getItem(SUPA_KEY_LS)||'';}catch(e){return '';}});
@@ -4943,9 +5015,10 @@ function ModalNuvem({fechar}){
           setLoad(true);Sync.saveCfg(url,key);const ok=await Sync.init();setLoad(false);
           if(ok&&Sync._changed&&Sync._changed.length){window.location.reload();return;}
           setMsg(ok?'Conectado! Dados em dia.':'Não conectou. Confira o endereço e a chave.');
-        }} style={{width:'100%',padding:'14px',borderRadius:12,border:'none',background:url.trim()&&key.trim()?'#8cc8ff':'#3b4a68',color:'#0b1220',fontSize:17,fontWeight:700,cursor:'pointer'}}>{load?'Conectando…':'Salvar e conectar'}</button>
+        }} style={{width:'100%',padding:'14px',borderRadius:12,border:'none',background:url.trim()&&key.trim()?'#8cc8ff':'#3b4a68',color:url.trim()&&key.trim()?'#0b1220':'#f8fafc',fontSize:17,fontWeight:700,cursor:'pointer'}}>{load?'Conectando…':'Salvar e conectar'}</button>
         {Sync.isConfigured()&&<button disabled={load} onClick={async()=>{setLoad(true);const ok=await Sync.init();setLoad(false);if(ok&&Sync._changed&&Sync._changed.length){window.location.reload();}else setMsg(ok?'Já estava tudo igual.':'Não consegui falar com a nuvem.');}} style={{width:'100%',marginTop:10,padding:'13px',borderRadius:12,border:'1.5px solid #5b6b8c',background:'transparent',color:'#f8fafc',fontSize:16,fontWeight:700,cursor:'pointer'}}>Buscar agora o que mudou</button>}
         {msg&&<div style={{marginTop:12,fontSize:16,color:'#f8fafc',lineHeight:1.5}}>{msg}</div>}
+        <BackupArquivo/>
       </div>
     </div>
   );
@@ -5100,7 +5173,7 @@ function App(){
           </div>
           <div style={{display:'flex',gap:8}}>
             {bot(irRity,'M12 4v16 M6 20h12 M5 8h14 M5 8l-3 7a3 3 0 0 0 6 0L5 8z M19 8l-3 7a3 3 0 0 0 6 0l-3-7z','Abrir o RITY OS')}
-            {bot(()=>setNuvem(true),'M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.7 1A3.5 3.5 0 0 1 17 18H7z','Configurar a nuvem')}
+            {bot(()=>setNuvem(true),'M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.7 1A3.5 3.5 0 0 1 17 18H7z','Nuvem e backup')}
           </div>
         </div>
         <div style={{display:'flex',gap:8,whiteSpace:'nowrap',overflowX:'auto'}}>
