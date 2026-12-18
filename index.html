@@ -6810,9 +6810,9 @@ try{(JSON.parse(localStorage.getItem('ce_mats_extra')||'[]')||[]).forEach(m=>{if
 
 const ceItens=()=>lsGet('rev_caderno',[]).filter(t=>t&&t.origem==='caderno_erros');
 const cePedeCard=t=>t.causa==='nao_sabia'||t.causa==='pegadinha'||(t.reinc||0)>=2;
-const ceTratadoOk=t=>!!t.tratado||(!!(t.trat&&t.trat.coment)&&!!String(t.regra||'').trim()&&(!cePedeCard(t)||!!(t.trat&&t.trat.card)));
+const ceTratadoOk=t=>!!t.tratado||!!(t.trat&&(t.trat.coment||t.trat.card||t.trat.regraOk));
 const ceSemTratar=()=>ceItens().filter(t=>!t.dominado&&!ceTratadoOk(t));
-const ceVencidos=()=>{const h=getDK();return ceItens().filter(t=>statusProxItem(t,h).venc);};
+const ceVencidos=()=>{const h=getDK();return ceItens().filter(t=>statusProxItem(t,h).venc&&(t.dominado||ceTratadoOk(t)));};
 const ceAtivosTotal=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&CE_MATS.includes(t.mat)).length;
 const ceAtivosCad=()=>ceItens().filter(t=>!t.dominado&&CE_MATS.includes(t.mat)).length;
 const ceAtivosAntigos=()=>lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&t.origem!=='caderno_erros'&&EDITAL_MATS.includes(t.mat)).length;

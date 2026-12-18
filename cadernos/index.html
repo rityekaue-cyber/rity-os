@@ -3147,7 +3147,7 @@ const ceTratadoOk=t=>!!t.tratado||!!(t.trat&&(t.trat.coment||t.trat.card||t.trat
 
 const ceSemTratar=()=>ceItens().filter(t=>!t.dominado&&!ceTratadoOk(t));
 
-const ceVencidos=()=>{const h=getDK();return ceItens().filter(t=>statusProxItem(t,h).venc);};
+const ceVencidos=()=>{const h=getDK();return ceItens().filter(t=>statusProxItem(t,h).venc&&(t.dominado||ceTratadoOk(t)));};
 
 const ceAtivosCad=()=>ceItens().filter(t=>!t.dominado&&CE_MATS.includes(t.mat)).length;
 
@@ -3232,7 +3232,7 @@ function CERefazer({onAddHoras,onMudou}){
   return(
     <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(248,113,113,.06)',border:'1px solid rgba(248,113,113,.35)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#f87171',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🔁 REFAZER HOJE · {ceVencidos().length}</div>
-      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Erros que chegaram na data de voltar: amanhã e, se você acertar, de novo em 7 dias. 2 acertos (≥ 80%) em dias diferentes tiram o erro do caderno; um reteste em 30 dias confirma. Errou, volta amanhã e a contagem zera. Os reincidentes vêm primeiro. Refaça a questão sem olhar a sua regra e só então confira.{ceVencidos().length>10?` Mostrando os 10 mais urgentes de ${ceVencidos().length}.`:''}</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Aqui entram só os erros que já foram tratados e chegaram na data de voltar (os não tratados ficam na aba Tratar). Volta: amanhã e, se você acertar, de novo em 7 dias. 2 acertos (≥ 80%) em dias diferentes tiram o erro do caderno; um reteste em 30 dias confirma. Errou, volta amanhã e a contagem zera. Os reincidentes vêm primeiro. Refaça a questão sem olhar a sua regra e só então confira.{ceVencidos().length>10?` Mostrando os 10 mais urgentes de ${ceVencidos().length}.`:''}</div>
       {devidos.length===0&&<div style={{fontSize:14,color:'#34d399'}}>✅ Nada vencido hoje.</div>}
       {devidos.map(t=>{const lk=ceCodLink(t.cod);const aberto=rev===t.id;const st=statusProxItem(t,hoje);return(
         <div key={t.id} style={{padding:'8px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
