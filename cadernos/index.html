@@ -3143,7 +3143,7 @@ const ceItens=()=>lsGet('rev_caderno',[]).filter(t=>t&&t.origem==='caderno_erros
 
 const cePedeCard=t=>t.causa==='nao_sabia'||t.causa==='pegadinha'||(t.reinc||0)>=2;
 
-const ceTratadoOk=t=>!!t.tratado||(!!(t.trat&&t.trat.coment)&&!!String(t.regra||'').trim()&&(!cePedeCard(t)||!!(t.trat&&t.trat.card)));
+const ceTratadoOk=t=>!!t.tratado||!!(t.trat&&(t.trat.coment||t.trat.card||t.trat.regraOk));
 
 const ceSemTratar=()=>ceItens().filter(t=>!t.dominado&&!ceTratadoOk(t));
 
@@ -3197,7 +3197,7 @@ function CETratar({onMudou}){
   return(
     <div id="ce-tratar" style={{padding:'12px 14px',borderRadius:12,background:'rgba(251,146,60,.08)',border:'2px solid rgba(251,146,60,.5)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#fb923c',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🧰 TRATAR OS ERROS · {lista.length} pendente(s)</div>
-      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco: leia o comentário da questão, escreva a regra e, se o erro pede, crie o card no Anki Profundo. O item sai desta lista quando tudo estiver marcado, mas continua no caderno: amanhã ele volta em 🔁 Refazer.</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco: leia o comentário da questão, escreva a regra e, se o erro pede, crie o card no Anki Profundo. Basta fazer um dos passos (ler o comentário, salvar a regra ou criar o card) para o item sair desta lista. Ele continua no caderno: amanhã ele volta em 🔁 Refazer.</div>
       {lista.slice(0,12).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const tr=t.trat||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
         const temRegra=!!String(t.regra||'').trim();
         return(
@@ -3210,12 +3210,12 @@ function CETratar({onMudou}){
           {!lk&&t.cod&&<div style={{fontSize:13,color:'#c2ccd8',fontFamily:mono}}>📌 {t.cod}</div>}
           {!temRegra&&<div style={{display:'flex',gap:6,marginTop:6}}>
             <input value={regras[t.id]||''} onChange={e=>setRegras(r=>({...r,[t.id]:e.target.value}))} placeholder="Escreva a regra (o que lembrar, artigo, exceção)" style={{flex:1,minWidth:0,padding:'8px 9px',borderRadius:7,border:'1px solid rgba(251,146,60,.4)',background:'rgba(251,146,60,.06)',color:'#f1f5f9',fontSize:14,outline:'none'}}/>
-            <button onClick={()=>{const v=String(regras[t.id]||'').trim();if(v)salva(t.id,x=>({...x,regra:v,obs:x.obs||v}));}} style={{padding:'8px 11px',borderRadius:7,border:'none',background:'#fb923c',color:'#0f172a',fontSize:13,fontWeight:900,cursor:'pointer'}}>salvar</button>
+            <button onClick={()=>{const v=String(regras[t.id]||'').trim();if(v)salva(t.id,x=>({...x,regra:v,obs:x.obs||v,trat:{...(x.trat||{}),regraOk:true}}));}} style={{padding:'8px 11px',borderRadius:7,border:'none',background:'#fb923c',color:'#0f172a',fontSize:13,fontWeight:900,cursor:'pointer'}}>salvar</button>
           </div>}
           {temRegra&&<div style={{fontSize:13,color:'#c2ccd8',marginTop:4,lineHeight:1.4}}>✍️ {t.regra}</div>}
           <div style={{display:'flex',gap:5,marginTop:6,flexWrap:'wrap'}}>
             <button onClick={()=>tick(t,'coment')} style={ck(tr.coment,'#34d399')}>{tr.coment?'✓':'☐'} 📖 Li o comentário</button>
-            <span style={ck(temRegra,'#34d399')}>{temRegra?'✓':'☐'} ✍️ Regra</span>
+            <button onClick={()=>temRegra&&tick(t,'regraOk')} style={ck(tr.regraOk,'#34d399')}>{tr.regraOk?'✓':'☐'} ✍️ Regra{!temRegra?' (escreva e salve)':''}</button>
             {pede&&<button onClick={()=>tick(t,'card')} style={ck(tr.card,'#cc99ff')}>{tr.card?'✓':'☐'} 🃏 Criei o card (Profundo)</button>}
             <button onClick={()=>salva(t.id,x=>({...x,tratado:true}))} style={{padding:'7px 8px',borderRadius:8,fontSize:12,cursor:'pointer',border:'none',background:'transparent',color:'var(--text4)'}}>pular</button>
           </div>
@@ -3310,9 +3310,7 @@ function CadernosLinkCard({onIr}){
 function cePhase(t,hoje){
   const falta=[];
   if(!t.dominado&&!ceTratadoOk(t)){
-    if(!(t.trat&&t.trat.coment))falta.push('comentário');
-    if(!String(t.regra||'').trim())falta.push('regra');
-    if(cePedeCard(t)&&!(t.trat&&t.trat.card))falta.push('card');
+    falta.push('marcar um passo (comentário, regra ou card)');
   }
   const base={falta,tratar:falta.length>0};
   if(t.dominado){
