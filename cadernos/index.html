@@ -128,7 +128,7 @@ body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif !important;font-si
 button,input,select,textarea{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
 button{min-height:40px}
 /* tamanhos mínimos de letra */
-[style*="font-size: 9px"],[style*="font-size: 10px"],[style*="font-size: 11px"]{font-size:14px !important}
+[style*="font-size: 9px"],[style*="font-size: 10px"],[style*="font-size: 11px"]{font-size:15px !important}
 [style*="font-size: 12px"]{font-size:15px !important}
 [style*="font-size: 13px"]{font-size:15px !important}
 [style*="font-size: 14px"]{font-size:16px !important}
@@ -654,7 +654,7 @@ const canonRaw=raw=>{try{return canon(JSON.parse(raw));}catch(e){return String(r
 
 const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length;};
 
-const SYNC_KEYS=['feitos','feitos_dt','fora_feitos','ciclo_volta','cicloNum','horas','horas_dia','dias_trabalho','historico_diario','rev_anki','rev_nlm','rev_caderno','rev_1h30','rev_topicos','anki_meta','dif_base_materias','criticos_manuais','edital_status','guruja_data','plano_semanal','urgentes_ia','ia_hist','theme_mode','ciclo_versao','ciclo_extras','rev_profunda_hist','decisao_cfg','mit','semana_cfg','ia_ajustes','ia_combinados','ia_briefing','ia_fechamentos','ia_dia','alvo_nota','cad_rot','anki_filtro','anki_filtro_hist','lacunas_semana','edital_rs_saiu','rev_sessoes','anki_dias','cad_dias','rev_assuntos','anki_migr','ce_hist','ce_prioridade','ce_mats_extra'];
+const SYNC_KEYS=['feitos','feitos_dt','fora_feitos','ciclo_volta','cicloNum','horas','horas_dia','dias_trabalho','historico_diario','rev_anki','rev_nlm','rev_caderno','rev_1h30','rev_topicos','anki_meta','dif_base_materias','criticos_manuais','edital_status','guruja_data','plano_semanal','urgentes_ia','ia_hist','theme_mode','ciclo_versao','ciclo_extras','rev_profunda_hist','decisao_cfg','mit','semana_cfg','ia_ajustes','ia_combinados','ia_briefing','ia_fechamentos','ia_dia','alvo_nota','cad_rot','anki_filtro','anki_filtro_hist','lacunas_semana','edital_rs_saiu','rev_sessoes','anki_dias','cad_dias','rev_assuntos','anki_migr','ce_hist','ce_prioridade','ce_mats_extra','rev_manual','passiva_dia','ce_anki_cfg'];
 
 const SYNC_VOLATEIS=new Set(['ultimo_acesso','ce_rascunho']);
 
@@ -2182,13 +2182,18 @@ function minutosPorDia(dias){ // {dk:{total,porMat}} a partir do histórico (+ h
 }
 
 const CAUSAS_ERRO=[
-  {id:'nao_sabia',ic:'📚',l:'Não sabia (conteúdo)',cor:'#f87171',rem:'voltar na teoria do ponto e criar card.'},
-  {id:'pegadinha',ic:'🔎',l:'Pegadinha / letra de lei',cor:'#fb923c',rem:'card de lei seca com a palavra exata (artigo, prazo, exceção).'},
+  {id:'nao_sabia',ic:'📚',l:'Não sabia (conteúdo)',cor:'#f87171',rem:'voltar na teoria do ponto e criar card.',card:true},
+  {id:'esqueci',ic:'🕳️',l:'Esqueci (já tinha estudado)',cor:'#7ee8b0',rem:'não precisa de teoria nova: revise os cards e o resumo que já existem.'},
+  {id:'confundi',ic:'🔀',l:'Confundi (A × B)',cor:'#e9a8ff',rem:'estude os dois lado a lado e faça um card comparativo.',card:true},
+  {id:'pegadinha',ic:'🔎',l:'Pegadinha / letra de lei',cor:'#fb923c',rem:'card de lei seca com a palavra exata (artigo, prazo, exceção).',card:true},
   {id:'interpretacao',ic:'🧠',l:'Interpretação do enunciado',cor:'#fbbf24',rem:'treinar a leitura do comando: sublinhar “exceto”, “incorreta”, “somente”.'},
   {id:'desatencao',ic:'⚡',l:'Desatenção / chute',cor:'#60a5fa',rem:'ritmo e marcação: reler enunciado e alternativa antes de marcar.'}
 ];
 
 const INTERVALOS_REV=[1,7,30];
+
+const causaPedeCard=id=>!!(CAUSAS_ERRO.find(c=>c.id===id)||{}).card;
+const nCausasCard=c=>c?CAUSAS_ERRO.filter(x=>x.card).reduce((s,x)=>s+(parseInt(c[x.id])||0),0):0;
 
 const DECOREBA_MATS=['Dir. Tributário','Legislação Tributária Estadual','Auditoria','Dir. Financeiro / AFO'];
 
@@ -2272,7 +2277,7 @@ function pontePorMateria(dias=14){
   lsGet('rev_sessoes',[]).forEach(s=>{
     if(!s||!s.mat||(s.dia||'')<ini)return;
     const o=m[s.mat]=m[s.mat]||{mat:s.mat,devidos:0,criados:0};
-    if(s.causas)o.devidos+=(parseInt(s.causas.nao_sabia)||0)+(parseInt(s.causas.pegadinha)||0);
+    if(s.causas)o.devidos+=nCausasCard(s.causas);
     o.criados+=parseInt(s.cardsErro)||0;
   });
   return Object.values(m).filter(o=>o.devidos>0||o.criados>0).map(o=>({...o,falta:Math.max(0,o.devidos-o.criados)})).sort((a,b)=>b.falta-a.falta);
@@ -2361,7 +2366,7 @@ function CausasErro({erros,valor,onChange,cardsErro,onCards}){
   const v=valor||{};const tot=totalCausas(v);const mono="'Atkinson Hyperlegible',sans-serif";
   const mexe=(id,d)=>{const at=parseInt(v[id])||0;if(d>0&&(erros<=0||tot>=erros))return;onChange({...v,[id]:Math.max(0,at+d)});};
   const domId=causaDominanteDe(v);const dom=domId?CAUSAS_ERRO.find(c=>c.id===domId):null;
-  const precisaCard=(parseInt(v.nao_sabia)||0)+(parseInt(v.pegadinha)||0);
+  const precisaCard=nCausasCard(v);
   const bt={width:30,height:30,borderRadius:8,border:'1px solid rgba(251,146,60,.4)',background:'rgba(251,146,60,.08)',color:'#fb923c',fontSize:18,fontWeight:900,cursor:'pointer',lineHeight:1};
   return(
     <div style={{padding:'10px 12px',borderRadius:10,background:'rgba(251,146,60,.06)',border:'1px solid rgba(251,146,60,.25)',marginBottom:8}}>
@@ -2451,6 +2456,8 @@ const PLANO_CAUSA={
   nao_sabia:['Volte na teoria só deste assunto (aula, resumo ou podcast no NotebookLM). Sem pular parte.','Explique em voz alta, sem olhar, como se desse aula. Onde travar, volte e releia.','Crie 3 a 5 cards no Anki Profundo do que travou.','Só depois faça uma rodada de 5 questões novas deste assunto.'],
   pegadinha:['Leia o dispositivo (artigo, prazo, exceção) uma vez, devagar.','Faça cards de lei seca com a palavra exata: número do artigo, prazo, “exceto”, “somente”.','Faça uma rodada de 5 questões e confira cada resposta contra o texto da lei.'],
   interpretacao:['Refaça as questões erradas sublinhando o comando antes de olhar as alternativas (“incorreta”, “exceto”, “somente”).','Escreva em uma linha por que cada alternativa errada está errada.','Faça uma rodada de 5 questões novas aplicando o mesmo método.'],
+  esqueci:['Não volte à teoria do zero: o conteúdo já foi estudado.','Revise hoje os cards deste assunto no Anki (Profundo) e o resumo que você já tem.','Se não houver card do ponto esquecido, crie um.','Faça 5 questões amanhã para ver se a revisão segurou.'],
+  confundi:['Escreva os dois conceitos lado a lado: o que cada um é, quando se aplica e o que os diferencia.','Faça um card comparativo (A × B), com uma linha para cada lado.','Faça questões que cobrem os dois, alternando.'],
   desatencao:['Faça 5 questões sem pressa: releia o enunciado e a alternativa antes de marcar.','Anote o que causou o erro (pressa, cansaço, chute). Se for cansaço, mude o horário deste assunto.','Repita a rodada no mesmo ritmo.']
 };
 
@@ -2835,7 +2842,7 @@ function calcAssuntoSemCard(){
   const ini=diaDK(-14);const an=sessoesAnkiAssunto().filter(s=>s.dia>=ini);
   return calcAssuntosFracos().lista.map(it=>{
     const m=an.filter(s=>s.k===it.k||assuntosParecidos(s.k,it.k));
-    return{...it,ankiSess:m.length,ankiCards:m.reduce((t,s)=>t+s.cards,0),devemCard:(it.causas.nao_sabia||0)+(it.causas.pegadinha||0)};
+    return{...it,ankiSess:m.length,ankiCards:m.reduce((t,s)=>t+s.cards,0),devemCard:nCausasCard(it.causas)};
   }).filter(x=>x.ankiSess<2);
 }
 
@@ -2890,7 +2897,9 @@ const CE_LENTA=240;
 
 const CE_CERTEZA=[{id:'certeza',ic:'😎',l:'certeza'},{id:'duvida',ic:'🤔',l:'dúvida'},{id:'chute',ic:'🎲',l:'chute'}];
 
-const ceLinha=(mat='',assunto='')=>({id:Date.now()+Math.random(),mat,assunto,res:'',cert:'',causa:'',regra:'',cod:'',t:null});
+const ceLinha=(mat='',assunto='')=>({id:Date.now()+Math.random(),mat,assunto,res:'',cert:'',causa:'',regra:'',cod:'',achei:'',era:'',coment:false,cardOk:false,t:null});
+
+const ceRowTratada=r=>!!(r.coment||r.cardOk||String(r.regra||'').trim());
 
 const ceNovo=()=>({rows:Array.from({length:10},()=>ceLinha()),ini:0,acum:0,rodando:false,marc:0});
 
@@ -2911,7 +2920,9 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
   useEffect(()=>{if(!d.rodando)return;const h=setInterval(()=>setT(x=>x+1),1000);return()=>clearInterval(h);},[d.rodando]);
   const elapsed=x=>Math.floor((x.acum+(x.rodando?Date.now()-x.ini:0))/1000);
   const e=elapsed(d);
-  const iniciar=()=>mut(p=>({...p,rodando:true,ini:Date.now()}));
+  const lotado=ceAtivosCad()>=CE_LIMITE_ATIVOS&&!d.liberado&&!d.rows.some(r=>r.res);
+  const liberar=()=>{if(window.confirm(`O caderno tem ${ceAtivosCad()} erros abertos (limite ${CE_LIMITE_ATIVOS}). O certo é refazer os vencidos primeiro. Liberar esta sessão mesmo assim?`))mut(p=>({...p,liberado:true}));};
+  const iniciar=()=>{if(lotado)return liberar();mut(p=>({...p,rodando:true,ini:Date.now()}));};
   const pausar=()=>mut(p=>({...p,acum:p.acum+(Date.now()-p.ini),rodando:false}));
   const marcar=(i,res)=>mut(p=>{
     const rows=p.rows.map(r=>({...r}));const r=rows[i];const el=elapsed(p);let marc=p.marc||0;
@@ -2934,6 +2945,7 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
   const rem=i=>mut(p=>p.rows.length<=1?p:{...p,rows:p.rows.filter((_,j)=>j!==i)});
   const zerar=()=>{if(!window.confirm('Apagar esta sessão sem gravar? As marcações serão perdidas.'))return;const n=ceNovo();setD(n);lsSet('ce_rascunho',n);setFechando(false);};
   const montarBateria=()=>{
+    if(lotado)return liberar();
     let g=[];try{g=gargalosCE().slice(0,3);}catch(x){}
     if(!g.length){window.alert('Ainda não há gargalos: registre sessões com assunto para o app saber onde você erra.');return;}
     if(d.rows.some(r=>r.res)&&!window.confirm('A sessão atual tem questões marcadas. Trocar pela bateria dos gargalos? As marcações atuais serão perdidas.'))return;
@@ -2958,8 +2970,10 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
       const ass=limpaAssunto(r.assunto);const regra=String(r.regra||'').trim();
       const novo0={mat:r.mat,assunto:ass};
       const mesmaCausa=t=>!r.causa||!t.causa||t.causa===r.causa;
+      const par=r.causa==='confundi'&&String(r.achei||'').trim()&&String(r.era||'').trim()?{achei:r.achei.trim(),era:r.era.trim()}:undefined;
+      if(r.cardOk){try{addSessao({area:'card_erro',mat:r.mat,assunto:ass,cardsErro:1,semHist:true,semHoras:true});}catch(x){}}
       const prev=ceFragil(r)?0:[...abertosAntes,...itens].filter(t=>!t.fragil&&ceMesmoAssunto(t,novo0)&&mesmaCausa(t)).length;
-      itens.push({reinc:prev>0?prev+1:0,id:base+i+1,mat:r.mat,assunto:ass||regra.slice(0,60)||'(sem assunto)',regra,cod:String(r.cod||'').trim(),certeza:r.cert||'',fragil:ceFragil(r),feitas:1,acertei:0,pct:0,dificuldade:3,tentativas:1,dominado:false,dia:hoje,obs:regra,origem:'caderno_erros',causa:r.causa||null,seqOk:0,ultOk:null,prox:somaDias(hoje,1),
+      itens.push({...(par?{par}:{}),...(ceRowTratada(r)?{trat:{coment:!!r.coment,card:!!r.cardOk,regraOk:!!regra}}:{}),reinc:prev>0?prev+1:0,id:base+i+1,mat:r.mat,assunto:ass||regra.slice(0,60)||'(sem assunto)',regra,cod:String(r.cod||'').trim(),certeza:r.cert||'',fragil:ceFragil(r),feitas:1,acertei:0,pct:0,dificuldade:3,tentativas:1,dominado:false,dia:hoje,obs:regra,origem:'caderno_erros',causa:r.causa||null,seqOk:0,ultOk:null,prox:somaDias(hoje,1),
         historico:[{data:hoje,questoes:1,acertos:0,dificuldade:3,causas:r.causa?{[r.causa]:1}:undefined}]});
     });
     if(itens.length)lsSet('rev_caderno',[...lsGet('rev_caderno',[]),...itens]);
@@ -3010,7 +3024,11 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
         <button onClick={()=>setUltimo(null)} style={{marginTop:6,background:'none',border:'none',color:'var(--text4)',fontSize:12,cursor:'pointer',padding:0}}>fechar aviso</button>
       </div>}
 
-      {d.rows.map((r,i)=>{
+      {lotado&&<div style={{padding:'12px 14px',borderRadius:12,background:'#2d1b1f',border:'2px solid #ff9a9a',marginBottom:12,fontSize:16,color:'#f8fafc',lineHeight:1.5}}>
+        <b style={{color:'#ff9a9a'}}>🔒 Caderno cheio: {ceAtivosCad()}/{CE_LIMITE_ATIVOS} erros abertos.</b> Sessão nova travada. Refaça os vencidos (🔁 Refazer) até ficar abaixo de {CE_LIMITE_ATIVOS}.
+        <button onClick={liberar} style={{display:'block',marginTop:8,padding:'10px 12px',borderRadius:9,border:'1.5px solid #ff9a9a',background:'transparent',color:'#ff9a9a',fontSize:15,fontWeight:700,cursor:'pointer'}}>Liberar esta sessão mesmo assim</button>
+      </div>}
+      {!lotado&&d.rows.map((r,i)=>{
         const ok=r.res==='ok',er=r.res==='erro',pu=r.res==='pulei';
         const fr=ceFragil(r);const vc=ok?(fr?'#fbbf24':'#34d399'):er?'#f87171':'#94a3b8';const cor=(ok||er||pu)?vc:'var(--border)';
         if(r.fechada&&(ok||er||pu)){
@@ -3054,9 +3072,25 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
           {er&&<div style={{display:'flex',gap:4,marginTop:6,flexWrap:'wrap'}}>
             {CAUSAS_ERRO.map(c=><button key={c.id} onClick={()=>campo(i,'causa',r.causa===c.id?'':c.id)} style={{padding:'5px 8px',borderRadius:7,fontSize:12,fontWeight:700,cursor:'pointer',border:`1px solid ${r.causa===c.id?c.cor:'var(--border)'}`,background:r.causa===c.id?`${c.cor}22`:'transparent',color:r.causa===c.id?c.cor:'var(--text4)'}}>{c.ic} {c.l.split(' (')[0].split(' /')[0]}</button>)}
           </div>}
+          {er&&r.causa==='esqueci'&&<div style={{fontSize:13,color:'#7ee8b0',marginTop:4,lineHeight:1.4}}>🕳️ {ceAnkiDoAssunto(r)>0?'Este assunto já tem Anki registrado: a cura é revisar os cards dele, não teoria nova.':'Não há Anki registrado deste assunto: se não houver card do ponto, crie um.'}</div>}
           {ceVaiCaderno(r)&&<div style={{marginTop:6}}>
+            {er&&r.causa==='confundi'&&<div style={{display:'flex',gap:5,marginBottom:5,flexWrap:'wrap'}}>
+              <input value={r.achei||''} onChange={x=>campo(i,'achei',x.target.value)} placeholder="achei que era…" style={{...inp,flex:'1 1 140px',width:'auto'}}/>
+              <input value={r.era||''} onChange={x=>campo(i,'era',x.target.value)} placeholder="na verdade era…" style={{...inp,flex:'1 1 140px',width:'auto'}}/>
+            </div>}
             <input value={r.regra} onChange={x=>campo(i,'regra',x.target.value)} placeholder="Regra para a próxima vez (curta: o que lembrar, artigo, exceção)" style={inp}/>
             <input value={r.cod} onChange={x=>campo(i,'cod',x.target.value)} placeholder="Nº da questão no TEC ou link (para refazer depois)" style={{...inp,marginTop:5}}/>
+            {(()=>{const pedeC=causaPedeCard(r.causa)&&!(r.causa==='confundi'&&ceParComCard({...r,par:{achei:r.achei,era:r.era}}));
+              const ckS=(on,cor)=>({padding:'7px 10px',borderRadius:8,fontSize:13,fontWeight:800,cursor:'pointer',border:`2px solid ${on?cor:'var(--border)'}`,background:on?`${cor}33`:'transparent',color:on?cor:'var(--text4)'});
+              return(<div style={{marginTop:6}}>
+                <div style={{fontSize:13,color:'var(--text4)',marginBottom:4}}>Tratou agora? Marque e o erro já entra tratado (pula a aba 🧰 Tratar):</div>
+                <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
+                  <button onClick={()=>campo(i,'coment',!r.coment)} style={ckS(r.coment,'#34d399')}>{r.coment?'✓':'☐'} 📖 Li o comentário</button>
+                  {pedeC&&<button onClick={()=>campo(i,'cardOk',!r.cardOk)} style={ckS(r.cardOk,'#cc99ff')}>{r.cardOk?'✓':'☐'} 🃏 Criei o card</button>}
+                </div>
+                {r.causa==='confundi'&&!pedeC&&<div style={{fontSize:13,color:'#e9a8ff',marginTop:4}}>🔀 Este par já tem card: revise o que existe.</div>}
+                {pedeC&&!r.cardOk&&<AnkiEnviar item={{...r,assunto:limpaAssunto(r.assunto)}} onFeito={()=>campo(i,'cardOk',true)}/>}
+              </div>);})()}
           </div>}
           {(ok||er||pu)&&<button onClick={()=>concluir(i)} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'none',background:vc,color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>✔ Concluir Q{String(i+1).padStart(2,'0')} e ir para Q{String(i+2).padStart(2,'0')}</button>}
         </div>);})}
@@ -3070,6 +3104,7 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
         <div style={{fontSize:13,color:'#34d399',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:6}}>FECHAMENTO DA SESSÃO</div>
         <div style={{fontSize:14,color:'var(--text)',lineHeight:1.6}}>
           {acertos}/{resp.length} ({Math.round(acertos/resp.length*100)}%){e>0?` em ${ceFmt(e)}`:' (sem cronômetro)'}.<br/>
+          {erros+frag>0&&d.rows.some(r=>ceVaiCaderno(r)&&ceRowTratada(r))?`${d.rows.filter(r=>ceVaiCaderno(r)&&ceRowTratada(r)).length} já tratado(s) aqui (não passam pela aba Tratar). `:''}
           {erros+frag>0?`${erros+frag} item(ns) vão para o caderno. Primeiro você trata (aba 🧰 Tratar). Amanhã eles voltam em 🔁 Refazer e, se você acertar, voltam de novo em 7 dias. Com 2 acertos em dias diferentes o erro sai do caderno (um reteste só em 30 dias confirma).`:'Nada vai para o caderno.'}
         </div>
         {semMat>0&&<div style={{fontSize:13,color:'#f87171',marginTop:6}}>⚠️ {semMat} questão(ões) respondida(s) sem matéria. Escolha a matéria antes de gravar.</div>}
@@ -3141,7 +3176,89 @@ function registrarTentativaCad(id,d,onAddHoras){
 
 const ceItens=()=>lsGet('rev_caderno',[]).filter(t=>t&&t.origem==='caderno_erros');
 
-const cePedeCard=t=>t.causa==='nao_sabia'||t.causa==='pegadinha'||(t.reinc||0)>=2;
+const ceParNorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const ceParChave=t=>{if(!t||t.causa!=='confundi'||!t.par)return '';const a=ceParNorm(t.par.achei),b=ceParNorm(t.par.era);return a&&b?t.mat+'|'+[a,b].sort().join(' x '):'';};
+const ceParComCard=t=>{const k=ceParChave(t);return !!k&&ceItens().some(x=>x.id!==t.id&&ceParChave(x)===k&&x.trat&&x.trat.card);};
+const cePedeCard=t=>{if(t.causa==='confundi'&&ceParComCard(t))return false;return causaPedeCard(t.causa)||(t.reinc||0)>=2;};
+function cePares(){
+  const g=new Map();
+  ceItens().forEach(t=>{const k=ceParChave(t);if(!k)return;
+    const o=g.get(k)||{k,mat:t.mat,assunto:t.assunto,achei:t.par.achei,era:t.par.era,n:0,abertos:0,card:false,ult:''};
+    o.n++;if(!t.dominado)o.abertos++;if(t.trat&&t.trat.card)o.card=true;if((t.dia||'')>=o.ult){o.ult=t.dia||'';o.achei=t.par.achei;o.era=t.par.era;o.assunto=t.assunto;}
+    g.set(k,o);});
+  return [...g.values()].sort((a,b)=>b.n-a.n||b.ult.localeCompare(a.ult));
+}
+function ceAnkiDoAssunto(t){const k=chaveAssunto(t.mat,limpaAssunto(t.assunto));if(!k)return 0;return sessoesAnkiAssunto().filter(s=>s.k===k||assuntosParecidos(s.k,k)).length;}
+function ceCardTexto(t){
+  const ass=limpaAssunto(t.assunto)||'(sem assunto)';const regra=String(t.regra||'').trim();
+  const par=t.par||{achei:t.achei,era:t.era};
+  if(t.causa==='confundi'&&par.achei&&par.era)
+    return{frente:`${t.mat} · ${ass}\nNão confunda: ${par.achei} × ${par.era}`,verso:`✗ ${par.achei}: era o que eu achava\n✓ ${par.era}: é o certo${regra?'\n\n'+regra:''}`};
+  return{frente:`${t.mat} · ${ass}\nQual é a regra?`,verso:regra||'(escreva a regra)'};
+}
+
+// ── Anki: AnkiConnect no computador, compartilhar com o AnkiDroid no Android ──
+const ANKI_URL='http://127.0.0.1:8765';
+const ehAndroid=()=>/Android/i.test(navigator.userAgent||'');
+async function ankiReq(action,params={}){
+  const r=await fetch(ANKI_URL,{method:'POST',body:JSON.stringify({action,version:6,params})});
+  const j=await r.json();if(j.error)throw new Error(j.error);return j.result;
+}
+function ankiMelhorBaralho(decks,mat){
+  const cfg=lsGet('ce_anki_cfg',{})||{};const salvo=cfg.decks&&cfg.decks[mat];
+  if(salvo&&decks.includes(salvo))return salvo;
+  const pal=ceParNorm(mat).split(' ').filter(w=>w.length>3&&!['direito','dir','legislacao','nocoes'].includes(w));
+  const pont=d=>{const n=ceParNorm(d);return pal.filter(w=>n.includes(w)).length*10+(/99 a classificar$/.test(n)?3:0)-n.split(' ').length/100;};
+  const melhor=[...decks].sort((a,b)=>pont(b)-pont(a))[0];
+  if(melhor&&pont(melhor)>=10)return melhor;
+  return decks.find(d=>/99\. A classificar$/.test(d))||decks.find(d=>/^Tribunal de Contas/.test(d))||decks[0]||'';
+}
+function AnkiEnviar({item,onFeito}){
+  const[aberto,setAberto]=useState(false);const[f,setF]=useState('');const[v,setV]=useState('');
+  const[decks,setDecks]=useState(null);const[deck,setDeck]=useState('');const[msg,setMsg]=useState('');const[ocup,setOcup]=useState(false);
+  const and=ehAndroid();
+  const abrir=async()=>{
+    const c=ceCardTexto(item);setF(c.frente);setV(c.verso);setMsg('');setAberto(true);
+    if(and)return;
+    try{const d=(await ankiReq('deckNames')).sort();setDecks(d);setDeck(ankiMelhorBaralho(d,item.mat));}
+    catch(e){setDecks([]);setMsg('O app não achou o Anki neste computador. Para mandar direto: deixe o Anki aberto, com o complemento AnkiConnect, e em Ferramentas → Complementos → AnkiConnect → Configuração coloque "https://rityekaue-cyber.github.io" em webCorsOriginList. Se o Chrome perguntar sobre acesso à rede local, permita. Enquanto isso, use “Copiar”.');}
+  };
+  const html=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  const mandar=async()=>{
+    setOcup(true);setMsg('');
+    try{
+      const ms=await ankiReq('modelNames');const modelo=ms.find(m=>/^(Básico|Basic)$/i.test(m))||ms.find(m=>/básico|basic/i.test(m))||ms[0];
+      const campos=await ankiReq('modelFieldNames',{modelName:modelo});
+      await ankiReq('addNote',{note:{deckName:deck,modelName:modelo,fields:{[campos[0]]:html(f),[campos[1]]:html(v)},tags:['cadernos_de_erros','profundo'],options:{allowDuplicate:false}}});
+      const cfg=lsGet('ce_anki_cfg',{})||{};lsSet('ce_anki_cfg',{...cfg,decks:{...(cfg.decks||{}),[item.mat]:deck}});
+      setMsg(`✅ Card criado em “${deck}”.`);setAberto(false);onFeito&&onFeito();
+    }catch(e){setMsg(/duplicate/i.test(e.message)?'Esse card já existe no Anki. Marquei como criado.':'Não consegui criar: '+e.message);if(/duplicate/i.test(e.message)){setAberto(false);onFeito&&onFeito();}}
+    setOcup(false);
+  };
+  const compartilhar=async()=>{try{await navigator.share({title:f,text:v});setMsg('Se o AnkiDroid abriu com o card, salve lá e toque em “Criei o card”. Confira na primeira vez se frente e verso ficaram nos campos certos.');}catch(e){if(e&&e.name!=='AbortError')setMsg('Não consegui compartilhar. Use “Copiar”.');}};
+  const copiar=async()=>{try{await navigator.clipboard.writeText(f+'\n\n---\n\n'+v);setMsg('Copiado: cole no Anki (frente acima da linha, verso abaixo).');}catch(e){setMsg('Não consegui copiar.');}};
+  const bt={padding:'9px 12px',borderRadius:9,fontSize:15,fontWeight:700,cursor:'pointer',border:'1.5px solid #cc99ff',background:'#2a2140',color:'#f3e8ff'};
+  const ta={width:'100%',boxSizing:'border-box',padding:'9px',borderRadius:8,border:'1.5px solid #5b6b8c',background:'#1e2a42',color:'#f8fafc',fontSize:16,lineHeight:1.4,fontFamily:'inherit',resize:'vertical'};
+  return(
+    <div style={{marginTop:6}}>
+      {!aberto&&<button onClick={abrir} style={bt}>🃏 Montar card para o Anki</button>}
+      {aberto&&<div style={{padding:'10px',borderRadius:10,border:'1.5px solid #cc99ff',background:'#1b1630'}}>
+        <div style={{fontSize:15,color:'#f3e8ff',fontWeight:700,marginBottom:4}}>Frente</div>
+        <textarea rows={3} value={f} onChange={e=>setF(e.target.value)} style={ta}/>
+        <div style={{fontSize:15,color:'#f3e8ff',fontWeight:700,margin:'6px 0 4px'}}>Verso</div>
+        <textarea rows={4} value={v} onChange={e=>setV(e.target.value)} style={ta}/>
+        {!and&&decks&&decks.length>0&&<select value={deck} onChange={e=>setDeck(e.target.value)} style={{...ta,marginTop:6,colorScheme:'dark'}}>{decks.map(d=><option key={d} value={d}>{d}</option>)}</select>}
+        <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:8}}>
+          {!and&&decks&&decks.length>0&&<button disabled={ocup||!deck} onClick={mandar} style={{...bt,background:'#cc99ff',color:'#0b1220'}}>{ocup?'Enviando…':'➕ Mandar para o Anki'}</button>}
+          {and&&navigator.share&&<button onClick={compartilhar} style={{...bt,background:'#cc99ff',color:'#0b1220'}}>📲 Compartilhar com AnkiDroid</button>}
+          <button onClick={copiar} style={bt}>📋 Copiar</button>
+          <button onClick={()=>setAberto(false)} style={{...bt,border:'1.5px solid #5b6b8c',background:'transparent',color:'#d6deeb'}}>Fechar</button>
+        </div>
+      </div>}
+      {msg&&<div role="status" style={{fontSize:15,color:'#f8fafc',lineHeight:1.5,marginTop:6}}>{msg}</div>}
+    </div>
+  );
+}
 
 const ceTratadoOk=t=>!!t.tratado||!!(t.trat&&(t.trat.coment||t.trat.card||t.trat.regraOk));
 
@@ -3188,7 +3305,7 @@ function CETratar({onMudou}){
   const mono="'Atkinson Hyperlegible',sans-serif";const[,setV]=useState(0);
   const lista=ceSemTratar().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.dia||'').localeCompare(a.dia||'')));
   const salva=(id,fn)=>{lsSet('rev_caderno',lsGet('rev_caderno',[]).map(t=>t.id===id?fn({...t}):t));setV(x=>x+1);onMudou&&onMudou();};
-  const[dr,setDr]=useState({});const[regras,setRegras]=useState({});
+  const[dr,setDr]=useState({});const[regras,setRegras]=useState({});const[pares,setPares]=useState({});const[nVer,setNVer]=useState(12);
   const marca=(id,campo)=>setDr(d=>({...d,[id]:{...(d[id]||{}),[campo]:!(d[id]&&d[id][campo])}}));
   const temAlgo=t=>{const d=dr[t.id]||{};return !!(d.coment||d.card||d.regraOk||String(regras[t.id]||'').trim());};
   const salvarItem=t=>{
@@ -3201,6 +3318,7 @@ function CETratar({onMudou}){
       if(d.regraOk||v)tr.regraOk=true;
       const n={...x,trat:tr};
       if(v&&!String(x.regra||'').trim()){n.regra=v;n.obs=x.obs||v;}
+      const pp=pares[t.id];if(x.causa==='confundi'&&pp&&String(pp.achei||'').trim()&&String(pp.era||'').trim())n.par={achei:pp.achei.trim(),era:pp.era.trim()};
       return n;
     });
     setDr(o=>{const c={...o};delete c[t.id];return c;});
@@ -3211,7 +3329,8 @@ function CETratar({onMudou}){
     <div id="ce-tratar" style={{padding:'12px 14px',borderRadius:12,background:'rgba(251,146,60,.08)',border:'2px solid rgba(251,146,60,.5)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#fb923c',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🧰 TRATAR OS ERROS · {lista.length} pendente(s)</div>
       <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco. Marque um dos passos (ler o comentário, escrever a regra ou criar o card) e toque em <b>💾 Salvar</b>: só então o item sai desta lista. Ele continua no caderno e, depois de tratado, volta em 🔁 Refazer na data dele.</div>
-      {lista.slice(0,12).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const d=dr[t.id]||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
+      {lista.slice(0,nVer).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const d=dr[t.id]||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
+        const parPronto=t.causa==='confundi'&&ceParComCard(t);const nAnki=t.causa==='esqueci'?ceAnkiDoAssunto(t):0;const pp=pares[t.id]||{};
         const temRegra=!!String(t.regra||'').trim();const digitou=!!String(regras[t.id]||'').trim();const pronto=temAlgo(t);
         return(
         <div key={t.id} style={{padding:'9px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
@@ -3225,17 +3344,25 @@ function CETratar({onMudou}){
             <input value={regras[t.id]||''} onChange={e=>setRegras(r=>({...r,[t.id]:e.target.value}))} placeholder="Escreva a regra (o que lembrar, artigo, exceção)" style={{width:'100%',boxSizing:'border-box',padding:'8px 9px',borderRadius:7,border:'1px solid rgba(251,146,60,.4)',background:'rgba(251,146,60,.06)',color:'#f1f5f9',fontSize:14,outline:'none'}}/>
           </div>}
           {temRegra&&<div style={{fontSize:13,color:'#c2ccd8',marginTop:4,lineHeight:1.4}}>✍️ {t.regra}</div>}
+          {t.causa==='confundi'&&t.par&&<div style={{fontSize:15,color:'#e9a8ff',marginTop:4,lineHeight:1.4}}>🔀 achei que era <b>{t.par.achei}</b> · na verdade era <b>{t.par.era}</b></div>}
+          {t.causa==='confundi'&&!t.par&&<div style={{display:'flex',gap:6,marginTop:6,flexWrap:'wrap'}}>
+            <input value={pp.achei||''} onChange={e=>setPares(o=>({...o,[t.id]:{...(o[t.id]||{}),achei:e.target.value}}))} placeholder="achei que era…" style={{flex:'1 1 140px',padding:'8px 9px',borderRadius:7,border:'1.5px solid #5b6b8c',background:'#1e2a42',color:'#f8fafc',fontSize:16}}/>
+            <input value={pp.era||''} onChange={e=>setPares(o=>({...o,[t.id]:{...(o[t.id]||{}),era:e.target.value}}))} placeholder="na verdade era…" style={{flex:'1 1 140px',padding:'8px 9px',borderRadius:7,border:'1.5px solid #5b6b8c',background:'#1e2a42',color:'#f8fafc',fontSize:16}}/>
+          </div>}
+          {parPronto&&<div style={{fontSize:15,color:'#e9a8ff',marginTop:4,lineHeight:1.4}}>🔀 Você já fez o card deste par. Não crie outro: revise o card que existe.</div>}
+          {t.causa==='esqueci'&&<div style={{fontSize:15,color:'#7ee8b0',marginTop:4,lineHeight:1.4}}>{nAnki>0?`🕳️ Este assunto já tem Anki registrado (${nAnki} sessão(ões)): revise os cards dele hoje.`:'🕳️ Não há Anki registrado deste assunto: se não houver card do ponto esquecido, crie um.'}</div>}
           <div style={{display:'flex',gap:5,marginTop:6,flexWrap:'wrap'}}>
             <button onClick={()=>marca(t.id,'coment')} style={ck(d.coment,'#34d399')}>{d.coment?'✓':'☐'} 📖 Li o comentário</button>
             {temRegra?<button onClick={()=>marca(t.id,'regraOk')} style={ck(d.regraOk,'#34d399')}>{d.regraOk?'✓':'☐'} ✍️ Regra</button>:<span style={ck(digitou,'#34d399')}>{digitou?'✓':'☐'} ✍️ Regra (escreva acima)</span>}
             {pede&&<button onClick={()=>marca(t.id,'card')} style={ck(d.card,'#cc99ff')}>{d.card?'✓':'☐'} 🃏 Criei o card (Profundo)</button>}
           </div>
+          {pede&&!d.card&&<AnkiEnviar item={{...t,regra:t.regra||regras[t.id]||'',par:t.par||((pp.achei&&pp.era)?pp:undefined)}} onFeito={()=>setDr(o=>({...o,[t.id]:{...(o[t.id]||{}),card:true}}))}/>}
           <div style={{display:'flex',gap:8,marginTop:8,alignItems:'center'}}>
             <button disabled={!pronto} onClick={()=>salvarItem(t)} style={{flex:1,padding:'11px',borderRadius:9,border:'none',background:pronto?'#34d399':'rgba(148,163,184,.25)',color:pronto?'#0f172a':'var(--text4)',fontSize:15,fontWeight:900,cursor:pronto?'pointer':'not-allowed'}}>{pronto?'💾 Salvar':'Marque um passo para salvar'}</button>
             <button onClick={()=>salva(t.id,x=>({...x,tratado:true}))} style={{padding:'7px 8px',borderRadius:8,fontSize:12,cursor:'pointer',border:'none',background:'transparent',color:'var(--text4)'}}>pular</button>
           </div>
         </div>);})}
-      {lista.length>12&&<div style={{fontSize:12,color:'var(--text4)',paddingTop:6}}>+ {lista.length-12} pendente(s) abaixo destes.</div>}
+      {lista.length>nVer&&<button onClick={()=>setNVer(n=>n+12)} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'1.5px solid #ffb36b',background:'#2b2217',color:'#ffb36b',fontSize:16,fontWeight:700,cursor:'pointer'}}>Mostrar mais ({lista.length-nVer} abaixo)</button>}
     </div>
   );
 }
@@ -3353,7 +3480,7 @@ function CEFila({onIrRevisao}){
   let lista=todos.filter(x=>f==='abertos'?!x.t.dominado:f==='tratar'?x.p.tratar:f==='dom'?!!x.t.dominado:x.p.k===f);
   lista=lista.sort((a,b)=>f==='dom'?String(b.t.dominadoEm||'').localeCompare(String(a.t.dominadoEm||'')):((a.p.k==='hoje'?0:1)-(b.p.k==='hoje'?0:1))||(a.p.ord-b.p.ord)||((b.t.reinc||0)-(a.t.reinc||0)));
   const FIL=[['abertos','Abertos'],['tratar','Sem tratar'],['ag','Aguardando'],['hoje','Hoje'],['dom','Dominados']];
-  const antigos=ceAtivosAntigos();const max=40;
+  const antigos=ceAtivosAntigos();const[max,setMax]=useState(40);
   return(
     <div>
       <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(255,255,255,.03)',border:'1px solid var(--border)',marginBottom:12}}>
@@ -3378,7 +3505,7 @@ function CEFila({onIrRevisao}){
             <div style={{fontSize:12,color:'var(--text4)',marginTop:2}}>{t.tentativas||1} tentativa(s) · {t.acertei||0} acerto(s) nas revisões</div>
           </div>}
         </div>);})}
-      {lista.length>max&&<div style={{fontSize:12,color:'var(--text4)',padding:'2px 2px 8px'}}>+ {lista.length-max} abaixo destes.</div>}
+      {lista.length>max&&<button onClick={()=>setMax(n=>n+40)} style={{width:'100%',margin:'4px 0 10px',padding:'11px',borderRadius:9,border:'1.5px solid #8cc8ff',background:'#14263d',color:'#8cc8ff',fontSize:16,fontWeight:700,cursor:'pointer'}}>Mostrar mais ({lista.length-max} abaixo)</button>}
       {antigos>0&&<div onClick={onIrRevisao} style={{padding:'10px 13px',borderRadius:10,border:'1px solid rgba(167,139,250,.4)',background:'rgba(167,139,250,.07)',fontSize:13,color:'#c2ccd8',lineHeight:1.5,cursor:'pointer',marginTop:4}}>📕 Há mais <b>{antigos}</b> erro(s) antigos que vêm da aba <b>Erros do TEC</b> (Revisão). Eles não entram nesta fila nem na conta de 30. Toque para ver.</div>}
     </div>
   );
@@ -5040,6 +5167,21 @@ function ModalNuvem({fechar}){
   );
 }
 
+function CEPares(){
+  const ps=cePares();if(!ps.length)return null;
+  return(
+    <div style={{padding:'12px 14px',borderRadius:12,background:'#1e2a42',border:'1px solid #5b6b8c',marginBottom:12}}>
+      <div style={{fontSize:16,fontWeight:700,color:'#e9a8ff'}}>🔀 Pares que você confunde</div>
+      <div style={{fontSize:15,color:'#d6deeb',lineHeight:1.5,margin:'4px 0 6px'}}>Um card comparativo por par. Os que mais se repetem estão no topo.</div>
+      {ps.map(p=>(
+        <div key={p.k} style={{padding:'8px 0',borderTop:'1px solid #3b4a68'}}>
+          <div style={{fontSize:16,fontWeight:700,color:'#f8fafc',lineHeight:1.35}}>{p.achei} × {p.era}</div>
+          <div style={{fontSize:15,color:'#d6deeb'}}>{p.mat} · {limpaAssunto(p.assunto)||'(sem assunto)'} · {p.n}× {p.abertos?`· ${p.abertos} aberto(s)`:''} · {p.card?'🃏 card feito':'🃏 falta o card'}</div>
+        </div>))}
+    </div>
+  );
+}
+
 function CEMapaMaterias(){
   const[aberto,setAberto]=useState(true);
   const tr=new Set(ceSemTratar().map(t=>t.id));
@@ -5209,7 +5351,7 @@ function App(){
         {sub==='anotar'&&<CadernosErros onAddHoras={addHoras} onMudou={mud} onIrTratar={()=>setSub('tratar')}/>}
         {sub==='tratar'&&(nTratar>0?<CETratar onMudou={mud}/>:vazio('Nada para tratar.','Todo erro novo aparece aqui logo depois que você grava uma sessão com erros na aba Anotar. Tratar é: ler o comentário, escrever a regra e, quando o erro pede, criar o card.'))}
         {sub==='refazer'&&<CERefazer onAddHoras={addHoras} onMudou={mud}/>}
-        {sub==='fila'&&<><CEMapaMaterias/><CEFila onIrRevisao={irRevisao}/></>}
+        {sub==='fila'&&<><CEMapaMaterias/><CEPares/><CEFila onIrRevisao={irRevisao}/></>}
         {sub==='semana'&&<CEFechamento/>}
         {sub==='revisao'&&<TabRevisao onSetTab={()=>irRity()} onConcluir={concluir} onRapido={setRapido} rapidoVer={rapidoVer} totalBlocos={feitos.length} tmSugestao={tmSugestao} tmIA={tmIA} onSyncHistorico={syncHistorico} onAddHoras={addHoras} ankiSugestoes={motor.anki.materias||[]} nlmSugestao={motor.nlm.top||null}/>}
         <div style={{height:96}}/>
