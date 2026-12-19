@@ -3188,18 +3188,31 @@ function CETratar({onMudou}){
   const mono="'Atkinson Hyperlegible',sans-serif";const[,setV]=useState(0);
   const lista=ceSemTratar().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.dia||'').localeCompare(a.dia||'')));
   const salva=(id,fn)=>{lsSet('rev_caderno',lsGet('rev_caderno',[]).map(t=>t.id===id?fn({...t}):t));setV(x=>x+1);onMudou&&onMudou();};
-  const tick=(t,campo)=>salva(t.id,x=>{const tr={...(x.trat||{})};tr[campo]=!tr[campo];x.trat=tr;
-    if(campo==='card'&&tr.card){try{addSessao({area:'card_erro',mat:x.mat,assunto:x.assunto,cardsErro:1,semHist:true,semHoras:true});}catch(e){}}
-    return x;});
-  const[regras,setRegras]=useState({});
+  const[dr,setDr]=useState({});const[regras,setRegras]=useState({});
+  const marca=(id,campo)=>setDr(d=>({...d,[id]:{...(d[id]||{}),[campo]:!(d[id]&&d[id][campo])}}));
+  const temAlgo=t=>{const d=dr[t.id]||{};return !!(d.coment||d.card||d.regraOk||String(regras[t.id]||'').trim());};
+  const salvarItem=t=>{
+    if(!temAlgo(t))return;
+    const d=dr[t.id]||{};const v=String(regras[t.id]||'').trim();
+    salva(t.id,x=>{
+      const tr={...(x.trat||{})};
+      if(d.coment)tr.coment=true;
+      if(d.card){if(!tr.card){try{addSessao({area:'card_erro',mat:x.mat,assunto:x.assunto,cardsErro:1,semHist:true,semHoras:true});}catch(e){}}tr.card=true;}
+      if(d.regraOk||v)tr.regraOk=true;
+      const n={...x,trat:tr};
+      if(v&&!String(x.regra||'').trim()){n.regra=v;n.obs=x.obs||v;}
+      return n;
+    });
+    setDr(o=>{const c={...o};delete c[t.id];return c;});
+  };
   if(!lista.length)return null;
   const ck=(on,cor)=>({padding:'7px 10px',borderRadius:8,fontSize:13,fontWeight:800,cursor:'pointer',border:`2px solid ${on?cor:'var(--border)'}`,background:on?`${cor}33`:'transparent',color:on?cor:'var(--text4)'});
   return(
     <div id="ce-tratar" style={{padding:'12px 14px',borderRadius:12,background:'rgba(251,146,60,.08)',border:'2px solid rgba(251,146,60,.5)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#fb923c',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🧰 TRATAR OS ERROS · {lista.length} pendente(s)</div>
-      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco: leia o comentário da questão, escreva a regra e, se o erro pede, crie o card no Anki Profundo. Basta fazer um dos passos (ler o comentário, salvar a regra ou criar o card) para o item sair desta lista. Ele continua no caderno: amanhã ele volta em 🔁 Refazer.</div>
-      {lista.slice(0,12).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const tr=t.trat||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
-        const temRegra=!!String(t.regra||'').trim();
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco. Marque um dos passos (ler o comentário, escrever a regra ou criar o card) e toque em <b>💾 Salvar</b>: só então o item sai desta lista. Ele continua no caderno e, depois de tratado, volta em 🔁 Refazer na data dele.</div>
+      {lista.slice(0,12).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const d=dr[t.id]||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
+        const temRegra=!!String(t.regra||'').trim();const digitou=!!String(regras[t.id]||'').trim();const pronto=temAlgo(t);
         return(
         <div key={t.id} style={{padding:'9px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
           <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · {t.dia===getDK()?'hoje':fmtDM(t.dia)}{t.fragil?' · acerto com dúvida/chute':''}</div>
@@ -3208,15 +3221,17 @@ function CETratar({onMudou}){
           {(t.reinc||0)>=3&&<div style={{fontSize:12,color:'#f87171',marginTop:2,lineHeight:1.4}}>3ª vez no mesmo ponto: antes de qualquer questão, volte na teoria deste assunto (lei seca ou aula) do começo.</div>}
           {lk&&<a href={lk} target="_blank" rel="noreferrer" style={{fontSize:13,color:'#60a5fa'}}>🔗 abrir a questão para ler o comentário</a>}
           {!lk&&t.cod&&<div style={{fontSize:13,color:'#c2ccd8',fontFamily:mono}}>📌 {t.cod}</div>}
-          {!temRegra&&<div style={{display:'flex',gap:6,marginTop:6}}>
-            <input value={regras[t.id]||''} onChange={e=>setRegras(r=>({...r,[t.id]:e.target.value}))} placeholder="Escreva a regra (o que lembrar, artigo, exceção)" style={{flex:1,minWidth:0,padding:'8px 9px',borderRadius:7,border:'1px solid rgba(251,146,60,.4)',background:'rgba(251,146,60,.06)',color:'#f1f5f9',fontSize:14,outline:'none'}}/>
-            <button onClick={()=>{const v=String(regras[t.id]||'').trim();if(v)salva(t.id,x=>({...x,regra:v,obs:x.obs||v,trat:{...(x.trat||{}),regraOk:true}}));}} style={{padding:'8px 11px',borderRadius:7,border:'none',background:'#fb923c',color:'#0f172a',fontSize:13,fontWeight:900,cursor:'pointer'}}>salvar</button>
+          {!temRegra&&<div style={{marginTop:6}}>
+            <input value={regras[t.id]||''} onChange={e=>setRegras(r=>({...r,[t.id]:e.target.value}))} placeholder="Escreva a regra (o que lembrar, artigo, exceção)" style={{width:'100%',boxSizing:'border-box',padding:'8px 9px',borderRadius:7,border:'1px solid rgba(251,146,60,.4)',background:'rgba(251,146,60,.06)',color:'#f1f5f9',fontSize:14,outline:'none'}}/>
           </div>}
           {temRegra&&<div style={{fontSize:13,color:'#c2ccd8',marginTop:4,lineHeight:1.4}}>✍️ {t.regra}</div>}
           <div style={{display:'flex',gap:5,marginTop:6,flexWrap:'wrap'}}>
-            <button onClick={()=>tick(t,'coment')} style={ck(tr.coment,'#34d399')}>{tr.coment?'✓':'☐'} 📖 Li o comentário</button>
-            <button onClick={()=>temRegra&&tick(t,'regraOk')} style={ck(tr.regraOk,'#34d399')}>{tr.regraOk?'✓':'☐'} ✍️ Regra{!temRegra?' (escreva e salve)':''}</button>
-            {pede&&<button onClick={()=>tick(t,'card')} style={ck(tr.card,'#cc99ff')}>{tr.card?'✓':'☐'} 🃏 Criei o card (Profundo)</button>}
+            <button onClick={()=>marca(t.id,'coment')} style={ck(d.coment,'#34d399')}>{d.coment?'✓':'☐'} 📖 Li o comentário</button>
+            {temRegra?<button onClick={()=>marca(t.id,'regraOk')} style={ck(d.regraOk,'#34d399')}>{d.regraOk?'✓':'☐'} ✍️ Regra</button>:<span style={ck(digitou,'#34d399')}>{digitou?'✓':'☐'} ✍️ Regra (escreva acima)</span>}
+            {pede&&<button onClick={()=>marca(t.id,'card')} style={ck(d.card,'#cc99ff')}>{d.card?'✓':'☐'} 🃏 Criei o card (Profundo)</button>}
+          </div>
+          <div style={{display:'flex',gap:8,marginTop:8,alignItems:'center'}}>
+            <button disabled={!pronto} onClick={()=>salvarItem(t)} style={{flex:1,padding:'11px',borderRadius:9,border:'none',background:pronto?'#34d399':'rgba(148,163,184,.25)',color:pronto?'#0f172a':'var(--text4)',fontSize:15,fontWeight:900,cursor:pronto?'pointer':'not-allowed'}}>{pronto?'💾 Salvar':'Marque um passo para salvar'}</button>
             <button onClick={()=>salva(t.id,x=>({...x,tratado:true}))} style={{padding:'7px 8px',borderRadius:8,fontSize:12,cursor:'pointer',border:'none',background:'transparent',color:'var(--text4)'}}>pular</button>
           </div>
         </div>);})}
@@ -3226,7 +3241,7 @@ function CETratar({onMudou}){
 }
 
 function CERefazer({onAddHoras,onMudou}){
-  const mono="'Atkinson Hyperlegible',sans-serif";const hoje=getDK();const[rev,setRev]=useState(null);const[,setV]=useState(0);
+  const mono="'Atkinson Hyperlegible',sans-serif";const hoje=getDK();const[rev,setRev]=useState(null);const[,setV]=useState(0);const[esc,setEsc]=useState({});
   const devidos=ceVencidos().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil))).slice(0,10);
   const tentar=(t,ok)=>{registrarTentativaCad(t.id,{q:1,a:ok?1:0,min:0,causas:null,cardsErro:0},onAddHoras);setRev(null);setV(x=>x+1);onMudou&&onMudou();};
   return(
@@ -3243,9 +3258,10 @@ function CERefazer({onAddHoras,onMudou}){
           {aberto&&<div style={{marginTop:6}}>
             <div style={{padding:'8px 10px',borderRadius:8,background:'rgba(255,255,255,.04)',fontSize:14,color:'#c2ccd8',lineHeight:1.5}}>{t.regra||'(sem regra escrita)'}</div>
             <div style={{display:'flex',gap:6,marginTop:6}}>
-              <button onClick={()=>tentar(t,true)} style={{flex:1,padding:'10px',borderRadius:8,border:'none',background:'#34d399',color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>✅ Acertei de novo</button>
-              <button onClick={()=>tentar(t,false)} style={{flex:1,padding:'10px',borderRadius:8,border:'none',background:'#f87171',color:'#0f172a',fontSize:14,fontWeight:900,cursor:'pointer'}}>❌ Errei de novo</button>
+              <button onClick={()=>setEsc(e=>({...e,[t.id]:'ok'}))} style={{flex:1,padding:'10px',borderRadius:8,border:`2px solid #34d399`,background:esc[t.id]==='ok'?'#34d399':'transparent',color:esc[t.id]==='ok'?'#0f172a':'#34d399',fontSize:14,fontWeight:900,cursor:'pointer'}}>{esc[t.id]==='ok'?'✓ ':''}✅ Acertei de novo</button>
+              <button onClick={()=>setEsc(e=>({...e,[t.id]:'err'}))} style={{flex:1,padding:'10px',borderRadius:8,border:`2px solid #f87171`,background:esc[t.id]==='err'?'#f87171':'transparent',color:esc[t.id]==='err'?'#0f172a':'#f87171',fontSize:14,fontWeight:900,cursor:'pointer'}}>{esc[t.id]==='err'?'✓ ':''}❌ Errei de novo</button>
             </div>
+            <button disabled={!esc[t.id]} onClick={()=>{const ok=esc[t.id]==='ok';setEsc(e=>({...e,[t.id]:null}));tentar(t,ok);}} style={{width:'100%',marginTop:6,padding:'11px',borderRadius:9,border:'none',background:esc[t.id]?'#34d399':'rgba(148,163,184,.25)',color:esc[t.id]?'#0f172a':'var(--text4)',fontSize:15,fontWeight:900,cursor:esc[t.id]?'pointer':'not-allowed'}}>{esc[t.id]?'💾 Salvar':'Escolha acertei ou errei para salvar'}</button>
           </div>}
         </div>);})}
     </div>
@@ -3255,10 +3271,11 @@ function CERefazer({onAddHoras,onMudou}){
 function CEFechamento(){
   const mono="'Atkinson Hyperlegible',sans-serif";const[,setV]=useState(0);
   const f=calcFechamentoCE();const sem=semanaChave();
-  const pr=lsGet('ce_prioridade',null);const prAtual=pr&&pr.semana===sem?pr:null;
+  const pr=lsGet('ce_prioridade',null);const prAtual=pr&&pr.semana===sem?pr:null;const[sel,setSel]=useState(null);
   let opcoes=f.top.map(x=>({mat:x.mat,assunto:x.assunto}));
   if(opcoes.length<3){try{gargalosCE().forEach(g=>{if(opcoes.length<3&&!opcoes.some(o=>o.mat===g.mat&&o.assunto===g.assunto))opcoes.push({mat:g.mat,assunto:g.assunto});});}catch(e){}}
-  const escolher=o=>{lsSet('ce_prioridade',{semana:sem,mat:o.mat,assunto:o.assunto,em:getDK()});setV(x=>x+1);};
+  const escolher=o=>setSel(o);
+  const salvarPr=()=>{if(!sel)return;lsSet('ce_prioridade',{semana:sem,mat:sel.mat,assunto:sel.assunto,em:getDK()});setSel(null);setV(x=>x+1);};
   const ehDia=[3,5].includes(new Date().getDay());
   const rot={fragil:{ic:'🤔',l:'Acerto com dúvida/chute',cor:'#fbbf24'},sem:{ic:'❔',l:'Sem causa marcada',cor:'#94a3b8'}};
   const tot=Object.values(f.causas).reduce((s,n)=>s+n,0);
@@ -3285,9 +3302,10 @@ function CEFechamento(){
       {lin('4. PRIORIDADE DA SEMANA QUE VEM')}
       {prAtual&&<div style={{fontSize:14,fontWeight:800,color:'#60a5fa',marginBottom:4}}>🎯 {prAtual.mat} · {prAtual.assunto}</div>}
       <div style={{display:'flex',flexDirection:'column',gap:5}}>
-        {opcoes.map((o,i)=>{const on=prAtual&&prAtual.mat===o.mat&&prAtual.assunto===o.assunto;return(
+        {opcoes.map((o,i)=>{const ref=sel||prAtual;const on=ref&&ref.mat===o.mat&&ref.assunto===o.assunto;return(
           <button key={i} onClick={()=>escolher(o)} style={{textAlign:'left',padding:'8px 10px',borderRadius:8,border:`1px solid ${on?'#60a5fa':'var(--border)'}`,background:on?'rgba(96,165,250,.15)':'transparent',color:on?'#60a5fa':'var(--text)',fontSize:13,fontWeight:700,cursor:'pointer'}}>{on?'✓ ':''}{o.mat} · {o.assunto}</button>);})}
         {opcoes.length===0&&<div style={{fontSize:13,color:'var(--text4)'}}>Registre sessões para o app sugerir.</div>}
+        {opcoes.length>0&&<button disabled={!sel} onClick={salvarPr} style={{padding:'11px',borderRadius:9,border:'none',background:sel?'#34d399':'rgba(148,163,184,.25)',color:sel?'#0f172a':'var(--text4)',fontSize:15,fontWeight:900,cursor:sel?'pointer':'not-allowed'}}>{sel?'💾 Salvar prioridade':'Escolha uma opção para salvar'}</button>}
       </div>
     </div>
   );
