@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-22T07:12:12Z",
+ "gerado_em": "2026-12-23T07:12:05Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 14,
-  "atividades_concluidas": 0,
-  "atividades_pendentes": 14,
+  "atividades_concluidas": 3,
+  "atividades_pendentes": 11,
   "atividades_ignoradas": 0,
-  "questoes": 0,
-  "acertos": 0,
-  "minutos": 0
+  "questoes": 32,
+  "acertos": 27,
+  "minutos": 315
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-21T17:21:04.9666667",
    "data_conclusao": null,
    "atividades_totais": 14,
-   "atividades_concluidas": 0,
+   "atividades_concluidas": 3,
    "atividades_ignoradas": 0,
-   "questoes": 0,
-   "acertos": 0,
-   "minutos": 0,
+   "questoes": 32,
+   "acertos": 27,
+   "minutos": 315,
    "atividades": [
     {
      "aid": 73073,
@@ -41,10 +41,10 @@
      "tipo": "Mapeamento",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -89,10 +89,10 @@
      "tipo": "Teoria",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 0,
+     "a": 0,
+     "min": 90,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -105,10 +105,10 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 24,
+     "a": 21,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -969,7 +969,7 @@
    "q": 19,
    "a": 16,
    "pct": 84.21,
-   "media": 81.01,
+   "media": 80.99,
    "mediana": 85,
    "decil": 5,
    "tendencia": null
@@ -993,7 +993,7 @@
    "q": 148,
    "a": 125,
    "pct": 84.45,
-   "media": 79.9,
+   "media": 79.87,
    "mediana": 79.6,
    "decil": 8,
    "tendencia": "piorando"
@@ -1005,7 +1005,7 @@
    "q": 75,
    "a": 71,
    "pct": 94.66,
-   "media": 89,
+   "media": 89.02,
    "mediana": 88,
    "decil": 9,
    "tendencia": null
@@ -1017,9 +1017,9 @@
    "q": 60,
    "a": 53,
    "pct": 88.33,
-   "media": 82.66,
+   "media": 82.69,
    "mediana": 85,
-   "decil": 8,
+   "decil": 7,
    "tendencia": null
   },
   {
@@ -1029,7 +1029,7 @@
    "q": 103,
    "a": 93,
    "pct": 90.29,
-   "media": 84.49,
+   "media": 84.48,
    "mediana": 86.5,
    "decil": 8,
    "tendencia": "estavel"
@@ -1041,8 +1041,8 @@
    "q": 122,
    "a": 113,
    "pct": 92.62,
-   "media": 86.26,
-   "mediana": 87.5,
+   "media": 86.27,
+   "mediana": 86.9,
    "decil": 9,
    "tendencia": "estavel"
   },
@@ -1053,7 +1053,7 @@
    "q": 145,
    "a": 128,
    "pct": 88.27,
-   "media": 81.5,
+   "media": 81.49,
    "mediana": 82.1,
    "decil": 9,
    "tendencia": "estavel"
@@ -1062,11 +1062,11 @@
    "sigla": "CTBGA",
    "disciplina": "Contabilidade Geral e Avançada",
    "peso": 0,
-   "q": 148,
-   "a": 125,
-   "pct": 84.45,
-   "media": 75.11,
-   "mediana": 76,
+   "q": 172,
+   "a": 146,
+   "pct": 84.88,
+   "media": 74.5,
+   "mediana": 75.6,
    "decil": 9,
    "tendencia": "melhorando"
   },
@@ -1084,28 +1084,28 @@
   }
  ],
  "tempo": {
-  "total_min": 9125,
+  "total_min": 9440,
   "por_tipo": {
-   "Questões": 3510,
-   "Teoria": 3260,
+   "Questões": 3630,
+   "Teoria": 3350,
+   "Mapeamento": 840,
    "Revisão": 810,
-   "Mapeamento": 780,
    "Teste": 420
   },
   "reforcos_min": 150,
-  "aprofundamentos_min": 195,
+  "aprofundamentos_min": 240,
   "disciplinas": [
+   {
+    "sigla": "CTBGA",
+    "min": 2430
+   },
    {
     "sigla": "TINFO",
     "min": 2430
    },
    {
-    "sigla": "CTBGA",
-    "min": 2250
-   },
-   {
     "sigla": "AUD",
-    "min": 1130
+    "min": 1220
    },
    {
     "sigla": "RLOG",
@@ -1141,7 +1141,7 @@
    },
    {
     "sigla": "MATFI",
-    "min": 135
+    "min": 180
    }
   ]
  },
@@ -1217,7 +1217,7 @@
    "q": 22,
    "a": 19,
    "pct": 86.3,
-   "media": 91,
+   "media": 90.9,
    "link": null
   }
  ],

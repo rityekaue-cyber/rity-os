@@ -2,12 +2,12 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-22T07:12:12Z",
+  "gerado_em": "2026-12-23T07:12:05Z",
   "mat": {
    "MATFI": {
     "q": 10,
     "a": 9,
-    "min": 135
+    "min": 180
    },
    "DCIV": {
     "q": 91,
@@ -32,7 +32,7 @@
    "AUD": {
     "q": 75,
     "a": 71,
-    "min": 1130
+    "min": 1220
    },
    "DPEN": {
     "q": 60,
@@ -55,9 +55,9 @@
     "min": 510
    },
    "CTBGA": {
-    "q": 148,
-    "a": 125,
-    "min": 2250
+    "q": 172,
+    "a": 146,
+    "min": 2430
    },
    "DEMP": {
     "q": 70,
@@ -66,15 +66,15 @@
    }
   },
   "tipo": {
-   "Questões": 3510,
-   "Teoria": 3260,
+   "Questões": 3630,
+   "Teoria": 3350,
+   "Mapeamento": 840,
    "Revisão": 810,
-   "Mapeamento": 780,
    "Teste": 420,
    "Reforços": 150,
-   "Aprofundamentos": 195
+   "Aprofundamentos": 240
   },
-  "atividades": 113
+  "atividades": 116
  },
  "dias": {
   "2026-11-12": {
@@ -904,6 +904,32 @@
    },
    "tipo": {
     "Questões": 120
+   }
+  },
+  "2026-12-22": {
+   "atividades": 3,
+   "mat": {
+    "MATFI": {
+     "q": 0,
+     "a": 0,
+     "min": 45
+    },
+    "AUD": {
+     "q": 0,
+     "a": 0,
+     "min": 90
+    },
+    "CTBGA": {
+     "q": 24,
+     "a": 21,
+     "min": 180
+    }
+   },
+   "tipo": {
+    "Questões": 120,
+    "Teoria": 90,
+    "Mapeamento": 60,
+    "Aprofundamentos": 45
    }
   }
  }
