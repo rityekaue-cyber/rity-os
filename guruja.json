@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-24T07:11:48Z",
+ "gerado_em": "2026-12-25T07:11:59Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 14,
-  "atividades_concluidas": 6,
-  "atividades_pendentes": 8,
+  "atividades_concluidas": 7,
+  "atividades_pendentes": 7,
   "atividades_ignoradas": 0,
-  "questoes": 47,
-  "acertos": 40,
-  "minutos": 585
+  "questoes": 72,
+  "acertos": 63,
+  "minutos": 705
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-21T17:21:04.9666667",
    "data_conclusao": null,
    "atividades_totais": 14,
-   "atividades_concluidas": 6,
+   "atividades_concluidas": 7,
    "atividades_ignoradas": 0,
-   "questoes": 47,
-   "acertos": 40,
-   "minutos": 585,
+   "questoes": 72,
+   "acertos": 63,
+   "minutos": 705,
    "atividades": [
     {
      "aid": 73073,
@@ -185,10 +185,10 @@
      "tipo": "Teste",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 25,
+     "a": 23,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -939,14 +939,122 @@
  ],
  "desempenho": [
   {
-   "sigla": "MATFI",
-   "disciplina": "Matemática Financeira",
+   "sigla": "DEMP",
+   "disciplina": "Direito Empresarial (Comercial)",
    "peso": 0,
-   "q": 10,
-   "a": 9,
+   "q": 70,
+   "a": 63,
    "pct": 90,
-   "media": 88.06,
-   "mediana": 92.3,
+   "media": 78.73,
+   "mediana": 80,
+   "decil": 10,
+   "tendencia": null
+  },
+  {
+   "sigla": "CTBGA",
+   "disciplina": "Contabilidade Geral e Avançada",
+   "peso": 0,
+   "q": 172,
+   "a": 146,
+   "pct": 84.88,
+   "media": 74.49,
+   "mediana": 75.6,
+   "decil": 9,
+   "tendencia": "melhorando"
+  },
+  {
+   "sigla": "DTRIB",
+   "disciplina": "Direito Tributário",
+   "peso": 0,
+   "q": 170,
+   "a": 151,
+   "pct": 88.82,
+   "media": 82.42,
+   "mediana": 82.4,
+   "decil": 9,
+   "tendencia": "estavel"
+  },
+  {
+   "sigla": "DCON",
+   "disciplina": "Direito Constitucional",
+   "peso": 0,
+   "q": 122,
+   "a": 113,
+   "pct": 92.62,
+   "media": 86.24,
+   "mediana": 86.9,
+   "decil": 9,
+   "tendencia": "estavel"
+  },
+  {
+   "sigla": "DPEN",
+   "disciplina": "Direito Penal",
+   "peso": 0,
+   "q": 60,
+   "a": 53,
+   "pct": 88.33,
+   "media": 82.64,
+   "mediana": 85,
+   "decil": 8,
+   "tendencia": null
+  },
+  {
+   "sigla": "TINFO",
+   "disciplina": "Tecnologia da Informação",
+   "peso": 0,
+   "q": 168,
+   "a": 143,
+   "pct": 85.11,
+   "media": 79.65,
+   "mediana": 79.5,
+   "decil": 8,
+   "tendencia": "piorando"
+  },
+  {
+   "sigla": "AUD",
+   "disciplina": "Auditoria Privada",
+   "peso": 0,
+   "q": 75,
+   "a": 71,
+   "pct": 94.66,
+   "media": 88.96,
+   "mediana": 88,
+   "decil": 9,
+   "tendencia": null
+  },
+  {
+   "sigla": "DADM",
+   "disciplina": "Direito Administrativo",
+   "peso": 0,
+   "q": 118,
+   "a": 106,
+   "pct": 89.83,
+   "media": 84.97,
+   "mediana": 87.1,
+   "decil": 7,
+   "tendencia": "estavel"
+  },
+  {
+   "sigla": "PORT",
+   "disciplina": "Português",
+   "peso": 0,
+   "q": 151,
+   "a": 135,
+   "pct": 89.4,
+   "media": 85.85,
+   "mediana": 86.4,
+   "decil": 7,
+   "tendencia": "melhorando"
+  },
+  {
+   "sigla": "RLOG",
+   "disciplina": "Raciocínio Lógico",
+   "peso": 0,
+   "q": 19,
+   "a": 16,
+   "pct": 84.21,
+   "media": 80.85,
+   "mediana": 85,
    "decil": 5,
    "tendencia": null
   },
@@ -963,134 +1071,26 @@
    "tendencia": "estavel"
   },
   {
-   "sigla": "RLOG",
-   "disciplina": "Raciocínio Lógico",
+   "sigla": "MATFI",
+   "disciplina": "Matemática Financeira",
    "peso": 0,
-   "q": 19,
-   "a": 16,
-   "pct": 84.21,
-   "media": 80.95,
-   "mediana": 85,
-   "decil": 5,
-   "tendencia": null
-  },
-  {
-   "sigla": "PORT",
-   "disciplina": "Português",
-   "peso": 0,
-   "q": 151,
-   "a": 135,
-   "pct": 89.4,
-   "media": 85.86,
-   "mediana": 86.4,
-   "decil": 7,
-   "tendencia": "melhorando"
-  },
-  {
-   "sigla": "DADM",
-   "disciplina": "Direito Administrativo",
-   "peso": 0,
-   "q": 118,
-   "a": 106,
-   "pct": 89.83,
-   "media": 84.99,
-   "mediana": 87.1,
-   "decil": 7,
-   "tendencia": "estavel"
-  },
-  {
-   "sigla": "TINFO",
-   "disciplina": "Tecnologia da Informação",
-   "peso": 0,
-   "q": 168,
-   "a": 143,
-   "pct": 85.11,
-   "media": 79.67,
-   "mediana": 79.5,
-   "decil": 8,
-   "tendencia": "piorando"
-  },
-  {
-   "sigla": "AUD",
-   "disciplina": "Auditoria Privada",
-   "peso": 0,
-   "q": 75,
-   "a": 71,
-   "pct": 94.66,
-   "media": 88.94,
-   "mediana": 88,
-   "decil": 9,
-   "tendencia": null
-  },
-  {
-   "sigla": "DPEN",
-   "disciplina": "Direito Penal",
-   "peso": 0,
-   "q": 60,
-   "a": 53,
-   "pct": 88.33,
-   "media": 82.6,
-   "mediana": 85,
-   "decil": 8,
-   "tendencia": null
-  },
-  {
-   "sigla": "DCON",
-   "disciplina": "Direito Constitucional",
-   "peso": 0,
-   "q": 122,
-   "a": 113,
-   "pct": 92.62,
-   "media": 86.28,
-   "mediana": 86.9,
-   "decil": 9,
-   "tendencia": "estavel"
-  },
-  {
-   "sigla": "DTRIB",
-   "disciplina": "Direito Tributário",
-   "peso": 0,
-   "q": 145,
-   "a": 128,
-   "pct": 88.27,
-   "media": 81.49,
-   "mediana": 82.1,
-   "decil": 9,
-   "tendencia": "estavel"
-  },
-  {
-   "sigla": "CTBGA",
-   "disciplina": "Contabilidade Geral e Avançada",
-   "peso": 0,
-   "q": 172,
-   "a": 146,
-   "pct": 84.88,
-   "media": 74.5,
-   "mediana": 75.6,
-   "decil": 9,
-   "tendencia": "melhorando"
-  },
-  {
-   "sigla": "DEMP",
-   "disciplina": "Direito Empresarial (Comercial)",
-   "peso": 0,
-   "q": 70,
-   "a": 63,
+   "q": 10,
+   "a": 9,
    "pct": 90,
-   "media": 78.74,
-   "mediana": 80,
-   "decil": 10,
+   "media": 88.06,
+   "mediana": 92.3,
+   "decil": 5,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 9770,
+  "total_min": 9890,
   "por_tipo": {
    "Questões": 3690,
    "Teoria": 3440,
    "Revisão": 870,
    "Mapeamento": 840,
-   "Teste": 480
+   "Teste": 600
   },
   "reforcos_min": 150,
   "aprofundamentos_min": 300,
@@ -1112,12 +1112,12 @@
     "min": 690
    },
    {
-    "sigla": "PORT",
-    "min": 570
+    "sigla": "DTRIB",
+    "min": 630
    },
    {
-    "sigla": "DTRIB",
-    "min": 510
+    "sigla": "PORT",
+    "min": 570
    },
    {
     "sigla": "DADM",
@@ -1148,7 +1148,7 @@
  "ritmo": {
   "meu_ritmo": "no_ritmo",
   "meus_dias_por_meta": 6.5,
-  "mediana_dias_por_meta": 11,
+  "mediana_dias_por_meta": 10.9,
   "dias_atraso": 0,
   "decil_progresso": 4,
   "meus_min_por_meta": 1473,
@@ -1163,7 +1163,7 @@
    "q": 24,
    "a": 18,
    "pct": 75,
-   "media": 80.9,
+   "media": 80.8,
    "link": null
   },
   {
