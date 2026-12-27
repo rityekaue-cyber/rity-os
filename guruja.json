@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-26T07:11:49Z",
+ "gerado_em": "2026-12-27T07:11:57Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -945,7 +945,7 @@
    "q": 10,
    "a": 9,
    "pct": 90,
-   "media": 88.06,
+   "media": 87.51,
    "mediana": 92.3,
    "decil": 5,
    "tendencia": null
@@ -957,7 +957,7 @@
    "q": 91,
    "a": 80,
    "pct": 87.91,
-   "media": 84.98,
+   "media": 84.92,
    "mediana": 86,
    "decil": 7,
    "tendencia": "estavel"
@@ -969,7 +969,7 @@
    "q": 19,
    "a": 16,
    "pct": 84.21,
-   "media": 80.88,
+   "media": 80.9,
    "mediana": 85,
    "decil": 5,
    "tendencia": null
@@ -981,7 +981,7 @@
    "q": 151,
    "a": 135,
    "pct": 89.4,
-   "media": 85.84,
+   "media": 85.76,
    "mediana": 86.4,
    "decil": 7,
    "tendencia": "melhorando"
@@ -993,7 +993,7 @@
    "q": 118,
    "a": 106,
    "pct": 89.83,
-   "media": 84.98,
+   "media": 84.97,
    "mediana": 87.2,
    "decil": 7,
    "tendencia": "estavel"
@@ -1005,8 +1005,8 @@
    "q": 168,
    "a": 143,
    "pct": 85.11,
-   "media": 79.67,
-   "mediana": 79.5,
+   "media": 79.66,
+   "mediana": 79.4,
    "decil": 8,
    "tendencia": "piorando"
   },
@@ -1029,7 +1029,7 @@
    "q": 75,
    "a": 71,
    "pct": 94.66,
-   "media": 88.95,
+   "media": 88.94,
    "mediana": 88,
    "decil": 9,
    "tendencia": null
@@ -1041,7 +1041,7 @@
    "q": 122,
    "a": 113,
    "pct": 92.62,
-   "media": 86.26,
+   "media": 86.27,
    "mediana": 86.9,
    "decil": 9,
    "tendencia": "estavel"
@@ -1053,7 +1053,7 @@
    "q": 170,
    "a": 151,
    "pct": 88.82,
-   "media": 82.41,
+   "media": 82.42,
    "mediana": 82.4,
    "decil": 9,
    "tendencia": "estavel"
@@ -1077,7 +1077,7 @@
    "q": 70,
    "a": 63,
    "pct": 90,
-   "media": 78.73,
+   "media": 78.75,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
@@ -1148,13 +1148,13 @@
  "ritmo": {
   "meu_ritmo": "no_ritmo",
   "meus_dias_por_meta": 6.5,
-  "mediana_dias_por_meta": 10.9,
+  "mediana_dias_por_meta": 11,
   "dias_atraso": 0,
   "decil_progresso": 4,
   "meus_min_por_meta": 1473,
-  "mediana_min_por_meta": 890,
+  "mediana_min_por_meta": 910,
   "minhas_q_por_meta": 193,
-  "mediana_q_por_meta": 250
+  "mediana_q_por_meta": 260
  },
  "fracos": [
   {
@@ -1217,7 +1217,7 @@
    "q": 22,
    "a": 19,
    "pct": 86.3,
-   "media": 90.9,
+   "media": 90.7,
    "link": null
   },
   {

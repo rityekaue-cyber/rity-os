@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-26T07:11:49Z",
+  "gerado_em": "2026-12-27T07:11:57Z",
   "mat": {
    "MATFI": {
     "q": 10,
@@ -978,6 +978,11 @@
    }
   },
   "2026-12-25": {
+   "atividades": 0,
+   "mat": {},
+   "tipo": {}
+  },
+  "2026-12-26": {
    "atividades": 0,
    "mat": {},
    "tipo": {}
