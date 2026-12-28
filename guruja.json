@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-27T07:11:57Z",
+ "gerado_em": "2026-12-28T07:11:51Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 14,
-  "atividades_concluidas": 7,
-  "atividades_pendentes": 7,
+  "atividades_concluidas": 8,
+  "atividades_pendentes": 6,
   "atividades_ignoradas": 0,
-  "questoes": 72,
-  "acertos": 63,
-  "minutos": 705
+  "questoes": 97,
+  "acertos": 85,
+  "minutos": 840
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-21T17:21:04.9666667",
    "data_conclusao": null,
    "atividades_totais": 14,
-   "atividades_concluidas": 7,
+   "atividades_concluidas": 8,
    "atividades_ignoradas": 0,
-   "questoes": 72,
-   "acertos": 63,
-   "minutos": 705,
+   "questoes": 97,
+   "acertos": 85,
+   "minutos": 840,
    "atividades": [
     {
      "aid": 73073,
@@ -137,10 +137,10 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
-     "min": 0,
-     "concluida": false,
+     "q": 25,
+     "a": 22,
+     "min": 90,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -957,7 +957,7 @@
    "q": 91,
    "a": 80,
    "pct": 87.91,
-   "media": 84.92,
+   "media": 84.95,
    "mediana": 86,
    "decil": 7,
    "tendencia": "estavel"
@@ -969,7 +969,7 @@
    "q": 19,
    "a": 16,
    "pct": 84.21,
-   "media": 80.9,
+   "media": 80.91,
    "mediana": 85,
    "decil": 5,
    "tendencia": null
@@ -981,7 +981,7 @@
    "q": 151,
    "a": 135,
    "pct": 89.4,
-   "media": 85.76,
+   "media": 85.77,
    "mediana": 86.4,
    "decil": 7,
    "tendencia": "melhorando"
@@ -993,9 +993,21 @@
    "q": 118,
    "a": 106,
    "pct": 89.83,
-   "media": 84.97,
+   "media": 85.01,
    "mediana": 87.2,
    "decil": 7,
+   "tendencia": "estavel"
+  },
+  {
+   "sigla": "DCON",
+   "disciplina": "Direito Constitucional",
+   "peso": 0,
+   "q": 147,
+   "a": 135,
+   "pct": 91.83,
+   "media": 86.68,
+   "mediana": 87.8,
+   "decil": 9,
    "tendencia": "estavel"
   },
   {
@@ -1005,22 +1017,10 @@
    "q": 168,
    "a": 143,
    "pct": 85.11,
-   "media": 79.66,
-   "mediana": 79.4,
+   "media": 79.64,
+   "mediana": 79.5,
    "decil": 8,
    "tendencia": "piorando"
-  },
-  {
-   "sigla": "DPEN",
-   "disciplina": "Direito Penal",
-   "peso": 0,
-   "q": 60,
-   "a": 53,
-   "pct": 88.33,
-   "media": 82.64,
-   "mediana": 85,
-   "decil": 8,
-   "tendencia": null
   },
   {
    "sigla": "AUD",
@@ -1029,22 +1029,22 @@
    "q": 75,
    "a": 71,
    "pct": 94.66,
-   "media": 88.94,
+   "media": 88.95,
    "mediana": 88,
    "decil": 9,
    "tendencia": null
   },
   {
-   "sigla": "DCON",
-   "disciplina": "Direito Constitucional",
+   "sigla": "DPEN",
+   "disciplina": "Direito Penal",
    "peso": 0,
-   "q": 122,
-   "a": 113,
-   "pct": 92.62,
-   "media": 86.27,
-   "mediana": 86.9,
-   "decil": 9,
-   "tendencia": "estavel"
+   "q": 60,
+   "a": 53,
+   "pct": 88.33,
+   "media": 82.54,
+   "mediana": 85,
+   "decil": 8,
+   "tendencia": null
   },
   {
    "sigla": "DTRIB",
@@ -1053,7 +1053,7 @@
    "q": 170,
    "a": 151,
    "pct": 88.82,
-   "media": 82.42,
+   "media": 82.41,
    "mediana": 82.4,
    "decil": 9,
    "tendencia": "estavel"
@@ -1065,7 +1065,7 @@
    "q": 172,
    "a": 146,
    "pct": 84.88,
-   "media": 74.5,
+   "media": 74.48,
    "mediana": 75.8,
    "decil": 9,
    "tendencia": "melhorando"
@@ -1077,27 +1077,27 @@
    "q": 70,
    "a": 63,
    "pct": 90,
-   "media": 78.75,
+   "media": 78.61,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 9890,
+  "total_min": 10025,
   "por_tipo": {
-   "Questões": 3690,
+   "Questões": 3780,
    "Teoria": 3440,
    "Revisão": 870,
    "Mapeamento": 840,
    "Teste": 600
   },
   "reforcos_min": 150,
-  "aprofundamentos_min": 300,
+  "aprofundamentos_min": 345,
   "disciplinas": [
    {
     "sigla": "TINFO",
-    "min": 2550
+    "min": 2595
    },
    {
     "sigla": "CTBGA",
@@ -1120,12 +1120,12 @@
     "min": 570
    },
    {
-    "sigla": "DADM",
-    "min": 360
+    "sigla": "DCON",
+    "min": 420
    },
    {
-    "sigla": "DCON",
-    "min": 330
+    "sigla": "DADM",
+    "min": 360
    },
    {
     "sigla": "DCIV",
@@ -1148,7 +1148,7 @@
  "ritmo": {
   "meu_ritmo": "no_ritmo",
   "meus_dias_por_meta": 6.5,
-  "mediana_dias_por_meta": 11,
+  "mediana_dias_por_meta": 11.2,
   "dias_atraso": 0,
   "decil_progresso": 4,
   "meus_min_por_meta": 1473,
@@ -1181,7 +1181,7 @@
    "q": 21,
    "a": 16,
    "pct": 76.1,
-   "media": 78.2,
+   "media": 78.1,
    "link": null
   },
   {
@@ -1217,7 +1217,7 @@
    "q": 22,
    "a": 19,
    "pct": 86.3,
-   "media": 90.7,
+   "media": 90.8,
    "link": null
   },
   {
@@ -1226,13 +1226,22 @@
    "q": 15,
    "a": 13,
    "pct": 86.6,
-   "media": 88.5,
+   "media": 88.8,
+   "link": null
+  },
+  {
+   "titulo": "Direitos Sociais",
+   "sigla": "DCON",
+   "q": 25,
+   "a": 22,
+   "pct": 88,
+   "media": 88.6,
    "link": null
   }
  ],
  "dificeis_turma": [
   "Economia e Finanças Públicas",
   "Contabilidade Geral e Avançada",
-  "Tecnologia da Informação"
+  "Português"
  ]
 }
