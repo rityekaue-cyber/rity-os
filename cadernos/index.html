@@ -660,6 +660,23 @@ const SYNC_VOLATEIS=new Set(['ultimo_acesso','ce_rascunho']);
 
 const SYNC_LAYOUT=new Set(['feitos','feitos_dt','ciclo_volta','horas_dia','dias_trabalho']);
 
+// Listas com id: quando dois aparelhos mudaram, junta item por item em vez de uma lista apagar a outra
+const SYNC_MESCLA=new Set(['rev_caderno','ce_hist','rev_sessoes']);
+const _maisNovo=(a,b)=>{ // a = nuvem, b = aqui
+  const nt=x=>(x.tratado?1:0)+(x.trat?1:0)+(String(x.regra||'').trim()?1:0)+(x.dominado?1:0);
+  for(const f of [x=>x.mod||0,x=>x.tentativas||0,nt]){const d=f(b)-f(a);if(d)return d>0?b:a;}
+  return a;
+};
+const mesclarLista=(k,nuvem,aqui)=>{
+  if(!Array.isArray(nuvem)||!Array.isArray(aqui))return Array.isArray(aqui)?aqui:nuvem;
+  const m=new Map();const ch=x=>x&&x.id!=null?'i'+x.id:'c'+canon(x);
+  nuvem.forEach(x=>m.set(ch(x),x));
+  aqui.forEach(x=>{const c=ch(x);m.set(c,m.has(c)?_maisNovo(m.get(c),x):x);});
+  const l=[...m.values()];
+  if(k==='rev_caderno')return l;
+  return l.sort((a,b)=>(a.dt||0)-(b.dt||0)).slice(k==='ce_hist'?-40:-500);
+};
+
 const _mkClient=()=>{const{url,key}=Sync.getCfg();return window.supabase.createClient(url,key);};
 
 const _setBase=(k,c)=>{try{localStorage.setItem('__base_'+k,hsh(c));}catch(e){}};
@@ -707,6 +724,11 @@ const Sync={
           const lo=canonRaw(localRaw);
           if(lo===cl){_setBase(r.key,cl);return;}
           const b=localStorage.getItem('__base_'+r.key);
+          if(SYNC_MESCLA.has(r.key)&&b!=='backup'&&(b===null||(hsh(lo)!==b&&hsh(cl)!==b))){
+            const mm=mesclarLista(r.key,r.value,JSON.parse(localRaw));setL(r.key,mm);
+            if(canon(mm)===cl)_setBase(r.key,cl);else aEnviar.push(r.key);
+            return;
+          }
           const cloudTs=r.updated_at?new Date(r.updated_at).getTime():0;
           const localTs=parseInt(localStorage.getItem('__ts_'+r.key)||'0');
           let usaNuvem;
@@ -736,10 +758,26 @@ const Sync={
   },
   push(k,v){
     if(!_sc||SYNC_VOLATEIS.has(k))return;
+    if(SYNC_MESCLA.has(k)){this._fila=(this._fila||Promise.resolve()).then(()=>this._enviarMesclado(k));return;}
     _sc.from('rity_os').upsert({key:k,value:v,updated_at:new Date().toISOString()},{onConflict:'key'})
       .then(({error})=>{if(!error){_setBase(k,canon(v));this._emit('ok');}else this._emit('error');})
       .catch(()=>this._emit('error'));
     this._emit('syncing');
+  },
+  async _enviarMesclado(k){ // antes de enviar, vê se outro aparelho gravou algo depois da última sincronização daqui
+    if(!_sc)return;
+    try{
+      this._emit('syncing');
+      const{data,error}=await _sc.from('rity_os').select('value').eq('key',k);
+      if(error)throw error;
+      const raw=localStorage.getItem(k);if(raw===null)return;
+      let val=JSON.parse(raw);const b=localStorage.getItem('__base_'+k);
+      if(data&&data[0]&&b!=='backup'){const cl=canon(data[0].value);
+        if((b===null||hsh(cl)!==b)&&cl!==canon(val)){val=mesclarLista(k,data[0].value,val);localStorage.setItem(k,JSON.stringify(val));}}
+      const r=await _sc.from('rity_os').upsert({key:k,value:val,updated_at:new Date().toISOString()},{onConflict:'key'});
+      if(r.error)throw r.error;
+      _setBase(k,canon(val));this._emit('ok');
+    }catch(e){this._emit('error');}
   },
   // ── Diagnóstico e ferramentas manuais (aba ⚙️ → ☁️ Nuvem) ──
   async compare(){
@@ -2463,7 +2501,7 @@ const PLANO_CAUSA={
 
 const PLANO_TEORIA=['Duas rodadas seguidas abaixo de 80%: o buraco é de base, e mais questão sozinha não resolve.','Reveja a teoria do assunto do começo (aula ou podcast), dizendo em voz alta o que cada regra afirma.','Revise os cards do assunto no Anki Profundo: apague os que não servem e crie os que faltam.','Só então volte para uma rodada de 5 questões.'];
 
-const limpaAssunto=a=>{const t=String(a||'').replace(/^Reforço( nº \d+)?\s*[—-]\s*/,'').replace(/\.\s*$/,'').trim();return /^Revisão —|^Caderno de erros/.test(t)?'':t;};
+const limpaAssunto=a=>{const t=String(a||'').replace(/^\s*Assunto:\s*/i,'').replace(/^Reforço( nº \d+)?\s*[—-]\s*/,'').replace(/\.\s*$/,'').trim();return /^Revisão —|^Caderno de erros/.test(t)?'':t;};
 
 const chaveAssunto=(mat,ass)=>{const n=String(ass||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();return n?`${mat}|${n}`:'';};
 
@@ -2901,7 +2939,7 @@ const ceLinha=(mat='',assunto='')=>({id:Date.now()+Math.random(),mat,assunto,res
 
 const ceRowTratada=r=>!!(r.coment||r.cardOk||String(r.regra||'').trim());
 
-const ceNovo=()=>({rows:Array.from({length:10},()=>ceLinha()),ini:0,acum:0,rodando:false,marc:0});
+const ceNovo=()=>({sid:Date.now()+'_'+Math.random().toString(36).slice(2,7),rows:Array.from({length:10},()=>ceLinha()),ini:0,acum:0,rodando:false,marc:0});
 
 const ceFmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;const p=n=>String(n).padStart(2,'0');return h>0?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`;};
 
@@ -2960,25 +2998,25 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
   const textoLentas=l=>{if(!l.length)return '';const mats=[...new Set(l.map(x=>x.mat||'sem matéria'))];return `${l.map(x=>'Q'+String(x.n).padStart(2,'0')).join(' e ')} ${l.length>1?'levaram':'levou'} mais de ${Math.round(CE_LENTA/60)} min${mats.length===1?` — ${l.length>1?'todas':'a questão'} de ${mats[0]}`:''}.`;};
   const gravar=()=>{
     if(!resp.length||semMat)return;
+    if(d.sid&&lsGet('ce_hist',[]).some(h=>h.sid===d.sid)){window.alert('Esta sessão já foi gravada em outra janela do app. Vou limpar esta cópia para não duplicar os erros.');const n=ceNovo();setD(n);lsSet('ce_rascunho',n);setFechando(false);onMudou&&onMudou();return;}
     const minTot=Math.round(e/60);const grupos=new Map();
     resp.forEach(r=>{const ass=limpaAssunto(r.assunto);const k=r.mat+'|'+ass;const g=grupos.get(k)||{mat:r.mat,assunto:ass,q:0,a:0,causas:{}};g.q++;if(r.res==='ok')g.a++;else if(r.causa)g.causas[r.causa]=(g.causas[r.causa]||0)+1;grupos.set(k,g);});
     const base=Date.now();let gi=0;
     grupos.forEach(g=>{gi++;addSessao({id:`ce_${base}_${gi}`,area:'questoes',mat:g.mat,assunto:g.assunto,q:g.q,a:g.a,min:minTot>0?Math.round(minTot*g.q/resp.length):0,causas:totalCausas(g.causas)>0?g.causas:null},onAddHoras);});
-    const itens=[];const abertosAntes=lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado);
+    const itens=[];const antes=ceItens();
     d.rows.forEach((r,i)=>{
       if(!ceVaiCaderno(r)||!r.mat)return;
       const ass=limpaAssunto(r.assunto);const regra=String(r.regra||'').trim();
       const novo0={mat:r.mat,assunto:ass};
-      const mesmaCausa=t=>!r.causa||!t.causa||t.causa===r.causa;
       const par=r.causa==='confundi'&&String(r.achei||'').trim()&&String(r.era||'').trim()?{achei:r.achei.trim(),era:r.era.trim()}:undefined;
       if(r.cardOk){try{addSessao({area:'card_erro',mat:r.mat,assunto:ass,cardsErro:1,semHist:true,semHoras:true});}catch(x){}}
-      const prev=ceFragil(r)?0:[...abertosAntes,...itens].filter(t=>!t.fragil&&ceMesmoAssunto(t,novo0)&&mesmaCausa(t)).length;
-      itens.push({...(par?{par}:{}),...(ceRowTratada(r)?{trat:{coment:!!r.coment,card:!!r.cardOk,regraOk:!!regra}}:{}),reinc:prev>0?prev+1:0,id:base+i+1,mat:r.mat,assunto:ass||regra.slice(0,60)||'(sem assunto)',regra,cod:String(r.cod||'').trim(),certeza:r.cert||'',fragil:ceFragil(r),feitas:1,acertei:0,pct:0,dificuldade:3,tentativas:1,dominado:false,dia:hoje,obs:regra,origem:'caderno_erros',causa:r.causa||null,seqOk:0,ultOk:null,prox:somaDias(hoje,1),
+      const prev=ceFragil(r)?0:ceDiasAntes({...novo0,id:0,dia:hoje,causa:r.causa},antes);
+      itens.push({...(par?{par}:{}),...(ceRowTratada(r)?{trat:{coment:!!r.coment,card:!!r.cardOk,regraOk:!!regra}}:{}),reinc:prev>0?prev+1:0,nq:i+1,mod:base,id:base+i+1,mat:r.mat,assunto:ass||regra.slice(0,60)||'(sem assunto)',regra,cod:String(r.cod||'').trim(),certeza:r.cert||'',fragil:ceFragil(r),feitas:1,acertei:0,pct:0,dificuldade:3,tentativas:1,dominado:false,dia:hoje,obs:regra,origem:'caderno_erros',causa:r.causa||null,seqOk:0,ultOk:null,prox:somaDias(hoje,1),
         historico:[{data:hoje,questoes:1,acertos:0,dificuldade:3,causas:r.causa?{[r.causa]:1}:undefined}]});
     });
     if(itens.length)lsSet('rev_caderno',[...lsGet('rev_caderno',[]),...itens]);
     try{const dm={...lsGet('cad_dias',{})};if(dm[hoje]!==false){dm[hoje]=true;lsSet('cad_dias',dm);}}catch(x){}
-    lsSet('ce_hist',[...lsGet('ce_hist',[]),{id:base,dia:hoje,dt:base,q:resp.length,a:acertos,seg:e,fragil:frag,itens:d.rows.map((r,i)=>({n:i+1,mat:r.mat,assunto:limpaAssunto(r.assunto),res:r.res,cert:r.cert,causa:r.causa,t:r.t})).filter(x=>x.res)}].slice(-40));
+    lsSet('ce_hist',[...lsGet('ce_hist',[]),{id:base,sid:d.sid,dia:hoje,dt:base,q:resp.length,a:acertos,seg:e,fragil:frag,itens:d.rows.map((r,i)=>({n:i+1,mat:r.mat,assunto:limpaAssunto(r.assunto),res:r.res,cert:r.cert,causa:r.causa,t:r.t})).filter(x=>x.res)}].slice(-40));
     setUltimo({q:resp.length,a:acertos,erros,frag,cad:itens.length,seg:e,lentas:textoLentas(lentas),reinc:itens.filter(x=>x.reinc>=2).length});
     const n=ceNovo();setD(n);lsSet('ce_rascunho',n);setFechando(false);setV(x=>x+1);
     if(onMudou)onMudou();
@@ -3009,7 +3047,7 @@ function CadernosErros({onAddHoras,onTentativa,onMudou,onIrTratar}){
         </div>
         {d.bateria&&<div style={{fontSize:13,color:'#fbbf24',marginTop:6,lineHeight:1.5}}>🎯 Bateria dos gargalos: {d.bateria.join(' | ')}. Filtre no TEC por esses assuntos e resolva questões <b>novas</b>, 5 de cada.</div>}
         <button onClick={montarBateria} style={{marginTop:8,width:'100%',padding:'10px',borderRadius:9,border:'1px solid rgba(251,191,36,.6)',background:'rgba(251,191,36,.1)',color:'#fbbf24',fontSize:14,fontWeight:800,cursor:'pointer'}}>🎯 Montar bateria dos meus gargalos (5 questões novas de cada)</button>
-        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginTop:6}}>Com o cronômetro rodando, cada ✅/❌ guarda o tempo daquela questão. Sem ele, a sessão funciona igual, só sem tempo. As marcações ficam salvas neste aparelho até você gravar. <span style={{opacity:.7}}>(versão 30/11 · linha concluída)</span></div>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginTop:6}}>Com o cronômetro rodando, cada ✅/❌ guarda o tempo daquela questão. Sem ele, a sessão funciona igual, só sem tempo. As marcações ficam salvas neste aparelho até você gravar.</div>
         <div style={{display:'flex',gap:10,fontSize:13,fontFamily:mono,marginTop:6,flexWrap:'wrap'}}>
           <span style={{color:'#34d399'}}>✅ {acertos}</span><span style={{color:'#f87171'}}>❌ {erros}</span>
           {frag>0&&<span style={{color:'#fbbf24'}}>🤔 {frag} frágil(eis)</span>}
@@ -3162,7 +3200,7 @@ function registrarTentativaCad(id,d,onAddHoras){
     }else{seqOk=0;prox=somaDias(hj,1);}
     const feitas=(t.feitas||0)+q,ac=(t.acertei||0)+a;
     const dom=causaDominanteDe(d.causas);
-    return{...t,feitas,acertei:ac,pct:feitas>0?Math.round(ac/feitas*100):null,tentativas:(t.tentativas||0)+1,seqOk,prox,dominado,reteste,retestado,dominadoEm,ultOk,causa:dom||t.causa||null,
+    return{...t,mod:Date.now(),feitas,acertei:ac,pct:feitas>0?Math.round(ac/feitas*100):null,tentativas:(t.tentativas||0)+1,seqOk,prox,dominado,reteste,retestado,dominadoEm,ultOk,causa:dom||t.causa||null,
       historico:[...(t.historico||[]),{data:hj,questoes:q,acertos:a,dificuldade:t.dificuldade||3,ok,causas:totalCausas(d.causas)>0?d.causas:undefined}]};
   });
   lsSet('rev_caderno',caderno);
@@ -3174,7 +3212,43 @@ function registrarTentativaCad(id,d,onAddHoras){
   return caderno;
 }
 
-const ceItens=()=>lsGet('rev_caderno',[]).filter(t=>t&&t.origem==='caderno_erros');
+// Reincidência = o mesmo assunto errado em DIAS diferentes. Vários erros na mesma sessão contam como uma vez só.
+const ceDiasAntes=(t,lista)=>new Set(lista.filter(x=>x.id!==t.id&&!x.fragil&&(x.dia||'')<(t.dia||'')&&(!t.causa||!x.causa||t.causa===x.causa)&&ceMesmoAssunto(x,t)).map(x=>x.dia)).size;
+let _ceCache={raw:null,l:[]};
+const ceTodos=()=>{
+  let raw=null;try{raw=localStorage.getItem('rev_caderno');}catch(e){}
+  if(raw===_ceCache.raw)return _ceCache.l;
+  const l=(lsGet('rev_caderno',[])||[]).filter(Boolean);const ce=l.filter(t=>t.origem==='caderno_erros');
+  const r=l.map(t=>{if(t.origem!=='caderno_erros')return t;const n=t.fragil?0:ceDiasAntes(t,ce);return{...t,reinc:n>0?n+1:0};});
+  _ceCache={raw,l:r};return r;
+};
+const ceItens=()=>ceTodos().filter(t=>t.origem==='caderno_erros');
+const ceTit=t=>limpaAssunto(t.assunto)||t.assunto||'(sem assunto)';
+const ceNumQ=t=>{if(t.nq)return t.nq;const h=lsGet('ce_hist',[]).find(h=>h&&t.id>h.id&&t.id<=h.id+300);return h?t.id-h.id:0;};
+const ceRotQ=t=>{const n=ceNumQ(t);return `${n?`Questão ${n}`:'Erro'} da sessão de ${fmtDM(t.dia)}`;};
+// Junta os erros do mesmo assunto, mantendo a ordem de prioridade: [{t, n (tamanho do grupo), i (posição no grupo), g}]
+const ceAgrupar=(lista,get=x=>x)=>{
+  const m=new Map();
+  lista.forEach(x=>{const t=get(x);const k=chaveAssunto(t.mat,ceTit(t))||('id'+t.id);if(!m.has(k))m.set(k,[]);m.get(k).push(x);});
+  return [...m.values()].flatMap(l=>l.map((x,i)=>({x,t:get(x),i,n:l.length,g:l.map(get)})));
+};
+function CEGrupoTopo({o,verbo}){
+  if(o.n<2||o.i>0)return null;
+  const qs=o.g.map(ceNumQ).filter(Boolean);const re=Math.max(...o.g.map(t=>t.reinc||0));
+  return(
+    <div style={{marginTop:10,padding:'10px 12px',borderRadius:10,background:'#14263d',border:'1.5px solid #8cc8ff'}}>
+      <div style={{fontSize:15,color:'#d6deeb'}}>{o.t.mat}</div>
+      <div style={{fontSize:17,fontWeight:700,color:'#f8fafc',lineHeight:1.35}}>{ceTit(o.t)}{re>=2&&<span style={{marginLeft:6,fontSize:15,padding:'2px 7px',borderRadius:6,background:'#b91c1c',color:'#fff'}}>{ceVezTxt(re)}</span>}</div>
+      <div style={{fontSize:15,color:'#8cc8ff',fontWeight:700,marginTop:2}}>{o.n} questões diferentes {verbo}{qs.length===o.n?`: ${o.g.map(t=>'Q'+ceNumQ(t)).join(', ')}`:''}</div>
+    </div>
+  );
+}
+// Rascunho que sobrevive a trocar de aba e a recarregar a página
+const useRascunho=(k,ini)=>{
+  const[v,setV]=useState(()=>{try{const x=JSON.parse(sessionStorage.getItem(k));return x==null?ini:x;}catch(e){return ini;}});
+  useEffect(()=>{try{sessionStorage.setItem(k,JSON.stringify(v));}catch(e){}},[v]);
+  return[v,setV];
+};
 
 const ceParNorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const ceParChave=t=>{if(!t||t.causa!=='confundi'||!t.par)return '';const a=ceParNorm(t.par.achei),b=ceParNorm(t.par.era);return a&&b?t.mat+'|'+[a,b].sort().join(' x '):'';};
@@ -3260,7 +3334,7 @@ function AnkiEnviar({item,onFeito}){
   );
 }
 
-const ceTratadoOk=t=>!!t.tratado||!!(t.trat&&(t.trat.coment||t.trat.card||t.trat.regraOk));
+const ceTratadoOk=t=>!!t.tratado||!!String(t.regra||'').trim()||!!(t.trat&&(t.trat.coment||t.trat.card||t.trat.regraOk));
 
 const ceSemTratar=()=>ceItens().filter(t=>!t.dominado&&!ceTratadoOk(t));
 
@@ -3280,7 +3354,7 @@ function gargalosCE(){
   const out=[];const seen=new Set();
   const push=(mat,assunto,motivo)=>{if(!mat||!assunto)return;const k=chaveAssunto(mat,limpaAssunto(assunto))||mat;for(const s of seen){if(s===k||assuntosParecidos(s,k))return;}seen.add(k);out.push({mat,assunto:limpaAssunto(assunto)||assunto,motivo});};
   try{const pr=lsGet('ce_prioridade',null);if(pr&&pr.semana===semanaChave())push(pr.mat,pr.assunto,'prioridade da semana');}catch(e){}
-  const abertos=lsGet('rev_caderno',[]).filter(t=>t&&!t.dominado&&CE_MATS.includes(t.mat));
+  const abertos=ceTodos().filter(t=>!t.dominado&&CE_MATS.includes(t.mat));
   abertos.filter(t=>(t.reinc||0)>=2).sort((a,b)=>(b.reinc||0)-(a.reinc||0)).forEach(t=>push(t.mat,t.assunto,`erro reincidente (${t.reinc}ª vez)`));
   try{calcAssuntosFracos().lista.forEach(x=>push(x.mat,x.assunto,`${x.pctRef}% nas questões`));}catch(e){}
   const g={};abertos.forEach(t=>{const k=chaveAssunto(t.mat,limpaAssunto(t.assunto));if(!k)return;(g[k]=g[k]||{mat:t.mat,assunto:t.assunto,n:0}).n++;});
@@ -3304,8 +3378,8 @@ function calcFechamentoCE(){
 function CETratar({onMudou}){
   const mono="'Atkinson Hyperlegible',sans-serif";const[,setV]=useState(0);
   const lista=ceSemTratar().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.dia||'').localeCompare(a.dia||'')));
-  const salva=(id,fn)=>{lsSet('rev_caderno',lsGet('rev_caderno',[]).map(t=>t.id===id?fn({...t}):t));setV(x=>x+1);onMudou&&onMudou();};
-  const[dr,setDr]=useState({});const[regras,setRegras]=useState({});const[pares,setPares]=useState({});const[nVer,setNVer]=useState(12);
+  const salva=(id,fn)=>{lsSet('rev_caderno',lsGet('rev_caderno',[]).map(t=>t.id===id?{...fn({...t}),mod:Date.now()}:t));setV(x=>x+1);onMudou&&onMudou();};
+  const[dr,setDr]=useRascunho('ce_tr_passos',{});const[regras,setRegras]=useRascunho('ce_tr_regras',{});const[pares,setPares]=useRascunho('ce_tr_pares',{});const[nVer,setNVer]=useState(12);
   const marca=(id,campo)=>setDr(d=>({...d,[id]:{...(d[id]||{}),[campo]:!(d[id]&&d[id][campo])}}));
   const temAlgo=t=>{const d=dr[t.id]||{};return !!(d.coment||d.card||d.regraOk||String(regras[t.id]||'').trim());};
   const salvarItem=t=>{
@@ -3321,7 +3395,7 @@ function CETratar({onMudou}){
       const pp=pares[t.id];if(x.causa==='confundi'&&pp&&String(pp.achei||'').trim()&&String(pp.era||'').trim())n.par={achei:pp.achei.trim(),era:pp.era.trim()};
       return n;
     });
-    setDr(o=>{const c={...o};delete c[t.id];return c;});
+    [setDr,setRegras,setPares].forEach(f=>f(o=>{const c={...o};delete c[t.id];return c;}));
   };
   if(!lista.length)return null;
   const ck=(on,cor)=>({padding:'7px 10px',borderRadius:8,fontSize:13,fontWeight:800,cursor:'pointer',border:`2px solid ${on?cor:'var(--border)'}`,background:on?`${cor}33`:'transparent',color:on?cor:'var(--text4)'});
@@ -3329,13 +3403,14 @@ function CETratar({onMudou}){
     <div id="ce-tratar" style={{padding:'12px 14px',borderRadius:12,background:'rgba(251,146,60,.08)',border:'2px solid rgba(251,146,60,.5)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#fb923c',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🧰 TRATAR OS ERROS · {lista.length} pendente(s)</div>
       <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Faça no mesmo dia, com o erro fresco. Marque um dos passos (ler o comentário, escrever a regra ou criar o card) e toque em <b>💾 Salvar</b>: só então o item sai desta lista. Ele continua no caderno e, depois de tratado, volta em 🔁 Refazer na data dele.</div>
-      {lista.slice(0,nVer).map(t=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const d=dr[t.id]||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
+      {ceAgrupar(lista).slice(0,nVer).map(o=>{const t=o.t;const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const d=dr[t.id]||{};const pede=cePedeCard(t);const lk=ceCodLink(t.cod);
         const parPronto=t.causa==='confundi'&&ceParComCard(t);const nAnki=t.causa==='esqueci'?ceAnkiDoAssunto(t):0;const pp=pares[t.id]||{};
         const temRegra=!!String(t.regra||'').trim();const digitou=!!String(regras[t.id]||'').trim();const pronto=temAlgo(t);
         return(
-        <div key={t.id} style={{padding:'9px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
-          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · {t.dia===getDK()?'hoje':fmtDM(t.dia)}{t.fragil?' · acerto com dúvida/chute':''}</div>
-          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.assunto}{(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
+        <React.Fragment key={t.id}><CEGrupoTopo o={o} verbo="para tratar"/>
+        <div style={{padding:'9px 0',borderTop:'1px solid rgba(148,163,184,.14)',...(o.n>1?{marginLeft:8,paddingLeft:10,borderLeft:'3px solid #8cc8ff'}:{})}}>
+          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{o.n>1?'':t.mat+' · '}{ceRotQ(t)}{t.fragil?' · acerto com dúvida/chute':''}</div>
+          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{o.n>1?'':ceTit(t)}{o.n<2&&(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
           {cs&&<div style={{fontSize:12,color:cs.cor,marginTop:1}}>{cs.ic} {cs.l} — {cs.rem}</div>}
           {(t.reinc||0)>=3&&<div style={{fontSize:12,color:'#f87171',marginTop:2,lineHeight:1.4}}>3ª vez no mesmo ponto: antes de qualquer questão, volte na teoria deste assunto (lei seca ou aula) do começo.</div>}
           {lk&&<a href={lk} target="_blank" rel="noreferrer" style={{fontSize:13,color:'#60a5fa'}}>🔗 abrir a questão para ler o comentário</a>}
@@ -3361,25 +3436,26 @@ function CETratar({onMudou}){
             <button disabled={!pronto} onClick={()=>salvarItem(t)} style={{flex:1,padding:'11px',borderRadius:9,border:'none',background:pronto?'#34d399':'rgba(148,163,184,.25)',color:pronto?'#0f172a':'var(--text4)',fontSize:15,fontWeight:900,cursor:pronto?'pointer':'not-allowed'}}>{pronto?'💾 Salvar':'Marque um passo para salvar'}</button>
             <button onClick={()=>salva(t.id,x=>({...x,tratado:true}))} style={{padding:'7px 8px',borderRadius:8,fontSize:12,cursor:'pointer',border:'none',background:'transparent',color:'var(--text4)'}}>pular</button>
           </div>
-        </div>);})}
+        </div></React.Fragment>);})}
       {lista.length>nVer&&<button onClick={()=>setNVer(n=>n+12)} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'1.5px solid #ffb36b',background:'#2b2217',color:'#ffb36b',fontSize:16,fontWeight:700,cursor:'pointer'}}>Mostrar mais ({lista.length-nVer} abaixo)</button>}
     </div>
   );
 }
 
 function CERefazer({onAddHoras,onMudou}){
-  const mono="'Atkinson Hyperlegible',sans-serif";const hoje=getDK();const[rev,setRev]=useState(null);const[,setV]=useState(0);const[esc,setEsc]=useState({});
-  const devidos=ceVencidos().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil))).slice(0,10);
+  const mono="'Atkinson Hyperlegible',sans-serif";const hoje=getDK();const[rev,setRev]=useState(null);const[,setV]=useState(0);const[esc,setEsc]=useState({});const[nVer,setNVer]=useState(10);
+  const devidos=ceVencidos().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil)));
   const tentar=(t,ok)=>{registrarTentativaCad(t.id,{q:1,a:ok?1:0,min:0,causas:null,cardsErro:0},onAddHoras);setRev(null);setV(x=>x+1);onMudou&&onMudou();};
   return(
     <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(248,113,113,.06)',border:'1px solid rgba(248,113,113,.35)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#f87171',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🔁 REFAZER HOJE · {ceVencidos().length}</div>
-      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Aqui entram só os erros que já foram tratados e chegaram na data de voltar (os não tratados ficam na aba Tratar). Volta: amanhã e, se você acertar, de novo em 7 dias. 2 acertos (≥ 80%) em dias diferentes tiram o erro do caderno; um reteste em 30 dias confirma. Errou, volta amanhã e a contagem zera. Os reincidentes vêm primeiro. Refaça a questão sem olhar a sua regra e só então confira.{ceVencidos().length>10?` Mostrando os 10 mais urgentes de ${ceVencidos().length}.`:''}</div>
+      <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:6}}>Aqui entram só os erros que já foram tratados e chegaram na data de voltar (os não tratados ficam na aba Tratar). Volta: amanhã e, se você acertar, de novo em 7 dias. 2 acertos (≥ 80%) em dias diferentes tiram o erro do caderno; um reteste em 30 dias confirma. Errou, volta amanhã e a contagem zera. Os reincidentes vêm primeiro. Refaça a questão sem olhar a sua regra e só então confira.</div>
       {devidos.length===0&&<div style={{fontSize:14,color:'#34d399'}}>✅ Nada vencido hoje.</div>}
-      {devidos.map(t=>{const lk=ceCodLink(t.cod);const aberto=rev===t.id;const st=statusProxItem(t,hoje);return(
-        <div key={t.id} style={{padding:'8px 0',borderTop:'1px solid rgba(148,163,184,.14)'}}>
-          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · {st.txt}</div>
-          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.assunto}{(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
+      {ceAgrupar(devidos).slice(0,nVer).map(o=>{const t=o.t;const lk=ceCodLink(t.cod);const aberto=rev===t.id;const st=statusProxItem(t,hoje);return(
+        <React.Fragment key={t.id}><CEGrupoTopo o={o} verbo="para refazer"/>
+        <div style={{padding:'8px 0',borderTop:'1px solid rgba(148,163,184,.14)',...(o.n>1?{marginLeft:8,paddingLeft:10,borderLeft:'3px solid #8cc8ff'}:{})}}>
+          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{o.n>1?'':t.mat+' · '}{ceRotQ(t)} · {st.txt}</div>
+          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{o.n>1?'':ceTit(t)}{o.n<2&&(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
           {t.cod&&<div style={{fontSize:13,marginTop:2}}>{lk?<a href={lk} target="_blank" rel="noreferrer" style={{color:'#60a5fa'}}>🔗 abrir a questão</a>:<span style={{color:'#c2ccd8',fontFamily:mono}}>📌 {t.cod}</span>}</div>}
           {!aberto&&<button onClick={()=>setRev(t.id)} style={{marginTop:5,padding:'8px 12px',borderRadius:8,border:'1px solid rgba(96,165,250,.5)',background:'rgba(96,165,250,.1)',color:'#60a5fa',fontSize:13,fontWeight:800,cursor:'pointer'}}>👁 Já refiz — ver minha regra</button>}
           {aberto&&<div style={{marginTop:6}}>
@@ -3390,7 +3466,8 @@ function CERefazer({onAddHoras,onMudou}){
             </div>
             <button disabled={!esc[t.id]} onClick={()=>{const ok=esc[t.id]==='ok';setEsc(e=>({...e,[t.id]:null}));tentar(t,ok);}} style={{width:'100%',marginTop:6,padding:'11px',borderRadius:9,border:'none',background:esc[t.id]?'#34d399':'rgba(148,163,184,.25)',color:esc[t.id]?'#0f172a':'var(--text4)',fontSize:15,fontWeight:900,cursor:esc[t.id]?'pointer':'not-allowed'}}>{esc[t.id]?'💾 Salvar':'Escolha acertei ou errei para salvar'}</button>
           </div>}
-        </div>);})}
+        </div></React.Fragment>);})}
+      {devidos.length>nVer&&<button onClick={()=>setNVer(n=>n+10)} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'1.5px solid #ff9a9a',background:'#2d1b1f',color:'#ff9a9a',fontSize:16,fontWeight:700,cursor:'pointer'}}>Mostrar mais ({devidos.length-nVer} abaixo)</button>}
     </div>
   );
 }
@@ -3413,7 +3490,7 @@ function CEFechamento(){
       <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5}}>Últimos 7 dias: {f.nErros} item(ns) no caderno · {f.sessoes} sessão(ões){f.esta?` · ${f.esta.pct}% de acerto`:''}{f.esta&&f.anterior?` (semana anterior ${f.anterior.pct}%)`:''}. Feito para quarta ou sexta, no tempo do caderno.</div>
       {lin('1. QUE TIPO DE ERRO MAIS APARECE?')}
       {tot===0&&<div style={{fontSize:13,color:'var(--text4)'}}>Sem erros nesta semana.</div>}
-      {Object.entries(f.causas).sort((a,b)=>b[1]-a[1]).map(([id,n])=>{const c=CAUSAS_ERRO.find(x=>x.id===id)||rot[id];return(
+      {Object.entries(f.causas).sort((a,b)=>b[1]-a[1]).map(([id,n])=>{const c=CAUSAS_ERRO.find(x=>x.id===id)||rot[id]||rot.sem;return(
         <div key={id} style={{display:'flex',alignItems:'center',gap:8,fontSize:13,padding:'2px 0'}}>
           <span style={{flex:1,color:'var(--text)'}}>{c.ic} {c.l}</span>
           <div style={{width:90,height:7,borderRadius:4,background:'rgba(148,163,184,.2)',overflow:'hidden'}}><div style={{height:'100%',width:`${Math.round(n/tot*100)}%`,background:c.cor}}/></div>
@@ -3466,6 +3543,7 @@ function cePhase(t,hoje){
     }
     return{...base,k:'dom',cor:'#34d399',txt:`✅ dominado${t.dominadoEm?` em ${fmtDM(t.dominadoEm)}`:''}${t.retestado?' · reteste ok':''}${t.semProva?' · sem prova':''}`,ord:0};
   }
+  if(base.tratar)return{...base,k:'tratar',cor:'#ffb36b',txt:'🧰 falta tratar (depois vai para Refazer)',ord:0};
   const st=statusProxItem(t,hoje);const ac=`${t.seqOk||0}/2 acertos`;
   if(st.venc)return{...base,k:'hoje',cor:'#f87171',txt:`${st.txt} · ${ac}`,ord:0};
   if(!t.prox)return{...base,k:'ag',cor:'#94a3b8',txt:'sem agenda — faça uma tentativa',ord:999999};
@@ -3478,33 +3556,33 @@ function CEFila({onIrRevisao}){
   const todos=ceItens().filter(t=>CE_MATS.includes(t.mat)).map(t=>({t,p:cePhase(t,hoje)}));
   const cont={abertos:todos.filter(x=>!x.t.dominado).length,tratar:todos.filter(x=>x.p.tratar).length,ag:todos.filter(x=>x.p.k==='ag').length,hoje:todos.filter(x=>x.p.k==='hoje').length,dom:todos.filter(x=>x.t.dominado).length};
   let lista=todos.filter(x=>f==='abertos'?!x.t.dominado:f==='tratar'?x.p.tratar:f==='dom'?!!x.t.dominado:x.p.k===f);
-  lista=lista.sort((a,b)=>f==='dom'?String(b.t.dominadoEm||'').localeCompare(String(a.t.dominadoEm||'')):((a.p.k==='hoje'?0:1)-(b.p.k==='hoje'?0:1))||(a.p.ord-b.p.ord)||((b.t.reinc||0)-(a.t.reinc||0)));
-  const FIL=[['abertos','Abertos'],['tratar','Sem tratar'],['ag','Aguardando'],['hoje','Hoje'],['dom','Dominados']];
+  lista=lista.sort((a,b)=>f==='dom'?String(b.t.dominadoEm||'').localeCompare(String(a.t.dominadoEm||'')):(({hoje:0,tratar:1}[a.p.k]??2)-({hoje:0,tratar:1}[b.p.k]??2))||(a.p.ord-b.p.ord)||((b.t.reinc||0)-(a.t.reinc||0)));
+  const FIL=[['abertos','Todos abertos'],['tratar','Tratar'],['hoje','Refazer hoje'],['ag','Aguardando a data'],['dom','Dominados']];
   const antigos=ceAtivosAntigos();const[max,setMax]=useState(40);
   return(
     <div>
       <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(255,255,255,.03)',border:'1px solid var(--border)',marginBottom:12}}>
         <div style={{fontSize:13,color:'#60a5fa',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>📚 FILA — EM QUE ETAPA ESTÁ CADA ERRO</div>
-        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:8}}>Aqui estão todos os erros que vieram dos Cadernos, não só os de hoje. Cada um mostra a etapa: o que falta tratar, quando volta e quantos acertos já tem (precisa de 2 em dias diferentes para sair).</div>
+        <div style={{fontSize:12,color:'var(--text4)',lineHeight:1.5,marginBottom:8}}>Aqui estão todos os erros que vieram dos Cadernos, não só os de hoje. Cada erro está em uma etapa só: Tratar, Refazer hoje ou Aguardando a data. As três somadas dão o total de abertos. Precisa de 2 acertos em dias diferentes para sair.</div>
         <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
           {FIL.map(([id,l])=>{const on=f===id;return(
             <button key={id} onClick={()=>setF(id)} style={{padding:'7px 10px',borderRadius:8,fontSize:13,fontWeight:800,cursor:'pointer',border:`1px solid ${on?'#60a5fa':'var(--border)'}`,background:on?'rgba(96,165,250,.18)':'transparent',color:on?'#60a5fa':'var(--text4)'}}>{l} <span style={{fontFamily:mono}}>{cont[id]}</span></button>);})}
         </div>
       </div>
       {lista.length===0&&<div style={{padding:'12px 14px',borderRadius:12,border:'1px dashed var(--border)',fontSize:14,color:'var(--text4)',lineHeight:1.5,marginBottom:12}}>{todos.length===0?'Ainda não há erros dos Cadernos. Grave uma sessão com erros na aba ✍️ Anotar e eles aparecem aqui.':'Nenhum erro neste filtro.'}</div>}
-      {lista.slice(0,max).map(({t,p})=>{const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const lk=ceCodLink(t.cod);const on=aberto===t.id;return(
-        <div key={t.id} onClick={()=>setAberto(on?null:t.id)} style={{padding:'10px 12px',borderRadius:10,border:'1px solid var(--border)',borderLeft:`5px solid ${p.cor}`,background:'rgba(255,255,255,.02)',marginBottom:6,cursor:'pointer'}}>
-          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{t.mat} · criado {t.dia===hoje?'hoje':fmtDM(t.dia)}{t.fragil?' · acerto com dúvida/chute':''}</div>
-          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{t.assunto}{(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
+      {ceAgrupar(lista,x=>x.t).slice(0,max).map(o=>{const{t,p}=o.x;const cs=t.causa?CAUSAS_ERRO.find(c=>c.id===t.causa):null;const lk=ceCodLink(t.cod);const on=aberto===t.id;return(
+        <React.Fragment key={t.id}><CEGrupoTopo o={o} verbo="neste assunto"/>
+        <div onClick={()=>setAberto(on?null:t.id)} style={{padding:'10px 12px',borderRadius:10,border:'1px solid var(--border)',borderLeft:`5px solid ${p.cor}`,background:'rgba(255,255,255,.02)',marginBottom:6,marginTop:o.n>1&&o.i===0?6:0,marginLeft:o.n>1?12:0,cursor:'pointer'}}>
+          <div style={{fontSize:12,fontFamily:mono,color:'var(--text4)'}}>{o.n>1?'':t.mat+' · '}{ceRotQ(t)}{t.fragil?' · acerto com dúvida/chute':''}</div>
+          <div style={{fontSize:14,fontWeight:800,color:'var(--text)',lineHeight:1.3}}>{t.certeza==='certeza'&&!t.fragil?'🔴 ':''}{o.n>1?'':ceTit(t)}{o.n<2&&(t.reinc||0)>=2&&<span style={{marginLeft:6,fontSize:12,padding:'2px 7px',borderRadius:6,background:'#dc2626',color:'#fff'}}>{ceVezTxt(t.reinc)}</span>}</div>
           <div style={{fontSize:13,color:p.cor,marginTop:2,fontWeight:700}}>{p.txt}</div>
-          {p.tratar&&<div style={{fontSize:12,color:'#fb923c',marginTop:2}}>🧰 falta tratar: {p.falta.join(', ')}</div>}
           {on&&<div style={{marginTop:6,paddingTop:6,borderTop:'1px solid rgba(148,163,184,.14)',fontSize:13,color:'#c2ccd8',lineHeight:1.5}} onClick={e=>e.stopPropagation()}>
             {cs&&<div style={{color:cs.cor}}>{cs.ic} {cs.l} — {cs.rem}</div>}
             <div>✍️ {String(t.regra||'').trim()||'(sem regra escrita)'}</div>
             {t.cod&&<div style={{marginTop:2}}>{lk?<a href={lk} target="_blank" rel="noreferrer" style={{color:'#60a5fa'}}>🔗 abrir a questão</a>:<span style={{fontFamily:mono}}>📌 {t.cod}</span>}</div>}
             <div style={{fontSize:12,color:'var(--text4)',marginTop:2}}>{t.tentativas||1} tentativa(s) · {t.acertei||0} acerto(s) nas revisões</div>
           </div>}
-        </div>);})}
+        </div></React.Fragment>);})}
       {lista.length>max&&<button onClick={()=>setMax(n=>n+40)} style={{width:'100%',margin:'4px 0 10px',padding:'11px',borderRadius:9,border:'1.5px solid #8cc8ff',background:'#14263d',color:'#8cc8ff',fontSize:16,fontWeight:700,cursor:'pointer'}}>Mostrar mais ({lista.length-max} abaixo)</button>}
       {antigos>0&&<div onClick={onIrRevisao} style={{padding:'10px 13px',borderRadius:10,border:'1px solid rgba(167,139,250,.4)',background:'rgba(167,139,250,.07)',fontSize:13,color:'#c2ccd8',lineHeight:1.5,cursor:'pointer',marginTop:4}}>📕 Há mais <b>{antigos}</b> erro(s) antigos que vêm da aba <b>Erros do TEC</b> (Revisão). Eles não entram nesta fila nem na conta de 30. Toque para ver.</div>}
     </div>
@@ -5191,7 +5269,7 @@ function CEMapaMaterias(){
   const g={};
   itens.forEach(t=>{
     const m=t.mat||'(sem matéria)';const a=norm(t.assunto);
-    g[m]=g[m]||{};const x=g[m][a]=g[m][a]||{tr:0,rf:0,com:0,sem:0,links:new Set()};
+    g[m]=g[m]||{};const ka=chaveAssunto(m,a)||a;const x=g[m][ka]=g[m][ka]||{nome:a,tr:0,rf:0,com:0,sem:0,links:new Set()};
     if(tr.has(t.id))x.tr++;if(rf.has(t.id))x.rf++;
     const lk=ceCodLink(t.cod);if(lk){x.com++;x.links.add(lk);}else x.sem++;
   });
@@ -5216,9 +5294,9 @@ function CEMapaMaterias(){
             <div style={{fontSize:17,fontWeight:700,color:'#f8fafc'}}>{x.m}</div>
             <div style={{fontSize:14,color:'#d6deeb'}}>🧰 {x.tr} · 🔁 {x.rf} · 🔗 {x.com} · 📌 {x.sem}</div>
           </div>
-          {Object.entries(x.as).sort((a,b)=>(b[1].tr+b[1].rf)-(a[1].tr+a[1].rf)||a[0].localeCompare(b[0])).map(([a,y])=>(
-            <div key={a} style={{marginTop:8,padding:'8px 10px',borderRadius:10,background:'#172033',border:'1px solid #3b4a68'}}>
-              <div style={{fontSize:15,fontWeight:700,color:'#f8fafc',lineHeight:1.35}}>{a}</div>
+          {Object.entries(x.as).sort((a,b)=>(b[1].tr+b[1].rf)-(a[1].tr+a[1].rf)||a[1].nome.localeCompare(b[1].nome)).map(([ka,y])=>(
+            <div key={ka} style={{marginTop:8,padding:'8px 10px',borderRadius:10,background:'#172033',border:'1px solid #3b4a68'}}>
+              <div style={{fontSize:15,fontWeight:700,color:'#f8fafc',lineHeight:1.35}}>{y.nome}</div>
               <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:6,alignItems:'center'}}>
                 {y.tr>0&&chip('🧰 tratar '+y.tr,'#ffb36b','#2b2217')}
                 {y.rf>0&&chip('🔁 refazer '+y.rf,'#ff9a9a','#2d1b1f')}
@@ -5284,6 +5362,7 @@ function App(){
   const motor=sub==='revisao'?calcMotorCanais(feitos,horas,historico):{anki:{},nlm:{}};
   useEffect(()=>{
     Sync.onStatus(s=>setSyncSt(s));
+    window.addEventListener('storage',e=>{if(e.key==='rev_caderno'||e.key==='ce_hist')mud();});
     const aplicar=ok=>{
       if(!ok)return;
       try{if(Sync._changed&&Sync._changed.length){const u=parseInt(sessionStorage.getItem('cad_rl')||'0');if(Date.now()-u>20000){sessionStorage.setItem('cad_rl',String(Date.now()));window.location.reload();return;}}}catch(e){}
