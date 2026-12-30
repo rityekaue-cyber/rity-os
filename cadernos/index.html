@@ -141,6 +141,7 @@ button{min-height:40px}
 [style^="color: rgb(232, 121, 249)"]:not([style*="background: rgb("]):not([style*="background-color: rgb("]):not([style*="gradient"]),[style*="; color: rgb(232, 121, 249)"]:not([style*="background: rgb("]):not([style*="background-color: rgb("]):not([style*="gradient"]){color:#ee99fa !important}
 [style^="color: rgb(248, 113, 113)"]:not([style*="background: rgb("]):not([style*="background-color: rgb("]):not([style*="gradient"]),[style*="; color: rgb(248, 113, 113)"]:not([style*="background: rgb("]):not([style*="background-color: rgb("]):not([style*="gradient"]){color:#fa9e9e !important}
 [style*="rgba(255, 255, 255, 0.3"],[style*="color: rgba(255, 255, 255, 0.4"],[style*="color: rgba(255, 255, 255, 0.5"]{color:#d6deeb !important}
+input::placeholder,textarea::placeholder{color:#d6deeb !important;opacity:1 !important;font-style:italic}
 </style>
 <style id="theme-overrides">
 /* ─── LIGHT MODE COMPREHENSIVE OVERRIDES — bege + azul claro ─── */
@@ -3189,7 +3190,7 @@ function registrarTentativaCad(id,d,onAddHoras){
   const caderno=lsGet('rev_caderno',[]).map(t=>{
     if(t.id!==id)return t;
     alvo=t;
-    const q=d.q,a=d.a;const ok=q>0&&a/q>=0.8;
+    const q=d.q,a=d.a;const ok=q>0&&a/q>=0.8&&!d.fragil;
     let seqOk=t.seqOk||0,prox=t.prox||somaDias(hj,1),dominado=!!t.dominado,reteste=t.reteste||null,retestado=!!t.retestado,dominadoEm=t.dominadoEm||null,ultOk=t.ultOk||null;
     if(t.dominado&&t.reteste&&!t.retestado){
       if(ok){retestado=true;}else{dominado=false;seqOk=0;prox=somaDias(hj,1);reteste=null;retestado=false;dominadoEm=null;}
@@ -3200,8 +3201,8 @@ function registrarTentativaCad(id,d,onAddHoras){
     }else{seqOk=0;prox=somaDias(hj,1);}
     const feitas=(t.feitas||0)+q,ac=(t.acertei||0)+a;
     const dom=causaDominanteDe(d.causas);
-    return{...t,mod:Date.now(),feitas,acertei:ac,pct:feitas>0?Math.round(ac/feitas*100):null,tentativas:(t.tentativas||0)+1,seqOk,prox,dominado,reteste,retestado,dominadoEm,ultOk,causa:dom||t.causa||null,
-      historico:[...(t.historico||[]),{data:hj,questoes:q,acertos:a,dificuldade:t.dificuldade||3,ok,causas:totalCausas(d.causas)>0?d.causas:undefined}]};
+    return{...t,mod:Date.now(),feitas,acertei:ac,pct:feitas>0?Math.round(ac/feitas*100):null,tentativas:(t.tentativas||0)+1,seqOk,prox,dominado,reteste,retestado,dominadoEm,ultOk,causa:dom||t.causa||null,...(d.campos||{}),
+      historico:[...(t.historico||[]),{data:hj,questoes:q,acertos:a,dificuldade:t.dificuldade||3,ok,cert:d.cert||undefined,causas:totalCausas(d.causas)>0?d.causas:undefined}]};
   });
   lsSet('rev_caderno',caderno);
   if(alvo){
@@ -3442,10 +3443,67 @@ function CETratar({onMudou}){
   );
 }
 
+// Mesmos campos da aba Anotar, para registrar a nova tentativa no Refazer
+function CEFormRefazer({t,f,mudar,salvar}){
+  const ok=f.res==='ok',er=f.res==='erro';const fr=ok&&(f.cert==='duvida'||f.cert==='chute');
+  const cor=ok?(fr?'#ffe27a':'#7ee8b0'):'#ff9a9a';
+  const inp={width:'100%',boxSizing:'border-box',padding:'10px',borderRadius:8,border:'1.5px solid #5b6b8c',background:'#0b1220',color:'#f8fafc',fontSize:16,marginTop:6};
+  const ch=(on,c)=>({padding:'8px 11px',borderRadius:8,fontSize:15,fontWeight:700,cursor:'pointer',border:`1.5px solid ${on?c:'#5b6b8c'}`,background:on?c:'#1e2a42',color:on?'#0b1220':'#f8fafc'});
+  const rot={fontSize:15,color:'#d6deeb',margin:'10px 0 5px'};const lin={display:'flex',gap:6,flexWrap:'wrap'};
+  const par={achei:f.achei,era:f.era};const it={...t,causa:f.causa,par,regra:f.regra};
+  const parPronto=f.causa==='confundi'&&ceParComCard(it);const pede=er&&causaPedeCard(f.causa)&&!parPronto;
+  return(
+    <div>
+      <div style={{display:'flex',gap:6,marginTop:6}}>
+        <button onClick={()=>mudar('res',ok?'':'ok')} style={{...ch(ok,'#7ee8b0'),flex:1,padding:'11px'}}>{ok?'✓ ':''}✅ Acertei de novo</button>
+        <button onClick={()=>mudar('res',er?'':'erro')} style={{...ch(er,'#ff9a9a'),flex:1,padding:'11px'}}>{er?'✓ ':''}❌ Errei de novo</button>
+      </div>
+      {(ok||er)&&<div style={{marginTop:8,padding:'2px 12px 12px',borderRadius:10,background:'#172033',border:`2px solid ${cor}`}}>
+        <div style={rot}>Com que certeza?</div>
+        <div style={lin}>{CE_CERTEZA.map(c=><button key={c.id} onClick={()=>mudar('cert',f.cert===c.id?'':c.id)} style={ch(f.cert===c.id,'#ffe27a')}>{c.ic} {c.l}</button>)}</div>
+        {fr&&<div style={{fontSize:15,color:'#ffe27a',marginTop:6,lineHeight:1.45}}>Acerto com {f.cert==='chute'?'chute':'dúvida'} não conta: ele volta amanhã e a contagem zera.</div>}
+        {er&&f.cert==='certeza'&&<div style={{fontSize:15,color:'#ff9a9a',marginTop:6,lineHeight:1.45}}>🔴 Erro com certeza: você aprendeu errado. É o que mais precisa ser corrigido.</div>}
+        {er&&<React.Fragment>
+          <div style={rot}>Por que errou desta vez?</div>
+          <div style={lin}>{CAUSAS_ERRO.map(c=><button key={c.id} onClick={()=>mudar('causa',f.causa===c.id?'':c.id)} style={ch(f.causa===c.id,c.cor)}>{c.ic} {c.l.split(' (')[0].split(' /')[0]}</button>)}</div>
+          {f.causa==='confundi'&&<div style={{display:'flex',gap:6}}>
+            <input value={f.achei||''} onChange={e=>mudar('achei',e.target.value)} placeholder="achei que era…" style={inp}/>
+            <input value={f.era||''} onChange={e=>mudar('era',e.target.value)} placeholder="na verdade era…" style={inp}/>
+          </div>}
+        </React.Fragment>}
+        <div style={{...rot,marginBottom:0}}>Regra para a próxima vez</div>
+        <input value={f.regra||''} onChange={e=>mudar('regra',e.target.value)} placeholder="curta: o que lembrar, artigo, exceção" style={inp}/>
+        <div style={{...rot,marginBottom:0}}>Questão no TEC</div>
+        <input value={f.cod||''} onChange={e=>mudar('cod',e.target.value)} placeholder="nº da questão ou link" style={inp}/>
+        {er&&<div style={{...lin,marginTop:10}}>
+          <button onClick={()=>mudar('coment',!f.coment)} style={ch(f.coment,'#7ee8b0')}>{f.coment?'✓':'☐'} 📖 Li o comentário</button>
+          {pede&&<button onClick={()=>mudar('card',!f.card)} style={ch(f.card,'#cc99ff')}>{f.card?'✓':'☐'} 🃏 Criei o card</button>}
+        </div>}
+        {er&&parPronto&&<div style={{fontSize:15,color:'#e9a8ff',marginTop:6}}>🔀 Este par já tem card: revise o que existe.</div>}
+        {pede&&!f.card&&<AnkiEnviar item={{...it,assunto:limpaAssunto(t.assunto)}} onFeito={()=>mudar('card',true)}/>}
+      </div>}
+      <button disabled={!ok&&!er} onClick={salvar} style={{width:'100%',marginTop:8,padding:'12px',borderRadius:9,border:'none',background:ok||er?'#7ee8b0':'#3b4a68',color:ok||er?'#0b1220':'#f8fafc',fontSize:16,fontWeight:700,cursor:ok||er?'pointer':'not-allowed'}}>{ok||er?'💾 Salvar':'Escolha acertei ou errei para salvar'}</button>
+    </div>
+  );
+}
+
 function CERefazer({onAddHoras,onMudou}){
-  const mono="'Atkinson Hyperlegible',sans-serif";const hoje=getDK();const[rev,setRev]=useState(null);const[,setV]=useState(0);const[esc,setEsc]=useState({});const[nVer,setNVer]=useState(10);
+  const mono="'Atkinson Hyperlegible',sans-serif";const hoje=getDK();const[rev,setRev]=useRascunho('ce_rf_aberto',null);const[,setV]=useState(0);const[esc,setEsc]=useRascunho('ce_rf_form',{});const[nVer,setNVer]=useState(10);
   const devidos=ceVencidos().sort((a,b)=>((b.reinc||0)-(a.reinc||0))||((b.certeza==='certeza'&&!b.fragil)-(a.certeza==='certeza'&&!a.fragil)));
-  const tentar=(t,ok)=>{registrarTentativaCad(t.id,{q:1,a:ok?1:0,min:0,causas:null,cardsErro:0},onAddHoras);setRev(null);setV(x=>x+1);onMudou&&onMudou();};
+  const fechar=t=>{setEsc(e=>{const c={...e};delete c[t.id];return c;});setRev(null);setV(x=>x+1);onMudou&&onMudou();};
+  const tentar=(t,f)=>{
+    const ok=f.res==='ok';const tx=x=>String(x||'').trim();
+    const campos={};
+    if(tx(f.regra))campos.regra=tx(f.regra);
+    if(tx(f.cod))campos.cod=tx(f.cod);
+    if(!ok){
+      campos.fragil=false;if(f.cert)campos.certeza=f.cert;
+      if(f.causa==='confundi'&&tx(f.achei)&&tx(f.era))campos.par={achei:tx(f.achei),era:tx(f.era)};
+      if(f.coment||f.card)campos.trat={...(t.trat||{}),...(f.coment?{coment:true}:{}),...(f.card?{card:true}:{})};
+    }
+    registrarTentativaCad(t.id,{q:1,a:ok?1:0,min:0,cert:f.cert,fragil:ok&&(f.cert==='duvida'||f.cert==='chute'),causas:!ok&&f.causa?{[f.causa]:1}:null,cardsErro:!ok&&f.card?1:0,campos},onAddHoras);
+    fechar(t);
+  };
   return(
     <div style={{padding:'12px 14px',borderRadius:12,background:'rgba(248,113,113,.06)',border:'1px solid rgba(248,113,113,.35)',marginBottom:12}}>
       <div style={{fontSize:13,color:'#f87171',fontFamily:mono,fontWeight:800,letterSpacing:'1px',marginBottom:4}}>🔁 REFAZER HOJE · {ceVencidos().length}</div>
@@ -3460,11 +3518,7 @@ function CERefazer({onAddHoras,onMudou}){
           {!aberto&&<button onClick={()=>setRev(t.id)} style={{marginTop:5,padding:'8px 12px',borderRadius:8,border:'1px solid rgba(96,165,250,.5)',background:'rgba(96,165,250,.1)',color:'#60a5fa',fontSize:13,fontWeight:800,cursor:'pointer'}}>👁 Já refiz — ver minha regra</button>}
           {aberto&&<div style={{marginTop:6}}>
             <div style={{padding:'8px 10px',borderRadius:8,background:'rgba(255,255,255,.04)',fontSize:14,color:'#c2ccd8',lineHeight:1.5}}>{t.regra||'(sem regra escrita)'}</div>
-            <div style={{display:'flex',gap:6,marginTop:6}}>
-              <button onClick={()=>setEsc(e=>({...e,[t.id]:'ok'}))} style={{flex:1,padding:'10px',borderRadius:8,border:`2px solid #34d399`,background:esc[t.id]==='ok'?'#34d399':'transparent',color:esc[t.id]==='ok'?'#0f172a':'#34d399',fontSize:14,fontWeight:900,cursor:'pointer'}}>{esc[t.id]==='ok'?'✓ ':''}✅ Acertei de novo</button>
-              <button onClick={()=>setEsc(e=>({...e,[t.id]:'err'}))} style={{flex:1,padding:'10px',borderRadius:8,border:`2px solid #f87171`,background:esc[t.id]==='err'?'#f87171':'transparent',color:esc[t.id]==='err'?'#0f172a':'#f87171',fontSize:14,fontWeight:900,cursor:'pointer'}}>{esc[t.id]==='err'?'✓ ':''}❌ Errei de novo</button>
-            </div>
-            <button disabled={!esc[t.id]} onClick={()=>{const ok=esc[t.id]==='ok';setEsc(e=>({...e,[t.id]:null}));tentar(t,ok);}} style={{width:'100%',marginTop:6,padding:'11px',borderRadius:9,border:'none',background:esc[t.id]?'#34d399':'rgba(148,163,184,.25)',color:esc[t.id]?'#0f172a':'var(--text4)',fontSize:15,fontWeight:900,cursor:esc[t.id]?'pointer':'not-allowed'}}>{esc[t.id]?'💾 Salvar':'Escolha acertei ou errei para salvar'}</button>
+            <CEFormRefazer t={t} f={esc[t.id]||{}} mudar={(k,v)=>setEsc(e=>({...e,[t.id]:{regra:t.regra||'',cod:t.cod||'',achei:(t.par&&t.par.achei)||'',era:(t.par&&t.par.era)||'',...(e[t.id]||{}),[k]:v}}))} salvar={()=>tentar(t,esc[t.id]||{})}/>
           </div>}
         </div></React.Fragment>);})}
       {devidos.length>nVer&&<button onClick={()=>setNVer(n=>n+10)} style={{width:'100%',marginTop:8,padding:'11px',borderRadius:9,border:'1.5px solid #ff9a9a',background:'#2d1b1f',color:'#ff9a9a',fontSize:16,fontWeight:700,cursor:'pointer'}}>Mostrar mais ({devidos.length-nVer} abaixo)</button>}
