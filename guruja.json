@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-29T07:11:51Z",
+ "gerado_em": "2026-12-30T07:11:53Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -41,8 +41,8 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -57,8 +57,8 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -73,8 +73,8 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -89,8 +89,8 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -105,8 +105,8 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -121,8 +121,8 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -137,8 +137,8 @@
      "tipo": "Questões",
      "rel": 3,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -153,8 +153,8 @@
      "tipo": "Revisão",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -169,8 +169,8 @@
      "tipo": "Mapeamento",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -185,8 +185,8 @@
      "tipo": "Questões",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -201,8 +201,8 @@
      "tipo": "Teoria",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -217,8 +217,8 @@
      "tipo": "Questões",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -233,8 +233,8 @@
      "tipo": "Teoria",
      "rel": 4,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -249,8 +249,8 @@
      "tipo": "Revisão",
      "rel": 5,
      "prio": null,
-     "q": null,
-     "a": null,
+     "q": 0,
+     "a": 0,
      "min": 0,
      "concluida": false,
      "ignorada": false,
@@ -258,30 +258,6 @@
     }
    ],
    "reforcos": [
-    {
-     "aid": 117961,
-     "titulo": "Morfologia: Pronomes, Preposição, Conjunção e Colocação Pronominal",
-     "disciplina": "Português",
-     "tipo_reforco": "Easy",
-     "concluido": false,
-     "ignorado": false,
-     "q": 24,
-     "a": 20,
-     "min": 0,
-     "link": null
-    },
-    {
-     "aid": 118193,
-     "titulo": "Organização Administrativa.",
-     "disciplina": "Direito Administrativo",
-     "tipo_reforco": "Easy",
-     "concluido": false,
-     "ignorado": false,
-     "q": 20,
-     "a": 16,
-     "min": 0,
-     "link": null
-    },
     {
      "aid": 110742,
      "titulo": "[TI I] Modelagem Lógica",
@@ -315,11 +291,11 @@
    "data_inicio": "2026-12-21T17:21:04.9666667",
    "data_conclusao": "2026-12-28T21:51:10.5666667",
    "atividades_totais": 14,
-   "atividades_concluidas": 9,
-   "atividades_ignoradas": 5,
-   "questoes": 97,
-   "acertos": 85,
-   "minutos": 960,
+   "atividades_concluidas": 11,
+   "atividades_ignoradas": 3,
+   "questoes": 122,
+   "acertos": 103,
+   "minutos": 1170,
    "atividades": [
     {
      "aid": 73073,
@@ -412,9 +388,9 @@
      "prio": null,
      "q": 0,
      "a": 0,
-     "min": 0,
-     "concluida": false,
-     "ignorada": true,
+     "min": 90,
+     "concluida": true,
+     "ignorada": false,
      "link": null
     },
     {
@@ -506,11 +482,11 @@
      "tipo": "Teste",
      "rel": 5,
      "prio": null,
-     "q": 0,
-     "a": 0,
-     "min": 0,
-     "concluida": false,
-     "ignorada": true,
+     "q": 25,
+     "a": 18,
+     "min": 120,
+     "concluida": true,
+     "ignorada": false,
      "link": null
     },
     {
@@ -862,7 +838,7 @@
    "q": 10,
    "a": 9,
    "pct": 90,
-   "media": 87.51,
+   "media": 87.66,
    "mediana": 92.3,
    "decil": 5,
    "tendencia": null
@@ -886,7 +862,7 @@
    "q": 19,
    "a": 16,
    "pct": 84.21,
-   "media": 80.9,
+   "media": 80.92,
    "mediana": 85,
    "decil": 5,
    "tendencia": null
@@ -898,7 +874,7 @@
    "q": 151,
    "a": 135,
    "pct": 89.4,
-   "media": 85.79,
+   "media": 85.85,
    "mediana": 86.4,
    "decil": 7,
    "tendencia": "melhorando"
@@ -910,8 +886,8 @@
    "q": 118,
    "a": 106,
    "pct": 89.83,
-   "media": 85.01,
-   "mediana": 87.2,
+   "media": 85,
+   "mediana": 87.3,
    "decil": 7,
    "tendencia": "estavel"
   },
@@ -922,7 +898,7 @@
    "q": 147,
    "a": 135,
    "pct": 91.83,
-   "media": 86.66,
+   "media": 86.69,
    "mediana": 87.8,
    "decil": 9,
    "tendencia": "estavel"
@@ -934,22 +910,10 @@
    "q": 168,
    "a": 143,
    "pct": 85.11,
-   "media": 79.64,
+   "media": 79.63,
    "mediana": 79.4,
    "decil": 8,
    "tendencia": "piorando"
-  },
-  {
-   "sigla": "AUD",
-   "disciplina": "Auditoria Privada",
-   "peso": 0,
-   "q": 75,
-   "a": 71,
-   "pct": 94.66,
-   "media": 88.98,
-   "mediana": 88,
-   "decil": 9,
-   "tendencia": null
   },
   {
    "sigla": "DPEN",
@@ -964,14 +928,26 @@
    "tendencia": null
   },
   {
+   "sigla": "AUD",
+   "disciplina": "Auditoria Privada",
+   "peso": 0,
+   "q": 75,
+   "a": 71,
+   "pct": 94.66,
+   "media": 88.64,
+   "mediana": 88,
+   "decil": 9,
+   "tendencia": null
+  },
+  {
    "sigla": "DTRIB",
    "disciplina": "Direito Tributário",
    "peso": 0,
    "q": 170,
    "a": 151,
    "pct": 88.82,
-   "media": 82.38,
-   "mediana": 82.3,
+   "media": 82.39,
+   "mediana": 82.4,
    "decil": 9,
    "tendencia": "estavel"
   },
@@ -979,13 +955,13 @@
    "sigla": "CTBGA",
    "disciplina": "Contabilidade Geral e Avançada",
    "peso": 0,
-   "q": 172,
-   "a": 146,
-   "pct": 84.88,
-   "media": 74.49,
-   "mediana": 75.8,
+   "q": 197,
+   "a": 164,
+   "pct": 83.24,
+   "media": 73.87,
+   "mediana": 75.5,
    "decil": 9,
-   "tendencia": "melhorando"
+   "tendencia": "estavel"
   },
   {
    "sigla": "DEMP",
@@ -994,31 +970,31 @@
    "q": 70,
    "a": 63,
    "pct": 90,
-   "media": 78.6,
+   "media": 78.58,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 10145,
+  "total_min": 10355,
   "por_tipo": {
    "Questões": 3780,
-   "Teoria": 3560,
+   "Teoria": 3650,
    "Revisão": 870,
    "Mapeamento": 840,
-   "Teste": 600
+   "Teste": 720
   },
   "reforcos_min": 150,
   "aprofundamentos_min": 345,
   "disciplinas": [
    {
     "sigla": "TINFO",
-    "min": 2715
+    "min": 2805
    },
    {
     "sigla": "CTBGA",
-    "min": 2490
+    "min": 2610
    },
    {
     "sigla": "AUD",
@@ -1098,7 +1074,7 @@
    "q": 21,
    "a": 16,
    "pct": 76.1,
-   "media": 78.2,
+   "media": 78.1,
    "link": null
   },
   {
@@ -1125,7 +1101,7 @@
    "q": 24,
    "a": 20,
    "pct": 83.3,
-   "media": 83.6,
+   "media": 83.5,
    "link": null
   },
   {
@@ -1134,7 +1110,7 @@
    "q": 22,
    "a": 19,
    "pct": 86.3,
-   "media": 90.9,
+   "media": 91,
    "link": null
   },
   {
@@ -1152,7 +1128,7 @@
    "q": 25,
    "a": 22,
    "pct": 88,
-   "media": 88.4,
+   "media": 88.5,
    "link": null
   }
  ],
