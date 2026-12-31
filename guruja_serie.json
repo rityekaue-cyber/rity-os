@@ -2,17 +2,12 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-30T07:11:53Z",
+  "gerado_em": "2026-12-31T07:11:50Z",
   "mat": {
    "MATFI": {
     "q": 10,
     "a": 9,
     "min": 180
-   },
-   "DCIV": {
-    "q": 91,
-    "a": 80,
-    "min": 300
    },
    "RLOG": {
     "q": 19,
@@ -23,6 +18,11 @@
     "q": 151,
     "a": 135,
     "min": 570
+   },
+   "DCIV": {
+    "q": 116,
+    "a": 102,
+    "min": 420
    },
    "DADM": {
     "q": 118,
@@ -37,7 +37,7 @@
    "TINFO": {
     "q": 168,
     "a": 143,
-    "min": 2805
+    "min": 2925
    },
    "DPEN": {
     "q": 60,
@@ -66,15 +66,15 @@
    }
   },
   "tipo": {
-   "Questões": 3780,
-   "Teoria": 3650,
+   "Questões": 3900,
+   "Teoria": 3770,
    "Revisão": 870,
    "Mapeamento": 840,
    "Teste": 720,
    "Reforços": 150,
    "Aprofundamentos": 345
   },
-  "atividades": 125
+  "atividades": 127
  },
  "dias": {
   "2026-11-12": {
@@ -1036,6 +1036,25 @@
    "tipo": {
     "Teoria": 90,
     "Teste": 120
+   }
+  },
+  "2026-12-30": {
+   "atividades": 2,
+   "mat": {
+    "DCIV": {
+     "q": 25,
+     "a": 22,
+     "min": 120
+    },
+    "TINFO": {
+     "q": 0,
+     "a": 0,
+     "min": 120
+    }
+   },
+   "tipo": {
+    "Questões": 120,
+    "Teoria": 120
    }
   }
  }

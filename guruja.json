@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-30T07:11:53Z",
+ "gerado_em": "2026-12-31T07:11:50Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 14,
-  "atividades_concluidas": 0,
-  "atividades_pendentes": 14,
+  "atividades_concluidas": 1,
+  "atividades_pendentes": 13,
   "atividades_ignoradas": 0,
-  "questoes": 0,
-  "acertos": 0,
-  "minutos": 0
+  "questoes": 25,
+  "acertos": 22,
+  "minutos": 120
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-28T21:51:10.6266667",
    "data_conclusao": null,
    "atividades_totais": 14,
-   "atividades_concluidas": 0,
+   "atividades_concluidas": 1,
    "atividades_ignoradas": 0,
-   "questoes": 0,
-   "acertos": 0,
-   "minutos": 0,
+   "questoes": 25,
+   "acertos": 22,
+   "minutos": 120,
    "atividades": [
     {
      "aid": 73162,
@@ -137,10 +137,10 @@
      "tipo": "Questões",
      "rel": 3,
      "prio": null,
-     "q": 0,
-     "a": 0,
-     "min": 0,
-     "concluida": false,
+     "q": 25,
+     "a": 22,
+     "min": 120,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -291,11 +291,11 @@
    "data_inicio": "2026-12-21T17:21:04.9666667",
    "data_conclusao": "2026-12-28T21:51:10.5666667",
    "atividades_totais": 14,
-   "atividades_concluidas": 11,
-   "atividades_ignoradas": 3,
+   "atividades_concluidas": 12,
+   "atividades_ignoradas": 2,
    "questoes": 122,
    "acertos": 103,
-   "minutos": 1170,
+   "minutos": 1290,
    "atividades": [
     {
      "aid": 73073,
@@ -516,9 +516,9 @@
      "prio": null,
      "q": 0,
      "a": 0,
-     "min": 0,
-     "concluida": false,
-     "ignorada": true,
+     "min": 120,
+     "concluida": true,
+     "ignorada": false,
      "link": null
     }
    ],
@@ -844,25 +844,13 @@
    "tendencia": null
   },
   {
-   "sigla": "DCIV",
-   "disciplina": "Direito Civil",
-   "peso": 0,
-   "q": 91,
-   "a": 80,
-   "pct": 87.91,
-   "media": 84.92,
-   "mediana": 86,
-   "decil": 7,
-   "tendencia": "estavel"
-  },
-  {
    "sigla": "RLOG",
    "disciplina": "Raciocínio Lógico",
    "peso": 0,
    "q": 19,
    "a": 16,
    "pct": 84.21,
-   "media": 80.92,
+   "media": 80.93,
    "mediana": 85,
    "decil": 5,
    "tendencia": null
@@ -874,10 +862,22 @@
    "q": 151,
    "a": 135,
    "pct": 89.4,
-   "media": 85.85,
+   "media": 85.84,
    "mediana": 86.4,
    "decil": 7,
    "tendencia": "melhorando"
+  },
+  {
+   "sigla": "DCIV",
+   "disciplina": "Direito Civil",
+   "peso": 0,
+   "q": 116,
+   "a": 102,
+   "pct": 87.93,
+   "media": 84.06,
+   "mediana": 84,
+   "decil": 7,
+   "tendencia": "estavel"
   },
   {
    "sigla": "DADM",
@@ -886,7 +886,7 @@
    "q": 118,
    "a": 106,
    "pct": 89.83,
-   "media": 85,
+   "media": 84.99,
    "mediana": 87.3,
    "decil": 7,
    "tendencia": "estavel"
@@ -898,7 +898,7 @@
    "q": 147,
    "a": 135,
    "pct": 91.83,
-   "media": 86.69,
+   "media": 86.71,
    "mediana": 87.8,
    "decil": 9,
    "tendencia": "estavel"
@@ -970,17 +970,17 @@
    "q": 70,
    "a": 63,
    "pct": 90,
-   "media": 78.58,
+   "media": 78.64,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 10355,
+  "total_min": 10595,
   "por_tipo": {
-   "Questões": 3780,
-   "Teoria": 3650,
+   "Questões": 3900,
+   "Teoria": 3770,
    "Revisão": 870,
    "Mapeamento": 840,
    "Teste": 720
@@ -990,7 +990,7 @@
   "disciplinas": [
    {
     "sigla": "TINFO",
-    "min": 2805
+    "min": 2925
    },
    {
     "sigla": "CTBGA",
@@ -1017,12 +1017,12 @@
     "min": 420
    },
    {
-    "sigla": "DADM",
-    "min": 360
+    "sigla": "DCIV",
+    "min": 420
    },
    {
-    "sigla": "DCIV",
-    "min": 300
+    "sigla": "DADM",
+    "min": 360
    },
    {
     "sigla": "DEMP",
@@ -1041,12 +1041,12 @@
  "ritmo": {
   "meu_ritmo": "no_ritmo",
   "meus_dias_por_meta": 6.5,
-  "mediana_dias_por_meta": 11.2,
+  "mediana_dias_por_meta": 11.3,
   "dias_atraso": 0,
   "decil_progresso": 5,
-  "meus_min_por_meta": 1378,
+  "meus_min_por_meta": 1425,
   "mediana_min_por_meta": 890,
-  "minhas_q_por_meta": 178,
+  "minhas_q_por_meta": 182,
   "mediana_q_por_meta": 260
  },
  "fracos": [
@@ -1074,7 +1074,7 @@
    "q": 21,
    "a": 16,
    "pct": 76.1,
-   "media": 78.1,
+   "media": 78.2,
    "link": null
   },
   {
