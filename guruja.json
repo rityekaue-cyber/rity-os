@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-31T07:11:50Z",
+ "gerado_em": "2027-01-01T07:11:55Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -11,12 +11,12 @@
   "vezes_adiada": 0,
   "status": "ontime",
   "atividades_totais": 14,
-  "atividades_concluidas": 1,
-  "atividades_pendentes": 13,
+  "atividades_concluidas": 3,
+  "atividades_pendentes": 11,
   "atividades_ignoradas": 0,
-  "questoes": 25,
-  "acertos": 22,
-  "minutos": 120
+  "questoes": 35,
+  "acertos": 29,
+  "minutos": 300
  },
  "metas": [
   {
@@ -26,11 +26,11 @@
    "data_inicio": "2026-12-28T21:51:10.6266667",
    "data_conclusao": null,
    "atividades_totais": 14,
-   "atividades_concluidas": 1,
+   "atividades_concluidas": 3,
    "atividades_ignoradas": 0,
-   "questoes": 25,
-   "acertos": 22,
-   "minutos": 120,
+   "questoes": 35,
+   "acertos": 29,
+   "minutos": 300,
    "atividades": [
     {
      "aid": 73162,
@@ -75,8 +75,8 @@
      "prio": null,
      "q": 0,
      "a": 0,
-     "min": 0,
-     "concluida": false,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -235,8 +235,8 @@
      "prio": null,
      "q": 0,
      "a": 0,
-     "min": 0,
-     "concluida": false,
+     "min": 60,
+     "concluida": true,
      "ignorada": false,
      "link": null
     },
@@ -862,7 +862,7 @@
    "q": 151,
    "a": 135,
    "pct": 89.4,
-   "media": 85.84,
+   "media": 85.86,
    "mediana": 86.4,
    "decil": 7,
    "tendencia": "melhorando"
@@ -886,7 +886,7 @@
    "q": 118,
    "a": 106,
    "pct": 89.83,
-   "media": 84.99,
+   "media": 84.96,
    "mediana": 87.3,
    "decil": 7,
    "tendencia": "estavel"
@@ -934,7 +934,7 @@
    "q": 75,
    "a": 71,
    "pct": 94.66,
-   "media": 88.64,
+   "media": 88.65,
    "mediana": 88,
    "decil": 9,
    "tendencia": null
@@ -958,8 +958,8 @@
    "q": 197,
    "a": 164,
    "pct": 83.24,
-   "media": 73.87,
-   "mediana": 75.5,
+   "media": 73.88,
+   "mediana": 75.6,
    "decil": 9,
    "tendencia": "estavel"
   },
@@ -970,23 +970,23 @@
    "q": 70,
    "a": 63,
    "pct": 90,
-   "media": 78.64,
+   "media": 78.7,
    "mediana": 80,
    "decil": 10,
    "tendencia": null
   }
  ],
  "tempo": {
-  "total_min": 10595,
+  "total_min": 10775,
   "por_tipo": {
    "Questões": 3900,
-   "Teoria": 3770,
+   "Teoria": 3890,
    "Revisão": 870,
    "Mapeamento": 840,
    "Teste": 720
   },
   "reforcos_min": 150,
-  "aprofundamentos_min": 345,
+  "aprofundamentos_min": 405,
   "disciplinas": [
    {
     "sigla": "TINFO",
@@ -998,7 +998,7 @@
    },
    {
     "sigla": "AUD",
-    "min": 1310
+    "min": 1430
    },
    {
     "sigla": "RLOG",
@@ -1006,7 +1006,7 @@
    },
    {
     "sigla": "DTRIB",
-    "min": 630
+    "min": 690
    },
    {
     "sigla": "PORT",
@@ -1135,6 +1135,6 @@
  "dificeis_turma": [
   "Economia e Finanças Públicas",
   "Contabilidade Geral e Avançada",
-  "Português"
+  "Tecnologia da Informação"
  ]
 }

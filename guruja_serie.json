@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2026-12-31T07:11:50Z",
+  "gerado_em": "2027-01-01T07:11:55Z",
   "mat": {
    "MATFI": {
     "q": 10,
@@ -47,12 +47,12 @@
    "AUD": {
     "q": 75,
     "a": 71,
-    "min": 1310
+    "min": 1430
    },
    "DTRIB": {
     "q": 170,
     "a": 151,
-    "min": 630
+    "min": 690
    },
    "CTBGA": {
     "q": 197,
@@ -67,14 +67,14 @@
   },
   "tipo": {
    "Questões": 3900,
-   "Teoria": 3770,
+   "Teoria": 3890,
    "Revisão": 870,
    "Mapeamento": 840,
    "Teste": 720,
    "Reforços": 150,
-   "Aprofundamentos": 345
+   "Aprofundamentos": 405
   },
-  "atividades": 127
+  "atividades": 129
  },
  "dias": {
   "2026-11-12": {
@@ -1055,6 +1055,25 @@
    "tipo": {
     "Questões": 120,
     "Teoria": 120
+   }
+  },
+  "2026-12-31": {
+   "atividades": 2,
+   "mat": {
+    "AUD": {
+     "q": 0,
+     "a": 0,
+     "min": 120
+    },
+    "DTRIB": {
+     "q": 0,
+     "a": 0,
+     "min": 60
+    }
+   },
+   "tipo": {
+    "Teoria": 120,
+    "Aprofundamentos": 60
    }
   }
  }
