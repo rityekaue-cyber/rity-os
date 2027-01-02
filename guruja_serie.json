@@ -2,7 +2,7 @@
  "versao": 1,
  "planejamento_id": 105325,
  "ultimo": {
-  "gerado_em": "2027-01-01T07:11:55Z",
+  "gerado_em": "2027-01-02T07:11:43Z",
   "mat": {
    "MATFI": {
     "q": 10,
@@ -1075,6 +1075,11 @@
     "Teoria": 120,
     "Aprofundamentos": 60
    }
+  },
+  "2027-01-01": {
+   "atividades": 0,
+   "mat": {},
+   "tipo": {}
   }
  }
 }

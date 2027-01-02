@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2027-01-01T07:11:55Z",
+ "gerado_em": "2027-01-02T07:11:43Z",
  "origem": "tarefa agendada",
  "planejamento_id": 105325,
  "meta_atual": {
@@ -850,7 +850,7 @@
    "q": 19,
    "a": 16,
    "pct": 84.21,
-   "media": 80.93,
+   "media": 80.96,
    "mediana": 85,
    "decil": 5,
    "tendencia": null
@@ -862,7 +862,7 @@
    "q": 151,
    "a": 135,
    "pct": 89.4,
-   "media": 85.86,
+   "media": 85.81,
    "mediana": 86.4,
    "decil": 7,
    "tendencia": "melhorando"
@@ -874,8 +874,8 @@
    "q": 116,
    "a": 102,
    "pct": 87.93,
-   "media": 84.06,
-   "mediana": 84,
+   "media": 84,
+   "mediana": 84.8,
    "decil": 7,
    "tendencia": "estavel"
   },
@@ -887,7 +887,7 @@
    "a": 106,
    "pct": 89.83,
    "media": 84.96,
-   "mediana": 87.3,
+   "mediana": 87.2,
    "decil": 7,
    "tendencia": "estavel"
   },
@@ -898,7 +898,7 @@
    "q": 147,
    "a": 135,
    "pct": 91.83,
-   "media": 86.71,
+   "media": 86.75,
    "mediana": 87.8,
    "decil": 9,
    "tendencia": "estavel"
@@ -922,9 +922,9 @@
    "q": 60,
    "a": 53,
    "pct": 88.33,
-   "media": 82.6,
+   "media": 82.59,
    "mediana": 85,
-   "decil": 7,
+   "decil": 8,
    "tendencia": null
   },
   {
@@ -934,7 +934,7 @@
    "q": 75,
    "a": 71,
    "pct": 94.66,
-   "media": 88.65,
+   "media": 88.63,
    "mediana": 88,
    "decil": 9,
    "tendencia": null
@@ -946,7 +946,7 @@
    "q": 170,
    "a": 151,
    "pct": 88.82,
-   "media": 82.39,
+   "media": 82.4,
    "mediana": 82.4,
    "decil": 9,
    "tendencia": "estavel"
@@ -1074,7 +1074,7 @@
    "q": 21,
    "a": 16,
    "pct": 76.1,
-   "media": 78.2,
+   "media": 78.1,
    "link": null
   },
   {
